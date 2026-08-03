@@ -1,4 +1,4 @@
 interface:
-  display_name: "电子书连续短视频改编总控"
+  display_name: "Ebook-adaptation"
   short_description: "渐进确认需求并安全路由六个改编 Worker"
   default_prompt: "使用 $ebook-adaptation 启动或继续 layout v3 电子书连续短视频改编流程。"
