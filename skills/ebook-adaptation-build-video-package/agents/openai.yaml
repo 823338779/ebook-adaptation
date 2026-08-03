@@ -1,0 +1,4 @@
+interface:
+  display_name: "构建逐节点 AI 视频任务包"
+  short_description: "生成语义镜头、连续节点、分层提示词和整包审核"
+  default_prompt: "使用 $ebook-adaptation-build-video-package 执行 Step 6 视频任务包。"

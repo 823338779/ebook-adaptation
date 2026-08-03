@@ -1,4 +1,0 @@
-interface:
-  display_name: "Package Release Slices"
-  short_description: "Use when approved storyboards need natural release slices without story rewrites."
-  default_prompt: "Use $ebook-adaptation-package-release to package approved storyboards for release."

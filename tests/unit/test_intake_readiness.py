@@ -15,53 +15,77 @@ def field(value=None, status="unconfirmed"):
 
 
 class IntakeReadinessTests(unittest.TestCase):
-    def test_future_visual_unknowns_do_not_block_stage_06(self):
+    def test_step_zero_returns_only_one_decision_topic(self):
+        report = MODULE.check_readiness({}, "step_00")
+        self.assertFalse(report["ready"])
+        self.assertEqual(len(report["questions"]), 1)
+        self.assertGreater(report["remaining_question_count"], 0)
+
+    def test_callers_cannot_expand_the_question_limit(self):
+        report = MODULE.check_readiness({}, "step_06", max_questions=99)
+        self.assertEqual(len(report["questions"]), 1)
+        self.assertEqual(
+            report["remaining_question_count"],
+            len(report["missing_required"]) - 1,
+        )
+
+    def test_record_answer_preserves_basis_and_history(self):
         config = {
-            "source_scope": {"adaptation_mode": field("source_locked", "confirmed")},
+            "source_scope": {
+                "adaptation_mode": {
+                    "value": "strict",
+                    "status": "confirmed",
+                    "basis": "user_supplied",
+                }
+            },
+            "intake_history": [],
+        }
+        MODULE.record_answer(
+            config,
+            "source_scope.adaptation_mode",
+            "approved_flexible",
+            "assistant_proposal_approved",
+            "2026-08-03T00:00:00+08:00",
+        )
+        self.assertEqual(
+            config["source_scope"]["adaptation_mode"]["basis"],
+            "assistant_proposal_approved",
+        )
+        self.assertEqual(len(config["intake_history"]), 1)
+        self.assertEqual(
+            config["intake_history"][0]["previous"]["value"],
+            "strict",
+        )
+
+    def test_record_answer_creates_intermediate_groups_without_touching_other_fields(self):
+        config = {"project_id": "BOOK-001"}
+        MODULE.record_answer(
+            config,
+            "visual_brief.aspect_ratio",
+            "9:16",
+            "user_supplied",
+            "2026-08-03T00:00:00+08:00",
+        )
+        self.assertEqual(config["project_id"], "BOOK-001")
+        self.assertEqual(config["visual_brief"]["aspect_ratio"]["value"], "9:16")
+        self.assertEqual(config["intake_history"], [])
+
+    def test_future_visual_unknowns_do_not_block_screenplay(self):
+        config = {
             "creative_brief": {
-                "target_audience": "adults",
-                "narrative_format": "animated short drama",
-                "tone": "healing",
+                "language": "zh-CN",
+                "narration_mode": "third_person",
+                "dialogue_policy": "source_first",
             },
             "visual_brief": {"art_style": field()},
         }
-        self.assertTrue(MODULE.check_readiness(config, "stage_06")["ready"])
+        self.assertTrue(MODULE.check_readiness(config, "step_04")["ready"])
 
-    def test_stage_06_asks_at_most_three_questions(self):
-        report = MODULE.check_readiness({}, "stage_06")
-        self.assertFalse(report["ready"])
-        self.assertEqual(len(report["missing_required"]), 4)
-        self.assertEqual(len(report["questions"]), 3)
-        self.assertEqual(report["remaining_question_count"], 1)
-
-    def test_stage_08a_does_not_require_visual_style_but_08b_does(self):
-        self.assertTrue(MODULE.check_readiness({}, "stage_08a")["ready"])
-        report = MODULE.check_readiness({}, "stage_08b")
-        self.assertEqual(
-            report["missing_required"],
-            ["visual_brief.visual_medium", "visual_brief.art_style", "visual_brief.realism_level"],
-        )
-
-    def test_unconfirmed_scalar_is_not_resolved(self):
-        config = {"source_scope": {"adaptation_scope": "unconfirmed"}}
-        self.assertFalse(MODULE.check_readiness(config, "stage_01")["ready"])
-
-    def test_legacy_nonempty_scalars_are_resolved(self):
+    def test_legacy_nonempty_scalars_remain_resolved(self):
         config = {
-            "visual_brief": {"aspect_ratio": "9:16"},
-            "production_brief": {
-                "generation_method": "image_to_video",
-                "consistency_priorities": ["characters", "locations"],
-            },
+            "visual_brief": {"visual_medium": "2D animation", "art_style": "ink", "realism_level": "stylized"}
         }
-        self.assertTrue(MODULE.check_readiness(config, "stage_09")["ready"])
-
-    def test_stage_10_accepts_duration_range_as_one_preference_value(self):
-        config = {
-            "release_brief": {"platforms": ["Douyin"], "packaging": "subtitles and cover"},
-            "episode_brief": {"duration_preference": {"min_seconds": 45, "max_seconds": 75}},
-        }
-        self.assertTrue(MODULE.check_readiness(config, "stage_10")["ready"])
+        self.assertTrue(MODULE.check_readiness(config, "step_05")["ready"])
 
 
 if __name__ == "__main__":

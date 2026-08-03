@@ -1,4 +1,0 @@
-interface:
-  display_name: "Expand Storyboard"
-  short_description: "Use when an approved screenplay and entity registry need arc-by-arc shot plans."
-  default_prompt: "Use $ebook-adaptation-expand-storyboard to expand the next approved story arc."

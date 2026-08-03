@@ -1,4 +1,0 @@
-interface:
-  display_name: "Build Entity Assets"
-  short_description: "Use when an approved screenplay needs a concise reusable entity inventory."
-  default_prompt: "Use $ebook-adaptation-build-entity-assets to inventory approved screenplay entities."

@@ -353,7 +353,12 @@ def execute() -> list[str]:
         results.append("09 upstream revision marks every downstream stage stale")
 
         # 10. Reusable skill text contains no project-specific test data.
-        content = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "skills").rglob("*") if path.is_file())
+        text_suffixes = {".md", ".yaml", ".json", ".py"}
+        content = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in (ROOT / "skills").rglob("*")
+            if path.is_file() and path.suffix.lower() in text_suffixes
+        )
         assert not any(value in content for value in ("Lio", "Nera", "synthetic-beacon", "stage-09-green-fixture"))
         results.append("10 skill files contain no fixture-specific data")
 

@@ -18,6 +18,8 @@ VALID_STATUSES = {
 
 REVIEW_GATES = {3, 5, 6, 7, 8, 9, 10}
 _STAGE_COUNT = 10
+REVIEW_STEPS = {2, 4, 5, 6}
+_STEP_COUNT = 6
 _STATE_FILENAME = "workflow-state.json"
 
 
@@ -87,6 +89,51 @@ def mark_downstream_stale(state: dict, from_stage: int) -> dict:
     return state
 
 
+def assert_step_allowed(state: dict, step: int) -> None:
+    """Raise ValueError unless the v3 step's predecessor is complete."""
+    _assert_valid_step(step)
+    if step == 0:
+        return
+
+    predecessor = step - 1
+    record = state.get("steps", {}).get(_step_key(predecessor))
+    if not isinstance(record, dict):
+        raise ValueError(f"step {step} requires step {predecessor} to be completed")
+
+    status = record.get("status")
+    if predecessor in REVIEW_STEPS and status != "approved":
+        raise ValueError(f"step {predecessor} requires approval")
+    if predecessor not in REVIEW_STEPS and status not in {"completed", "approved"}:
+        raise ValueError(f"step {step} requires step {predecessor} to be completed")
+
+
+def set_step_status(
+    state: dict,
+    step: int,
+    status: str,
+    artifact_manifest: str | None = None,
+) -> dict:
+    """Set a v3 step status and optionally record its artifact manifest."""
+    _assert_valid_step(step)
+    if status not in VALID_STATUSES:
+        raise ValueError(f"invalid step status: {status}")
+
+    record = state.setdefault("steps", {}).setdefault(_step_key(step), {})
+    record["status"] = status
+    if artifact_manifest is not None:
+        record["artifact_manifest"] = artifact_manifest
+    return state
+
+
+def mark_downstream_steps_stale(state: dict, from_step: int) -> dict:
+    """Require revision of every v3 step after a revised upstream step."""
+    _assert_valid_step(from_step)
+    steps = state.setdefault("steps", {})
+    for step in range(from_step + 1, _STEP_COUNT + 1):
+        steps.setdefault(_step_key(step), {})["status"] = "revision_required"
+    return state
+
+
 def _assert_valid_stage(stage: int) -> None:
     if not isinstance(stage, int) or isinstance(stage, bool) or not 1 <= stage <= _STAGE_COUNT:
         raise ValueError(f"invalid stage: {stage}")
@@ -94,3 +141,12 @@ def _assert_valid_stage(stage: int) -> None:
 
 def _stage_key(stage: int) -> str:
     return f"stage_{stage:02d}"
+
+
+def _assert_valid_step(step: int) -> None:
+    if not isinstance(step, int) or isinstance(step, bool) or not 0 <= step <= _STEP_COUNT:
+        raise ValueError(f"invalid step: {step}")
+
+
+def _step_key(step: int) -> str:
+    return f"step_{step:02d}"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计自然故事弧与连续底稿"
+  short_description: "从获批原子构建关系图、故事弧和改编操作账本"
+  default_prompt: "使用 $ebook-adaptation-design-story 执行 Step 3 故事设计。"

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Initialize Ebook Adaptation"
-  short_description: "Use when a new ebook adaptation needs source scope and workflow boundaries."
-  default_prompt: "Use $ebook-adaptation-initialize to initialize an ebook adaptation project safely."

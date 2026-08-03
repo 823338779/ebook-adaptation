@@ -1,4 +1,0 @@
-interface:
-  display_name: "Extract and Index Source"
-  short_description: "Use when selected source files need traceable text extraction and indexing."
-  default_prompt: "Use $ebook-adaptation-ingest-source to extract and index the selected source into traceable segments."

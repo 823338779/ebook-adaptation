@@ -1,0 +1,4 @@
+interface:
+  display_name: "逐章理解并聚合全书故事"
+  short_description: "锚定原文提取事实、因果原子、歧义与跨章关系"
+  default_prompt: "使用 $ebook-adaptation-understand-story 执行 Step 2 逐章故事理解。"

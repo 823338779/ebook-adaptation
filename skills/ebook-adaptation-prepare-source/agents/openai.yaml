@@ -1,0 +1,4 @@
+interface:
+  display_name: "按章节准备电子书原文"
+  short_description: "可逆提取原文并建立章节、分片和锚点索引"
+  default_prompt: "使用 $ebook-adaptation-prepare-source 为已选电子书执行 Step 1 原文准备。"

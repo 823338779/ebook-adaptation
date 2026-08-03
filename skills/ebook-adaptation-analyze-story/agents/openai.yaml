@@ -1,4 +1,0 @@
-interface:
-  display_name: "Analyze Source Story"
-  short_description: "Use when indexed source material needs source-anchored story analysis."
-  default_prompt: "Use $ebook-adaptation-analyze-story to analyze my indexed source material."

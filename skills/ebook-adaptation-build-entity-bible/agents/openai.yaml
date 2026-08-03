@@ -1,0 +1,4 @@
+interface:
+  display_name: "筛选实体并构建视觉圣经"
+  short_description: "用一次审核确认实体选择、最小视觉卡和稳定 ID"
+  default_prompt: "使用 $ebook-adaptation-build-entity-bible 执行 Step 5 实体圣经。"

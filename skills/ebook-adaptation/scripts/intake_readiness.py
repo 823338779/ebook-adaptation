@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check just-in-time project intake without inventing missing preferences."""
+"""检查 layout v3 项目在当前步骤是否具备继续执行的信息。"""
 
 from __future__ import annotations
 
 import argparse
 import json
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -12,38 +13,31 @@ from typing import Any
 RESOLVED_STATUSES = {"confirmed", "approved_default", "not_applicable"}
 
 REQUIREMENTS: dict[str, list[tuple[str, str]]] = {
-    "stage_01": [
+    "step_00": [
+        ("source_scope.selected_source", "本次使用哪一个原文版本？"),
         ("source_scope.adaptation_scope", "本次改编覆盖整本、指定章节，还是指定故事线？"),
+        ("source_scope.adaptation_mode", "采用严格忠于原著，还是允许经批准的有限改编？"),
+        ("project.package_root", "改编包保存到哪个目录？"),
     ],
-    "stage_03": [
-        ("source_scope.adaptation_mode", "本项目采用严格忠于原著，还是允许经批准的自由改编？"),
-    ],
-    "stage_06": [
-        ("source_scope.adaptation_mode", "本项目采用严格忠于原著，还是允许经批准的自由改编？"),
-        ("creative_brief.target_audience", "目标观众是谁？"),
-        ("creative_brief.narrative_format", "成片采用哪种叙事形式，例如动画短剧、真人短剧或动态漫画？"),
-        ("creative_brief.tone", "希望整体基调是什么？"),
-    ],
-    "stage_07": [
+    "step_01": [],
+    "step_02": [],
+    "step_03": [],
+    "step_04": [
         ("creative_brief.language", "剧本和成片使用什么语言？"),
         ("creative_brief.narration_mode", "旁白采用第一人称、第三人称，还是无旁白？"),
-        ("creative_brief.dialogue_policy", "对白希望偏原著保留、口语化改写，还是尽量少对白？"),
+        ("creative_brief.dialogue_policy", "对白偏原著保留、口语化改写，还是尽量少对白？"),
     ],
-    "stage_08a": [],
-    "stage_08b": [
+    "step_05": [
         ("visual_brief.visual_medium", "采用二维动画、三维动画、真人写实、绘本动态或其他视觉媒介？"),
-        ("visual_brief.art_style", "希望采用什么画风或美术风格？"),
-        ("visual_brief.realism_level", "写实与风格化程度希望如何？"),
+        ("visual_brief.art_style", "希望采用什么画风？"),
+        ("visual_brief.realism_level", "写实与风格化程度如何？"),
     ],
-    "stage_09": [
-        ("visual_brief.aspect_ratio", "视频画幅是什么，例如 9:16、16:9 或 1:1？"),
-        ("production_brief.generation_method", "主要用文生视频、图生视频、AI 图片加动效，还是混合流程？"),
-        ("production_brief.consistency_priorities", "最需要优先锁定哪些一致性，例如角色、服装、场景布局或道具状态？"),
-    ],
-    "stage_10": [
-        ("release_brief.platforms", "准备发布到哪些平台？"),
-        ("episode_brief.duration_preference", "每段视频希望多长？可以给目标值或可接受范围。"),
-        ("release_brief.packaging", "交付是否需要字幕、标题、封面、简介或特定导出规格？"),
+    "step_06": [
+        ("release_brief.platforms", "主要发布平台是什么？"),
+        ("visual_brief.aspect_ratio", "视频画幅是什么？"),
+        ("visual_brief.resolution", "目标分辨率是什么？"),
+        ("production_brief.generation_method", "使用哪个 AI 视频平台或生成方式？"),
+        ("episode_brief.duration_preference", "每个视频节点希望多长？"),
     ],
 }
 
@@ -55,6 +49,14 @@ def _lookup(data: dict[str, Any], dotted: str) -> Any:
             return None
         value = value[part]
     return value
+
+
+def _requirement(field: str) -> tuple[str | None, str | None]:
+    for checkpoint, requirements in REQUIREMENTS.items():
+        for candidate, question in requirements:
+            if candidate == field:
+                return checkpoint, question
+    return None, None
 
 
 def is_resolved(value: Any) -> bool:
@@ -69,7 +71,8 @@ def is_resolved(value: Any) -> bool:
     return value not in (None, [], {})
 
 
-def check_readiness(config: dict[str, Any], checkpoint: str, max_questions: int = 3) -> dict[str, Any]:
+def check_readiness(config: dict[str, Any], checkpoint: str, max_questions: int = 1) -> dict[str, Any]:
+    """返回当前检查点缺失项；无论调用方参数如何，每轮最多返回一问。"""
     if checkpoint not in REQUIREMENTS:
         raise ValueError(f"unknown checkpoint: {checkpoint}")
     missing = [
@@ -77,23 +80,78 @@ def check_readiness(config: dict[str, Any], checkpoint: str, max_questions: int 
         for path, question in REQUIREMENTS[checkpoint]
         if not is_resolved(_lookup(config, path))
     ]
+    question_limit = 1
     return {
         "checkpoint": checkpoint,
         "ready": not missing,
         "missing_required": [item["field"] for item in missing],
-        "questions": missing[:max_questions],
-        "remaining_question_count": max(0, len(missing) - max_questions),
+        "questions": missing[:question_limit],
+        "remaining_question_count": max(0, len(missing) - question_limit),
     }
+
+
+def record_answer(
+    config: dict[str, Any],
+    dotted_path: str,
+    value: object,
+    basis: str,
+    updated_at: str,
+) -> dict[str, Any]:
+    """记录一个明确答案，并把被替代的值追加到采集历史。"""
+    if not dotted_path or any(not part for part in dotted_path.split(".")):
+        raise ValueError("dotted_path must contain non-empty segments")
+    if basis not in {
+        "user_supplied",
+        "project_file",
+        "approved_project_setting",
+        "assistant_proposal_approved",
+    }:
+        raise ValueError(f"unsupported answer basis: {basis}")
+
+    parts = dotted_path.split(".")
+    parent: dict[str, Any] = config
+    for part in parts[:-1]:
+        child = parent.get(part)
+        if child is None:
+            child = {}
+            parent[part] = child
+        if not isinstance(child, dict):
+            raise ValueError(f"cannot create tracked field below scalar path: {part}")
+        parent = child
+
+    leaf = parts[-1]
+    history = config.setdefault("intake_history", [])
+    if not isinstance(history, list):
+        raise ValueError("intake_history must be a list")
+    if leaf in parent:
+        history.append(
+            {
+                "field": dotted_path,
+                "previous": deepcopy(parent[leaf]),
+                "superseded_at": updated_at,
+            }
+        )
+
+    required_by, question = _requirement(dotted_path)
+    parent[leaf] = {
+        "value": value,
+        "status": "confirmed",
+        "basis": basis,
+        "required_by": required_by,
+        "question": question,
+        "updated_at": updated_at,
+    }
+    return config
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--checkpoint", required=True, choices=sorted(REQUIREMENTS))
-    parser.add_argument("--max-questions", type=int, default=3)
+    parser.add_argument("--max-questions", type=int, default=1)
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    report = check_readiness(config, args.checkpoint, max(1, args.max_questions))
+    report = check_readiness(config, args.checkpoint, args.max_questions)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["ready"] else 2
 

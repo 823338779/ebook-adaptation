@@ -1,4 +1,0 @@
-interface:
-  display_name: "Build Story Graph"
-  short_description: "Use when validated story atoms need a relation graph and natural arc boundaries."
-  default_prompt: "Use $ebook-adaptation-build-story-graph to build a graph from validated story atoms."

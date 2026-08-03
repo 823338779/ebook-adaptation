@@ -1,68 +1,131 @@
-# 改编包产物布局
+# layout v3 产物布局
 
-每个生成文件都有唯一的规范位置。不得把临时 JSON、Markdown 草稿、日志、提示词或审核备注放在无关产物旁边。
+每个文件只有一个规范位置。人工创作视图使用 Markdown/TXT；JSON/JSONL 只承担状态、索引、映射、哈希和验证证据，不复制长篇正文。
 
-## 规范目录树
+## 根目录
 
 ```text
 <adaptation-package>/
 ├── project-config.json
-├── source-inventory.json
 ├── workflow-state.json
 ├── package-manifest.json
-├── 00-project-brief.md
+├── project-brief.md
 ├── 00-control/
 │   ├── decisions/
 │   ├── reviews/
-│   └── agent-runs/
-│       └── RUN-<timestamp>/
-│           └── TASK-<id>/
-│               ├── assignment.json
-│               ├── handoff.json
-│               └── validation.json
-├── 01-source-ingestion/
-│   ├── index/source-index.json
-│   ├── structure/source-structure.json
-│   ├── segments/source-segments.jsonl
-│   ├── cache/<source-or-shard>/...
-│   ├── shards/<shard>/manifest.json
-│   └── reports/extraction-report.md
-├── 02-story-analysis/
-│   ├── manifests/
-│   ├── segment-findings/
-│   ├── chapter-facts/
-│   ├── models/
-│   ├── registers/
-│   └── reports/
-├── 03-story-atoms/
-├── 04-story-graph/
-├── 05-story-foundation/
-│   └── shards/
-├── 06-screenplay/
-│   └── shards/
-├── 07-entity-assets/
-├── 08-storyboard/
-│   ├── change-requests/
-│   └── shards/
-└── 09-release/
-    ├── profiles/
-    ├── suggestions/
-    └── reports/
+│   └── worker-runs/RUN-<timestamp>/TASK-<id>/
+├── 01-source-preparation/
+├── 02-story-understanding/
+├── 03-adaptation-design/
+├── 04-screenplay/
+├── 05-entity-bible/
+└── 06-video-task-package/
 ```
 
-根目录中的五个文件是刻意设置的入口/控制产物，不是通用输出区。阶段 1 可以创建它们。所有后续产物都放在其所属的带编号阶段目录中。`package-manifest.json` 是权威路径索引；使用方应从中解析路径，而不是搜索整个项目。
+根控制文件、`00-control/`、全局决策、批准记录和 `package-manifest.json` 只能由总控写入。Worker 只能写自己负责的数字目录和被分配的任务目录。
 
-## 放置规则
+## Step 1：原文准备
 
-- 如果规范的机器可读记录是跨分片索引，把它放在阶段根目录；分片专属记录放在对应分片内。
-- 人类可读报告放在阶段的 `reports/` 目录下，除非现有已锁定契约为报告指定了阶段根目录中的规范路径。
-- 原始提取缓存只能放在 `01-source-ingestion/cache/`；绝不能与分析产物或项目源文件混放。
-- 临时的子 Agent 任务分配、交接和验证记录只能放在 `00-control/agent-runs/`。它们不是创作产物，不得加入阶段的已批准产物集合。
-- 审核导出和决策附件放在 `00-control/reviews/` 和 `00-control/decisions/`；权威决策状态仍保存在 `workflow-state.json` 中。
-- 不得在阶段目录中创建 `final.json`、`result.json`、`output.md`、带编号副本或带时间戳草稿。使用稳定 ID 和清单版本。
-- 重试时写入新的版本化产物或隔离的 agent-run 文件；绝不覆盖已批准产物。
-- 每个阶段 Skill 都会声明允许写入的根目录。写入其外即验证失败。
+```text
+01-source-preparation/
+├── source-preparation-report.md
+├── source-inventory.json
+├── source-index.json
+├── volumes/VOL-*/manifest.json
+└── chapters/CH-*/
+    ├── source.txt
+    ├── anchors.jsonl
+    ├── manifest.json
+    └── shards/SEG-*/manifest.json
+```
 
-## 兼容性
+按原书卷、章保存。只有超长章节需要 `SEG-*` 子分片；子分片必须可逆，并且不能切断连续对白、连续动作或不可分叙述单元。
 
-对于使用早期阶段 2 扁平文件（`source-index.json`、`source-structure.json`、`source-segments.jsonl`、`01-extraction-report.md` 或 `working/source-cache/`）的现有包，原地读取，不得静默移动。记录 `layout_version: 1-legacy`，并提供显式、可逆的迁移方案。新建包使用 `layout_version: 2` 和上述目录树。
+## Step 2：故事理解
+
+```text
+02-story-understanding/
+├── story-understanding-review.md
+├── data/global-registers.json
+├── volumes/VOL-*/volume-understanding.md
+└── chapters/CH-*/
+    ├── chapter-understanding.md
+    ├── facts.jsonl
+    ├── story-atoms.jsonl
+    ├── relations.jsonl
+    └── manifest.json
+```
+
+逐章文件引用 Step 1 原文锚点。全书聚合只引用逐章记录，不把各章正文复制进单一 JSON。
+
+## Step 3：改编设计
+
+```text
+03-adaptation-design/
+├── adaptation-design.md
+├── data/arc-index.json
+└── arcs/ARC-*/
+    ├── story-foundation.md
+    ├── beats.jsonl
+    ├── atom-dispositions.jsonl
+    └── manifest.json
+```
+
+从本步开始按故事弧聚合；章节仍作为溯源边界，不能被丢失。
+
+## Step 4：连续剧本
+
+```text
+04-screenplay/
+├── screenplay-review.md
+├── data/scene-index.json
+├── data/semantic-action-claims.jsonl
+└── arcs/ARC-*/
+    ├── screenplay.md
+    └── scenes/SCENE-*/
+        ├── scene-state.json
+        ├── dialogue-blocks.jsonl
+        └── manifest.json
+```
+
+剧本正文只存在于按故事弧拆分的 `screenplay.md`。sidecar 保存场景、对白、连续性与动作声明的结构化索引。
+
+## Step 5：实体圣经
+
+```text
+05-entity-bible/
+├── entity-bible.md
+├── entity-bible-review.md
+└── data/
+    ├── entity-candidates.jsonl
+    ├── provisional-entity-cards.jsonl
+    ├── entity-registry.json
+    └── scene-entity-backfill.jsonl
+```
+
+审核前只允许候选与临时卡；精确审核包获批后才能创建稳定实体注册表和场景回填。
+
+## Step 6：视频任务包
+
+```text
+06-video-task-package/
+├── video-package-review.md
+├── data/
+│   ├── shot-index.jsonl
+│   ├── node-index.jsonl
+│   └── continuity.jsonl
+├── arcs/ARC-*/storyboard.md
+└── nodes/NODE-*/
+    ├── video-node-task.md
+    └── manifest.json
+```
+
+逐节点 Markdown 是人工和生成执行者使用的任务正文；JSONL 保存镜头/节点次序、引用、连续性、哈希和 QC。任务包不得包含实际生成的图片、视频或音频。
+
+## 版本与不可变性
+
+- 新建包固定为 `layout_version: 3`。
+- 新总控对 layout v2 只读；迁移必须写到不同目标目录。
+- 已批准文件不可原地覆盖。修订创建新版本并使下游进入 `revision_required`。
+- 临时 assignment、handoff 和 validation 只放在 `00-control/worker-runs/`，不属于创作批准物。
+- 不创建含义不明的 `final.json`、`result.json` 或 `output.md`。
