@@ -1,0 +1,3 @@
+{"shot_id":"SHOT-000001","scene_id":"SCENE-0001","duration_seconds":3,"visual":"watcher studies the notice","performance":"The watcher reads the notice.","dialogue_audio":null,"entity_ids":["CHAR-001"],"end_state":"The notice is understood."}
+{"shot_id":"SHOT-000002","scene_id":"SCENE-0001","duration_seconds":5,"visual":"guide offers a route card","performance":"The guide gives the watcher a route card.","dialogue_audio":null,"entity_ids":["CHAR-001","CHAR-002","PROP-001"],"end_state":"The route is known."}
+{"shot_id":"SHOT-000003","scene_id":"SCENE-0002","duration_seconds":4,"visual":"watcher enters the passage","performance":"The watcher enters the passage.","dialogue_audio":null,"entity_ids":["CHAR-001","LOC-001"],"end_state":"The search begins."}

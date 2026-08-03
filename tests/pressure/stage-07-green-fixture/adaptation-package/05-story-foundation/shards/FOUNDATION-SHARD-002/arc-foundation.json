@@ -1,0 +1,12 @@
+{
+  "arc_id": "ARC-002",
+  "shard_id": "FOUNDATION-SHARD-002",
+  "foundation_statement": "Lio takes the remaining route, opens the relay store, learns fuel alone is insufficient, accepts Nera's help, relights the beacon, and restores the boats' guide.",
+  "source_atom_ids": ["ATOM-SRC-0005", "ATOM-SRC-0006", "ATOM-SRC-0007", "ATOM-SRC-0008", "ATOM-SRC-0009", "ATOM-SRC-0010", "ATOM-SRC-0011"],
+  "beat_ids": ["BEAT-0005", "BEAT-0006", "BEAT-0007", "BEAT-0008", "BEAT-0009", "BEAT-0010"],
+  "adaptation_atom_ids": ["ATOM-ADP-0002"],
+  "preserved_motive": "Lio continues the source-stated goal of restoring the beacon before sunset.",
+  "climax_atom_id": "ATOM-SRC-0010",
+  "ending_state": "The beacon is lit before sunset and boats can navigate by it.",
+  "provenance": {"source_id":"SRC-001","source_sha256":"b9ca430ec59216a3bffcd06a52290ecb2ac2197fdf4d3fa6020d1003e83d4226"}
+}

@@ -1,0 +1,8 @@
+{
+  "stage": 6,
+  "inputs": {"stage_05_status":"approved","source_atom_count":11,"source_sha256":"b9ca430ec59216a3bffcd06a52290ecb2ac2197fdf4d3fa6020d1003e83d4226","stage_05_artifacts":["04-story-graph/story-arcs.json","04-story-graph/story-graph-qc.md"]},
+  "inventories": {"shards":2,"beats":10,"dramatic_functions":10,"adaptation_atoms":2,"adaptation_claims":2,"retained_source_atoms":11,"omissions":0,"deferrals":0,"package_manifest_artifacts":23},
+  "validation": {"allowed_operations_exact":true,"all_retained_source_atoms_mapped":true,"all_source_and_adaptation_mappings_reciprocal":true,"all_omissions_or_deferrals_explained":true,"adaptation_atoms_have_served_source_ids":true,"adaptation_claim_ledgers_resolve":true,"adaptation_claims_introduce_no_new_story_facts":true,"adaptation_atoms_are_allowed_bridges":true,"exactly_one_structured_function_per_beat":true,"source_order_preserved":true,"character_motives_preserved":true,"climax_atom_id":"ATOM-SRC-0010","unsupported_rival_trauma_or_facts_found":false,"platform_timing_or_hooks_found":false,"json_parse_passed":true,"package_and_shard_manifest_references_resolve":true},
+  "blocked_issues": [],
+  "decision": {"status":"needs_review","decision_id":"DEC-006-001","question":"Approve or revise this source-locked continuous story foundation before Stage 7 screenplay work?","next_stage_permitted":false}
+}

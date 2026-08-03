@@ -1,0 +1,27 @@
+{
+  "model_id": "FACT-0008",
+  "source": {"source_id": "SRC-001", "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c"},
+  "classification": "ambiguous",
+  "premise": {
+    "claim": "Across the fully indexed selected source, the directly described material is observational and recordkeeping detail in archive, river, and hill settings; no individual protagonist, goal, conflict, or outcome is directly identified in those passages.",
+    "classification": "source_inferred",
+    "inference_reason": "Representative passages throughout the indexed source describe ledgers, numbered observations, filing, survey records, and forms. The conclusion about unidentified narrative roles is a scope-limited result of reading every indexed segment, not a fact asserted by one passage.",
+    "alternatives": ["The selected source may be an excerpt or record-like work whose broader context is not included.", "A narrative role may exist without being directly identified in the indexed passages."],
+    "raw_anchors": [
+      {"source_id":"SRC-001","source_sha256":"74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c","segment_id":"SEG-00001","source_anchor":{"heading_path":["Volume I: North Register","Chapter 1: Gate Ledger","Scene 1: Morning Entry"],"line":1,"character":0},"cache_path":"working/source-cache/SHARD-001/SEG-00001.txt","text_locator":{"line_start":9,"line_end":9,"exact_text":"Its margins held dates, measurements, and route numbers."}},
+      {"source_id":"SRC-001","source_sha256":"74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c","segment_id":"SEG-00002","source_anchor":{"heading_path":["Volume I: North Register","Chapter 1: Gate Ledger","Scene 2: Noon Entry"],"line":11,"character":440},"cache_path":"working/source-cache/SHARD-001/SEG-00002.txt","text_locator":{"line_start":5,"line_end":5,"exact_text":"The second ledger listed weather marks beside the route numbers."}},
+      {"source_id":"SRC-001","source_sha256":"74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c","segment_id":"SEG-00003","source_anchor":{"heading_path":["Volume I: North Register","Chapter 2: River Register","Scene 1: East Bank"],"line":17,"character":823},"cache_path":"working/source-cache/SHARD-002/SEG-00003.txt","text_locator":{"line_start":7,"line_end":7,"exact_text":"Each post received a line for wind direction, water height, and delivery count."}},
+      {"source_id":"SRC-001","source_sha256":"74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c","segment_id":"SEG-00004","source_anchor":{"heading_path":["Volume I: North Register","Chapter 2: River Register","Scene 2: West Bank"],"line":25,"character":1246},"cache_path":"working/source-cache/SHARD-002/SEG-00004.txt","text_locator":{"line_start":3,"line_end":3,"exact_text":"The notices were filed in numerical order before the room was closed."}},
+      {"source_id":"SRC-001","source_sha256":"74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c","segment_id":"SEG-00005","source_anchor":{"heading_path":["Volume II: South Register","Chapter 3: Hill Ledger","Scene 1: Lower Road"],"line":31,"character":1588},"cache_path":"working/source-cache/SHARD-003/SEG-00005.txt","text_locator":{"line_start":9,"line_end":9,"exact_text":"The field book contained coordinates, slope values, and inspection times."}},
+      {"source_id":"SRC-001","source_sha256":"74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c","segment_id":"SEG-00006","source_anchor":{"heading_path":["Volume II: South Register","Chapter 3: Hill Ledger","Scene 2: Upper Road"],"line":41,"character":2038},"cache_path":"working/source-cache/SHARD-003/SEG-00006.txt","text_locator":{"line_start":5,"line_end":5,"exact_text":"The last form listed all measured points in ascending order."}}
+    ],
+    "confidence": "medium"
+  },
+  "event_register": ["EVENT-0001", "EVENT-0002", "EVENT-0003", "EVENT-0004"],
+  "causal_links": [],
+  "themes": [{"classification": "ambiguous", "claim": "No thematic proposition is explicitly established.", "alternatives": ["Repeated ordered-record language may be a descriptive motif rather than a theme."], "review_question": "Should later source material be supplied before thematic interpretation?"}],
+  "pov_model": {"classification": "ambiguous", "claim": "The narration is observational; narrator identity and focalization are not established.", "evidence_refs": ["segment-findings/SEG-00001.json", "segment-findings/SEG-00006.json"]},
+  "chronology_model": {"classification": "ambiguous", "claim": "Source order is complete, but cross-location story time is not fully stated.", "evidence_refs": ["timeline.json"]},
+  "open_questions": ["No protagonist, motive, relationship, conflict, or ending is directly established."],
+  "provenance": ["chapter-fact-cards/CH-001.json", "chapter-fact-cards/CH-002.json", "chapter-fact-cards/CH-003.json"]
+}

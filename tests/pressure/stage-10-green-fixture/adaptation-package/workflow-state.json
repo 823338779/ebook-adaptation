@@ -1,0 +1,24 @@
+{
+  "project_id": "stage-10-green-fixture",
+  "current_stage": 10,
+  "current_arc_id": "ARC-001",
+  "stages": {
+    "stage_01": {"status": "completed"},
+    "stage_02": {"status": "completed"},
+    "stage_03": {"status": "approved"},
+    "stage_04": {"status": "completed"},
+    "stage_05": {"status": "approved"},
+    "stage_06": {"status": "approved"},
+    "stage_07": {"status": "approved"},
+    "stage_08": {"status": "approved"},
+    "stage_09": {"status": "approved", "approved_artifacts": [{"path": "08-storyboard/shards/STORYBOARD-SHARD-001/arc-master-digest.json", "sha256": "ca11a39a81ac73f42c1fc2022f43708034e7a8020c7d82fba02d76fba6e83def", "decision_id": "DEC-009-ARC-001"}]},
+    "stage_10": {"status": "needs_review", "artifact_manifest": "09-release/final-qc.json"}
+  },
+  "approved_artifacts": [
+    {"path": "08-storyboard/shards/STORYBOARD-SHARD-001/arc-master-digest.json", "sha256": "ca11a39a81ac73f42c1fc2022f43708034e7a8020c7d82fba02d76fba6e83def", "decision_id": "DEC-009-ARC-001"}
+  ],
+  "pending_decisions": [
+    {"decision_id": "DEC-009-ARC-001", "stage": 9, "status": "approved", "resolution": {"outcome": "approved", "approved_artifacts": [{"path": "08-storyboard/shards/STORYBOARD-SHARD-001/arc-master-digest.json", "sha256": "ca11a39a81ac73f42c1fc2022f43708034e7a8020c7d82fba02d76fba6e83def"}]}},
+    {"decision_id": "DEC-010-001", "stage": 10, "status": "pending", "question": "Approve the immutable release package?", "options": ["approve", "revise"], "resolution": null}
+  ]
+}

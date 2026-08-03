@@ -1,0 +1,19 @@
+{
+  "project_id": "ADAPT-PRESSURE-STAGE3",
+  "execution_mode": "key-gates",
+  "current_stage": 3,
+  "current_arc_id": null,
+  "stages": {
+    "stage_03": {
+      "status": "needs_review",
+      "approval_required": true,
+      "approved_at": null,
+      "artifact_manifest": "02-source-analysis/manifest.json"
+    }
+  },
+  "approved_artifacts": [],
+  "pending_decisions": [
+    "Approve or revise the stage 3 source analysis."
+  ],
+  "revision_history": []
+}

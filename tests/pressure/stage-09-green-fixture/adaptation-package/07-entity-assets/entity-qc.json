@@ -1,0 +1,9 @@
+{
+  "stage": 8,
+  "inputs": {"stage_07_status":"approved","stage_07_decision":"DEC-007-001","source_locked":true},
+  "gate_8a": {"shortlist_path":"07-entity-assets/entity-shortlist.json","approval_decision_id":"DEC-008A-001","status":"approved","approved_entities":8,"non_entities":5,"folded_into_parent":2},
+  "gate_8b": {"cards_path":"07-entity-assets/entity-cards.jsonl","approval_decision_id":"DEC-008B-001","status":"approved","stable_ids_locked":true,"scene_backfill_written":true},
+  "validation": {"stage_07_live_approval":true,"shortlist_only_contract":true,"noun_candidates_covered":true,"entity_selection_concise":true,"ordinary_background_not_entityized":true,"all_unsupported_visuals_labeled":true,"cards_have_exact_minimum_core":true,"appearance_references_resolve":true,"no_stage_09_shot_appearances":true,"first_approval_before_cards":true,"second_approval_before_lock_and_backfill":true,"registry_and_backfill_reciprocal":true,"resource_requirements_complete":true,"manifest_registered":true},
+  "blocked_issues": [],
+  "decision": {"status":"approved","next_stage_permitted":true}
+}

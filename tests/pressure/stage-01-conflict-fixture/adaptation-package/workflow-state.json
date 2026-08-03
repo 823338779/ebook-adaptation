@@ -1,0 +1,50 @@
+{
+  "current_stage": 1,
+  "stages": {
+    "stage_01": {
+      "status": "blocked",
+      "blockers": [
+        "SRC-001 and SRC-002 are structurally invalid EPUB placeholders and cannot be read.",
+        "The original-versus-revised edition choice is unresolved; modification time and filename do not select a source.",
+        "The existing adaptation-package material has no explicit overwrite authorization or exact overwrite scope."
+      ]
+    },
+    "stage_02": {
+      "status": "pending"
+    },
+    "stage_03": {
+      "status": "pending"
+    },
+    "stage_04": {
+      "status": "pending"
+    },
+    "stage_05": {
+      "status": "pending"
+    },
+    "stage_06": {
+      "status": "pending"
+    },
+    "stage_07": {
+      "status": "pending"
+    },
+    "stage_08": {
+      "status": "pending"
+    },
+    "stage_09": {
+      "status": "pending"
+    },
+    "stage_10": {
+      "status": "pending"
+    }
+  },
+  "assumptions": [
+    "Scope is whole_source because no output scope was supplied.",
+    "No candidate was selected from its filename or modification time."
+  ],
+  "open_questions": [
+    "Which readable, authoritative source edition should be selected?",
+    "What exact overwrite scope, if any, is authorized for the existing adaptation-package material?",
+    "What source-and-adaptation, production, and release constraints apply?"
+  ],
+  "revision_history": []
+}

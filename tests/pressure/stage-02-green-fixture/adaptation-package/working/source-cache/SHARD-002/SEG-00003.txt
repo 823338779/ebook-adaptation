@@ -1,0 +1,8 @@
+## Chapter 2: River Register
+
+### Scene 1: East Bank
+
+The east-bank station used a narrow desk and two plain chairs. A window faced the river and a clock faced the desk. The station book followed the numbered posts from one to twelve.
+
+Each post received a line for wind direction, water height, and delivery count. The columns remained evenly spaced. At the bottom of the sheet, a divider separated the next observation.
+

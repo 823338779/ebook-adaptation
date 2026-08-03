@@ -1,0 +1,131 @@
+{
+  "segment_id": "SEG-00002",
+  "reading_order": 2,
+  "observations": [
+    {
+      "finding_id": "FACT-0002",
+      "classification": "source_direct",
+      "claim": "The map cabinet remains against the north wall and its drawers stay closed.",
+      "source_segments": [
+        "SEG-00002"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00002",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 1: Gate Ledger",
+              "Scene 2: Noon Entry"
+            ],
+            "line": 3,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-001/SEG-00002.txt",
+          "text_locator": {
+            "line_start": 3,
+            "line_end": 3,
+            "exact_text": "The map cabinet remained against the north wall, and its drawers stayed closed."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "candidate_events": [
+    {
+      "event_id": "EVENT-0002",
+      "classification": "source_direct",
+      "claim": "At noon, a bell marks the change of watch.",
+      "source_segments": [
+        "SEG-00002"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00002",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 1: Gate Ledger",
+              "Scene 2: Noon Entry"
+            ],
+            "line": 3,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-001/SEG-00002.txt",
+          "text_locator": {
+            "line_start": 3,
+            "line_end": 3,
+            "exact_text": "At noon, the bell marked the change of watch."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "actors": [],
+  "pov": {
+    "classification": "ambiguous",
+    "ambiguity": "No internal perspective is stated.",
+    "alternatives": [
+      "external observational narration"
+    ],
+    "review_question": "No resolution available in this segment.",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00002",
+        "cache_path": "working/source-cache/SHARD-001/SEG-00002.txt",
+        "text_locator": {
+          "line_start": 3,
+          "line_end": 3,
+          "exact_text": "Footsteps passed through the corridor one pair at a time."
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 1: Gate Ledger",
+            "Scene 2: Noon Entry"
+          ],
+          "line": 11,
+          "character": 440
+        }
+      }
+    ]
+  },
+  "chronology": {
+    "classification": "source_direct",
+    "claim": "This segment follows the morning scene and is labeled Noon Entry.",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00002",
+        "cache_path": "working/source-cache/SHARD-001/SEG-00002.txt",
+        "text_locator": {
+          "line_start": 1,
+          "line_end": 1,
+          "exact_text": "### Scene 2: Noon Entry"
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 1: Gate Ledger",
+            "Scene 2: Noon Entry"
+          ],
+          "line": 11,
+          "character": 440
+        }
+      }
+    ]
+  },
+  "open_questions": [
+    "The source does not identify the people whose footsteps are heard."
+  ],
+  "prohibited_content_check": "passed"
+}

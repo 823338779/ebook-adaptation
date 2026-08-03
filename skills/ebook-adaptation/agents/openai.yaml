@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ebook Adaptation Controller"
+  short_description: "Use when a staged ebook adaptation needs safe routing or an approval decision."
+  default_prompt: "Use $ebook-adaptation to safely resume my staged ebook adaptation workflow."

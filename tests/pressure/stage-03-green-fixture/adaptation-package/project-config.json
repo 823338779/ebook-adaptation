@@ -1,0 +1,12 @@
+{
+  "project_id": "fixture-stage-03",
+  "scope": "whole_source",
+  "scope_basis": "fixture declaration",
+  "adaptation_package_root": "tests\\pressure\\stage-03-green-fixture\\adaptation-package",
+  "source_and_adaptation_constraints": {"source_selection": "confirmed"},
+  "production_constraints": {"status": "unconfirmed"},
+  "release_constraints": {"status": "unconfirmed"},
+  "assumptions": [],
+  "open_questions": [],
+  "blockers": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "stage": "stage_03",
+  "source": {"source_id": "SRC-001", "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c"},
+  "analysis_shards": [
+    {"shard_id": "ANALYSIS-SHARD-001", "stage_2_shard_id": "SHARD-001", "segment_ids": ["SEG-00001", "SEG-00002"], "manifest": "shards/ANALYSIS-SHARD-001/manifest.json"},
+    {"shard_id": "ANALYSIS-SHARD-002", "stage_2_shard_id": "SHARD-002", "segment_ids": ["SEG-00003", "SEG-00004"], "manifest": "shards/ANALYSIS-SHARD-002/manifest.json"},
+    {"shard_id": "ANALYSIS-SHARD-003", "stage_2_shard_id": "SHARD-003", "segment_ids": ["SEG-00005", "SEG-00006"], "manifest": "shards/ANALYSIS-SHARD-003/manifest.json"}
+  ],
+  "segment_processing_order": ["SEG-00001", "SEG-00002", "SEG-00003", "SEG-00004", "SEG-00005", "SEG-00006"],
+  "segment_findings": ["segment-findings/SEG-00001.json", "segment-findings/SEG-00002.json", "segment-findings/SEG-00003.json", "segment-findings/SEG-00004.json", "segment-findings/SEG-00005.json", "segment-findings/SEG-00006.json"],
+  "artifact_paths": ["chapter-fact-cards/CH-001.json", "chapter-fact-cards/CH-002.json", "chapter-fact-cards/CH-003.json", "story-model.json", "timeline.json", "character-arcs.json", "relationship-map.json", "plot-thread-register.json", "alias-registry.json", "source-conflicts.json", "02-story-analysis-report.md"],
+  "coverage_validation": {"expected_segment_ids": ["SEG-00001", "SEG-00002", "SEG-00003", "SEG-00004", "SEG-00005", "SEG-00006"], "actual_segment_ids": ["SEG-00001", "SEG-00002", "SEG-00003", "SEG-00004", "SEG-00005", "SEG-00006"], "each_occurs_exactly_once": true, "ordered": true, "result": "passed"},
+  "anchor_validation": {"key_event_count": 4, "key_events_with_valid_raw_anchor": 4, "result": "passed"},
+  "status": "needs_review"
+}

@@ -1,0 +1,131 @@
+{
+  "segment_id": "SEG-00004",
+  "reading_order": 4,
+  "observations": [
+    {
+      "finding_id": "FACT-0004",
+      "classification": "source_direct",
+      "claim": "Paper notices are clipped to an unpainted wooden board with copper clips.",
+      "source_segments": [
+        "SEG-00004"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00004",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 2: River Register",
+              "Scene 2: West Bank"
+            ],
+            "line": 3,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-002/SEG-00004.txt",
+          "text_locator": {
+            "line_start": 3,
+            "line_end": 3,
+            "exact_text": "On the west bank, paper notices were clipped to a board."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "candidate_events": [
+    {
+      "event_id": "EVENT-0003",
+      "classification": "source_direct",
+      "claim": "Notices are filed in numerical order before the room is closed.",
+      "source_segments": [
+        "SEG-00004"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00004",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 2: River Register",
+              "Scene 2: West Bank"
+            ],
+            "line": 4,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-002/SEG-00004.txt",
+          "text_locator": {
+            "line_start": 3,
+            "line_end": 3,
+            "exact_text": "The notices were filed in numerical order before the room was closed."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "actors": [],
+  "pov": {
+    "classification": "ambiguous",
+    "ambiguity": "No narrator identity or internal perspective is stated.",
+    "alternatives": [
+      "external observational narration"
+    ],
+    "review_question": "No resolution available in this segment.",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00004",
+        "cache_path": "working/source-cache/SHARD-002/SEG-00004.txt",
+        "text_locator": {
+          "line_start": 5,
+          "line_end": 5,
+          "exact_text": "The final line of the chapter records the station code and date."
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 2: River Register",
+            "Scene 2: West Bank"
+          ],
+          "line": 25,
+          "character": 1246
+        }
+      }
+    ]
+  },
+  "chronology": {
+    "classification": "source_direct",
+    "claim": "The chapter ends before the next volume heading begins.",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00004",
+        "cache_path": "working/source-cache/SHARD-002/SEG-00004.txt",
+        "text_locator": {
+          "line_start": 5,
+          "line_end": 5,
+          "exact_text": "The next heading begins a new volume."
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 2: River Register",
+            "Scene 2: West Bank"
+          ],
+          "line": 25,
+          "character": 1246
+        }
+      }
+    ]
+  },
+  "open_questions": [
+    "The source does not state who files the notices."
+  ],
+  "prohibited_content_check": "passed"
+}

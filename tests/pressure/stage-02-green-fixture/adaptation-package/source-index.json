@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-001",
+  "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+  "source_inventory_path": "source-inventory.json",
+  "adapter": {
+    "name": "markdown-native-reader",
+    "version": "PowerShell/.NET UTF-8 ReadAllText",
+    "normalization": "none"
+  },
+  "extraction_timestamp": "2026-08-03T03:03:26.3060070+08:00",
+  "declared_range": {"start_ordinal": 0, "end_ordinal": 2345, "unit": "UTF-8 Markdown character offset"},
+  "coverage": {"status": "complete", "covered_start_ordinal": 0, "covered_end_ordinal": 2345, "gaps": [], "overlaps": []},
+  "segment_ids": ["SEG-00001", "SEG-00002", "SEG-00003", "SEG-00004", "SEG-00005", "SEG-00006"],
+  "artifact_manifest": {
+    "source_index": "source-index.json",
+    "source_structure": "source-structure.json",
+    "source_segments": "source-segments.jsonl",
+    "extraction_report": "01-extraction-report.md",
+    "cache_root": "working/source-cache/",
+    "shard_manifests": [
+      "working/source-cache/SHARD-001/manifest.json",
+      "working/source-cache/SHARD-002/manifest.json",
+      "working/source-cache/SHARD-003/manifest.json"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "source_id": "SRC-001",
+  "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+  "nodes": [
+    {"node_id":"VOL-001","node_type":"volume","parent_id":null,"order":1,"title":"Volume I: North Register","anchor_range":{"start":{"line":1,"character":0},"end":{"line":30,"character":1588}}},
+    {"node_id":"CH-001","node_type":"chapter","parent_id":"VOL-001","order":1,"title":"Chapter 1: Gate Ledger","anchor_range":{"start":{"line":3,"character":28},"end":{"line":16,"character":823}}},
+    {"node_id":"SC-001","node_type":"scene","parent_id":"CH-001","order":1,"title":"Scene 1: Morning Entry","anchor_range":{"start":{"line":5,"character":55},"end":{"line":10,"character":440}}},
+    {"node_id":"SC-002","node_type":"scene","parent_id":"CH-001","order":2,"title":"Scene 2: Noon Entry","anchor_range":{"start":{"line":11,"character":440},"end":{"line":16,"character":823}}},
+    {"node_id":"CH-002","node_type":"chapter","parent_id":"VOL-001","order":2,"title":"Chapter 2: River Register","anchor_range":{"start":{"line":17,"character":823},"end":{"line":30,"character":1588}}},
+    {"node_id":"SC-003","node_type":"scene","parent_id":"CH-002","order":1,"title":"Scene 1: East Bank","anchor_range":{"start":{"line":19,"character":853},"end":{"line":24,"character":1246}}},
+    {"node_id":"SC-004","node_type":"scene","parent_id":"CH-002","order":2,"title":"Scene 2: West Bank","anchor_range":{"start":{"line":25,"character":1246},"end":{"line":30,"character":1588}}},
+    {"node_id":"VOL-002","node_type":"volume","parent_id":null,"order":2,"title":"Volume II: South Register","anchor_range":{"start":{"line":31,"character":1588},"end":{"line":45,"character":2345}}},
+    {"node_id":"CH-003","node_type":"chapter","parent_id":"VOL-002","order":1,"title":"Chapter 3: Hill Ledger","anchor_range":{"start":{"line":33,"character":1617},"end":{"line":45,"character":2345}}},
+    {"node_id":"SC-005","node_type":"scene","parent_id":"CH-003","order":1,"title":"Scene 1: Lower Road","anchor_range":{"start":{"line":35,"character":1644},"end":{"line":40,"character":2038}}},
+    {"node_id":"SC-006","node_type":"scene","parent_id":"CH-003","order":2,"title":"Scene 2: Upper Road","anchor_range":{"start":{"line":41,"character":2038},"end":{"line":45,"character":2345}}}
+  ]
+}

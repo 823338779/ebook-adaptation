@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "path": "tests\\pressure\\stage-02-green-fixture\\sources\\field-notes.md",
+      "filename": "field-notes.md",
+      "format": "markdown",
+      "size_bytes": 2345,
+      "modified_at": "2026-08-03T03:02:17+08:00",
+      "sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+      "readability": "readable: UTF-8 Markdown fixture",
+      "proposed_use": "selected adaptation source fixture",
+      "selection_status": "selected"
+    }
+  ],
+  "edition_conflicts": [],
+  "unreadable_sources": [],
+  "inventory_timestamp": "2026-08-03T03:02:17+08:00"
+}

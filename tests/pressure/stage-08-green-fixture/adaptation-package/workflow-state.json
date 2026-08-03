@@ -1,0 +1,25 @@
+{
+  "project_id": "stage-07-green-fixture",
+  "execution_mode": "key-gates",
+  "current_stage": 8,
+  "current_arc_id": null,
+  "stages": {
+    "stage_01": {"status": "completed"},
+    "stage_02": {"status": "completed"},
+    "stage_03": {"status": "approved", "approved_artifacts": ["02-story-analysis/analysis-manifest.json"]},
+    "stage_04": {"status": "completed", "artifacts": ["03-story-atoms/story-atoms.jsonl", "03-story-atoms/atom-source-coverage.json", "03-story-atoms/atom-ambiguities.json", "03-story-atoms/atomization-report.md", "03-story-atoms/verbatim-dialogue-spans.json"]},
+    "stage_05": {"status": "approved", "approval_required": true, "artifact_manifest": "04-story-graph/story-graph-qc.md", "approved_artifacts": ["04-story-graph/story-arcs.json", "04-story-graph/story-graph-qc.md"]},
+    "stage_06": {"status": "approved", "approval_required": true, "artifact_manifest": "05-story-foundation/foundation-qc.json", "approved_artifacts": ["05-story-foundation/foundation-qc.json"]},
+    "stage_07": {"status": "approved", "approval_required": true, "artifact_manifest": "06-screenplay/screenplay-qc.json", "approved_artifacts": ["06-screenplay/screenplay-qc.json"]},
+    "stage_08": {"status": "approved", "approval_required": true, "artifact_manifest": "07-entity-assets/entity-qc.json", "approved_artifacts": ["07-entity-assets/entity-registry.json", "07-entity-assets/scene-entity-backfill.json"]}
+  },
+  "approved_artifacts": ["02-story-analysis/analysis-manifest.json", "03-story-atoms/story-atoms.jsonl", "03-story-atoms/atom-source-coverage.json", "03-story-atoms/atom-ambiguities.json", "03-story-atoms/atomization-report.md", "03-story-atoms/verbatim-dialogue-spans.json", "04-story-graph/story-arcs.json", "04-story-graph/story-graph-qc.md", "05-story-foundation/foundation-qc.json"],
+  "pending_decisions": [
+    {"decision_id": "DEC-005-001", "stage": 5, "question": "Approve ARC-001 and ARC-002 boundaries and the source-locked relation graph before Stage 6?", "status": "approved", "options": ["approve", "revise"], "resolution": "Synthetic fixture approval recorded only for Stage-6 validation."},
+    {"decision_id": "DEC-006-001", "stage": 6, "question": "Approve or revise the source-locked continuous story foundation before screenplay work?", "status": "approved", "options": ["approve", "revise"], "resolution": "Synthetic fixture approval recorded only for Stage-7 validation."},
+    {"decision_id": "DEC-007-001", "stage": 7, "question": "Approve or revise the continuous screenplay before entity design?", "status": "approved", "options": ["approve", "revise"], "resolution": "Synthetic fixture approval recorded only for Stage-8 validation."},
+    {"decision_id": "DEC-008A-001", "stage": 8, "question": "Approve or revise the concise entity shortlist before minimum-card work?", "status": "approved", "options": ["approve", "revise"], "resolution": "Synthetic fixture approval recorded only for Gate 8B validation."},
+    {"decision_id": "DEC-008B-001", "stage": 8, "question": "Approve or revise the minimum entity cards and visualization inferences before locking IDs and scene backfill?", "status": "approved", "options": ["approve", "revise"], "resolution": "Synthetic fixture approval recorded only for stable entity registry validation."}
+  ],
+  "revision_history": []
+}

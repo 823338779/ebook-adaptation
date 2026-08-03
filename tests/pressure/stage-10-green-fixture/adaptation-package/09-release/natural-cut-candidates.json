@@ -1,0 +1,6 @@
+{
+  "candidates": [
+    {"after_shot_id": "SHOT-000001", "reason_type": "action_complete", "reason": "The notice has been fully read."},
+    {"after_shot_id": "SHOT-000002", "reason_type": "decision", "reason": "The route information is complete before movement begins."}
+  ]
+}

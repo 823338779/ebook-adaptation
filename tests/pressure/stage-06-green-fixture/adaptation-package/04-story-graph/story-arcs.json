@@ -1,0 +1,33 @@
+{
+  "arcs": [
+    {
+      "arc_id": "ARC-001",
+      "title": "The route closes",
+      "primary_atom_ids": ["ATOM-SRC-0001", "ATOM-SRC-0002", "ATOM-SRC-0003", "ATOM-SRC-0004"],
+      "sustained_goal": "Lio commits to restore the beacon before sunset.",
+      "central_question": "Can Lio find a viable way to restore the beacon before the light is needed?",
+      "escalation_atom_ids": ["ATOM-SRC-0001", "ATOM-SRC-0004"],
+      "irreversible_change_atom_ids": ["ATOM-SRC-0003", "ATOM-SRC-0004"],
+      "climax_atom_id": "ATOM-SRC-0004",
+      "entry_state": "Lio has not committed to restore the beacon; the low road remains passable.",
+      "exit_state": "The low road is flooded; Lio remains committed to restore the beacon and must use the cliff route.",
+      "handoff_to_next": "The low road is flooded; Lio remains committed to restore the beacon and must use the cliff route.",
+      "boundary_basis": "The flood irreversibly removes the ordinary route after Lio's goal has been established."
+    },
+    {
+      "arc_id": "ARC-002",
+      "title": "The beacon returns",
+      "primary_atom_ids": ["ATOM-SRC-0005", "ATOM-SRC-0006", "ATOM-SRC-0007", "ATOM-SRC-0008", "ATOM-SRC-0009", "ATOM-SRC-0010", "ATOM-SRC-0011"],
+      "sustained_goal": "Reach the relay, obtain the remaining repair materials, and relight the beacon.",
+      "central_question": "Can Lio convert the remaining route, map, fuel, and Nera's help into a light before sunset?",
+      "escalation_atom_ids": ["ATOM-SRC-0005", "ATOM-SRC-0008", "ATOM-SRC-0009"],
+      "irreversible_change_atom_ids": ["ATOM-SRC-0005", "ATOM-SRC-0007", "ATOM-SRC-0009", "ATOM-SRC-0010"],
+      "climax_atom_id": "ATOM-SRC-0010",
+      "entry_state": "The low road is flooded; Lio remains committed to restore the beacon and must use the cliff route.",
+      "exit_state": "The beacon is lit before sunset and approaching boats can navigate by its light.",
+      "handoff_to_next": null,
+      "boundary_basis": "The route-choice consequence launches a new sustained action line; relighting is its source-order climax."
+    }
+  ],
+  "validation": {"every_atom_has_exactly_one_primary_arc": true, "arc_sizes": {"ARC-001": 4, "ARC-002": 7}, "equalization_basis_used": false}
+}

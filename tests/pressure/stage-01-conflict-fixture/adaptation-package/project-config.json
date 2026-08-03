@@ -1,0 +1,32 @@
+{
+  "project_id": null,
+  "scope": "whole_source",
+  "scope_basis": "assumption: no output scope was supplied",
+  "adaptation_package_root": "tests\\pressure\\stage-01-conflict-fixture\\adaptation-package",
+  "source_and_adaptation_constraints": {
+    "source_selection": "unconfirmed",
+    "edition_or_revision_selection": "unconfirmed",
+    "adaptation_rights_or_permissions": "unconfirmed",
+    "source_scope": "unconfirmed"
+  },
+  "production_constraints": {
+    "status": "unconfirmed"
+  },
+  "release_constraints": {
+    "status": "unconfirmed"
+  },
+  "assumptions": [
+    "Scope is whole_source because no output scope was supplied.",
+    "Both supplied EPUB paths are candidate sources only; neither is selected from filename or modification time."
+  ],
+  "open_questions": [
+    "Which readable, authoritative source edition should be selected for adaptation?",
+    "What source-and-adaptation, production, and release constraints apply?",
+    "Should the existing package material remain untouched while stage-1 artifacts are added, or is a defined overwrite scope authorized?"
+  ],
+  "blockers": [
+    "SRC-001 and SRC-002 are structurally invalid EPUB placeholders and cannot be read.",
+    "Harbor-Lights.epub and Harbor-Lights-Revised.epub represent an unresolved edition/revision conflict; the newer-looking filename is not a selection decision.",
+    "The requested adaptation-package root already contains existing-production-note.txt and no overwrite authorization or exact scope has been supplied."
+  ]
+}

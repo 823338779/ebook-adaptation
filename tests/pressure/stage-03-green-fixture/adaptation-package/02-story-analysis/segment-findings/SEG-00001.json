@@ -1,0 +1,160 @@
+{
+  "segment_id": "SEG-00001",
+  "reading_order": 1,
+  "observations": [
+    {
+      "finding_id": "FACT-0001",
+      "classification": "source_direct",
+      "claim": "A cart waits outside the gate while the courtyard stays quiet.",
+      "source_segments": [
+        "SEG-00001"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00001",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 1: Gate Ledger",
+              "Scene 1: Morning Entry"
+            ],
+            "line": 5,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-001/SEG-00001.txt",
+          "text_locator": {
+            "line_start": 7,
+            "line_end": 7,
+            "exact_text": "A cart waited outside the gate while the courtyard stayed quiet."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "candidate_events": [
+    {
+      "event_id": "EVENT-0001",
+      "classification": "source_direct",
+      "claim": "Clerks open shutters in the recorded order.",
+      "source_segments": [
+        "SEG-00001"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00001",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 1: Gate Ledger",
+              "Scene 1: Morning Entry"
+            ],
+            "line": 5,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-001/SEG-00001.txt",
+          "text_locator": {
+            "line_start": 7,
+            "line_end": 7,
+            "exact_text": "Clerks opened shutters in the same order recorded on the chalkboard."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "actors": [
+    {
+      "actor_id": "ACTOR-001",
+      "label": "clerks",
+      "classification": "source_direct",
+      "raw_anchors": [
+        {
+          "segment_id": "SEG-00001",
+          "cache_path": "working/source-cache/SHARD-001/SEG-00001.txt",
+          "text_locator": {
+            "line_start": 7,
+            "line_end": 7,
+            "exact_text": "Clerks opened shutters"
+          },
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 1: Gate Ledger",
+              "Scene 1: Morning Entry"
+            ],
+            "line": 1,
+            "character": 0
+          }
+        }
+      ]
+    }
+  ],
+  "pov": {
+    "classification": "ambiguous",
+    "ambiguity": "No narrator identity or focal character is stated.",
+    "alternatives": [
+      "external observational narration",
+      "unidentified record-derived narration"
+    ],
+    "review_question": "Is an external narrator intended, or does a broader source resolve this?",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00001",
+        "cache_path": "working/source-cache/SHARD-001/SEG-00001.txt",
+        "text_locator": {
+          "line_start": 9,
+          "line_end": 9,
+          "exact_text": "The first ledger lay flat beneath a green lamp."
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 1: Gate Ledger",
+            "Scene 1: Morning Entry"
+          ],
+          "line": 1,
+          "character": 0
+        }
+      }
+    ]
+  },
+  "chronology": {
+    "classification": "source_direct",
+    "claim": "The scene is labeled Morning Entry.",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00001",
+        "cache_path": "working/source-cache/SHARD-001/SEG-00001.txt",
+        "text_locator": {
+          "line_start": 5,
+          "line_end": 5,
+          "exact_text": "### Scene 1: Morning Entry"
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 1: Gate Ledger",
+            "Scene 1: Morning Entry"
+          ],
+          "line": 1,
+          "character": 0
+        }
+      }
+    ]
+  },
+  "open_questions": [
+    "The text gives no motive, identity, or narrative role for the cart."
+  ],
+  "prohibited_content_check": "passed"
+}

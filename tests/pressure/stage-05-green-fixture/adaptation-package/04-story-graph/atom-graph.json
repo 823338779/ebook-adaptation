@@ -1,0 +1,26 @@
+{
+  "graph_id": "GRAPH-005-001",
+  "source_atom_ids": ["ATOM-SRC-0001", "ATOM-SRC-0002", "ATOM-SRC-0003", "ATOM-SRC-0004", "ATOM-SRC-0005", "ATOM-SRC-0006", "ATOM-SRC-0007", "ATOM-SRC-0008", "ATOM-SRC-0009", "ATOM-SRC-0010", "ATOM-SRC-0011"],
+  "nodes": [
+    {"atom_id": "ATOM-SRC-0001", "source_order": 1, "primary_arc_id": "ARC-001"},
+    {"atom_id": "ATOM-SRC-0002", "source_order": 2, "primary_arc_id": "ARC-001"},
+    {"atom_id": "ATOM-SRC-0003", "source_order": 3, "primary_arc_id": "ARC-001"},
+    {"atom_id": "ATOM-SRC-0004", "source_order": 4, "primary_arc_id": "ARC-001"},
+    {"atom_id": "ATOM-SRC-0005", "source_order": 5, "primary_arc_id": "ARC-002"},
+    {"atom_id": "ATOM-SRC-0006", "source_order": 6, "primary_arc_id": "ARC-002"},
+    {"atom_id": "ATOM-SRC-0007", "source_order": 7, "primary_arc_id": "ARC-002"},
+    {"atom_id": "ATOM-SRC-0008", "source_order": 8, "primary_arc_id": "ARC-002"},
+    {"atom_id": "ATOM-SRC-0009", "source_order": 9, "primary_arc_id": "ARC-002"},
+    {"atom_id": "ATOM-SRC-0010", "source_order": 10, "primary_arc_id": "ARC-002"},
+    {"atom_id": "ATOM-SRC-0011", "source_order": 11, "primary_arc_id": "ARC-002"}
+  ],
+  "edges_file": "atom-relations.jsonl",
+  "validation": {
+    "orphan_atom_ids": [],
+    "causal_cycles": [],
+    "other_directed_cycles": [],
+    "allowed_reciprocal_pairs": ["PAIR-001"],
+    "source_order_preserved": true,
+    "causal_graph_valid": true
+  }
+}

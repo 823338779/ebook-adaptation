@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draft Story Foundation"
+  short_description: "Use when an approved story graph needs a continuous source-locked foundation."
+  default_prompt: "Use $ebook-adaptation-draft-story-foundation to draft a continuous story foundation."

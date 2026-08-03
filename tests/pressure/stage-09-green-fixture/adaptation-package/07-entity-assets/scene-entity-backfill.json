@@ -1,0 +1,10 @@
+{
+  "approval_decision_id": "DEC-008B-001",
+  "entities_by_scene": {
+    "SCENE-0001": ["CHAR-001", "CHAR-002", "PROP-001", "PROP-002", "PROP-003"],
+    "SCENE-0002": ["CHAR-001", "PROP-002"],
+    "SCENE-0003": ["CHAR-001", "LOC-001"],
+    "SCENE-0004": ["CHAR-001", "PROP-002", "PROP-003", "LOC-001", "PROP-004"],
+    "SCENE-0005": ["CHAR-001", "CHAR-002", "PROP-002", "LOC-001", "PROP-004", "PROP-005"]
+  }
+}

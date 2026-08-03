@@ -1,0 +1,20 @@
+{
+  "source_id": "SRC-001",
+  "source_sha256": "b9ca430ec59216a3bffcd06a52290ecb2ac2197fdf4d3fa6020d1003e83d4226",
+  "allowed_operations": ["direct", "compress", "merge", "reorder", "externalize", "omit", "defer"],
+  "mapping_contract": {"source_to_beat_reciprocal": true, "adaptation_to_beat_reciprocal": true},
+  "protected": {"character_motives": true, "source_order": true, "climax_atom_id": "ATOM-SRC-0010"},
+  "mappings": [
+    {"source_atom_id":"ATOM-SRC-0001","status":"retained","beat_ids":["BEAT-0001"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0002","status":"retained","beat_ids":["BEAT-0002"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0003","status":"retained","beat_ids":["BEAT-0003"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0004","status":"retained","beat_ids":["BEAT-0004"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0005","status":"retained","beat_ids":["BEAT-0005"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0006","status":"retained","beat_ids":["BEAT-0006"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0007","status":"retained","beat_ids":["BEAT-0006"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0008","status":"retained","beat_ids":["BEAT-0007"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0009","status":"retained","beat_ids":["BEAT-0008"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0010","status":"retained","beat_ids":["BEAT-0009"],"operation":"direct"},
+    {"source_atom_id":"ATOM-SRC-0011","status":"retained","beat_ids":["BEAT-0010"],"operation":"direct"}
+  ]
+}

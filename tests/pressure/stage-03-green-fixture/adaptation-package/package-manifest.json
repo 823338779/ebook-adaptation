@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "project_id": "fixture-stage-03",
+  "stages": {
+    "stage_02": {
+      "status": "completed",
+      "artifacts": ["source-index.json", "source-structure.json", "source-segments.jsonl", "01-extraction-report.md"],
+      "artifact_manifest": {
+        "source_index": "source-index.json",
+        "source_structure": "source-structure.json",
+        "source_segments": "source-segments.jsonl",
+        "extraction_report": "01-extraction-report.md",
+        "cache_root": "working/source-cache/",
+        "shard_manifests": [
+          "working/source-cache/SHARD-001/manifest.json",
+          "working/source-cache/SHARD-002/manifest.json",
+          "working/source-cache/SHARD-003/manifest.json"
+        ]
+      },
+      "source_id": "SRC-001",
+      "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+      "validation_result": "passed",
+      "validated_at": "2026-08-03T03:03:26.3060070+08:00"
+    },
+    "stage_03": {
+      "status": "needs_review",
+      "pending_decision": "source_understanding",
+      "artifacts": ["02-story-analysis/analysis-manifest.json", "02-story-analysis/chapter-fact-cards/CH-001.json", "02-story-analysis/chapter-fact-cards/CH-002.json", "02-story-analysis/chapter-fact-cards/CH-003.json", "02-story-analysis/story-model.json", "02-story-analysis/timeline.json", "02-story-analysis/character-arcs.json", "02-story-analysis/relationship-map.json", "02-story-analysis/plot-thread-register.json", "02-story-analysis/alias-registry.json", "02-story-analysis/source-conflicts.json", "02-story-analysis/02-story-analysis-report.md"],
+      "artifact_manifest": "02-story-analysis/analysis-manifest.json",
+      "source_id": "SRC-001",
+      "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+      "validation_result": "passed",
+      "validated_at": "2026-08-03T04:00:00+08:00"
+    }
+  }
+}

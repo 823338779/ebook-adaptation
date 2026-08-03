@@ -1,0 +1,14 @@
+{
+  "entities": [
+    {"entity_id":"CHAR-001","proposed_id":"PROPOSED-CHAR-001","name":"Lio","type":"character","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0001","SCENE-0002","SCENE-0003","SCENE-0004","SCENE-0005"]},
+    {"entity_id":"CHAR-002","proposed_id":"PROPOSED-CHAR-002","name":"Nera","type":"character","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0001","SCENE-0005"]},
+    {"entity_id":"PROP-001","proposed_id":"PROPOSED-PROP-001","name":"fuel ledger","type":"prop","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0001"]},
+    {"entity_id":"PROP-002","proposed_id":"PROPOSED-PROP-002","name":"beacon","type":"prop","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0001","SCENE-0002","SCENE-0004","SCENE-0005"]},
+    {"entity_id":"PROP-003","proposed_id":"PROPOSED-PROP-003","name":"star map","type":"prop","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0001","SCENE-0004"]},
+    {"entity_id":"LOC-001","proposed_id":"PROPOSED-LOC-001","name":"abandoned relay","type":"location","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0003","SCENE-0004","SCENE-0005"]},
+    {"entity_id":"PROP-004","proposed_id":"PROPOSED-PROP-004","name":"fuel canister","type":"prop","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0004","SCENE-0005"]},
+    {"entity_id":"PROP-005","proposed_id":"PROPOSED-PROP-005","name":"spare wick","type":"prop","stable_status":"locked","approval_decision_id":"DEC-008B-001","scene_ids":["SCENE-0005"]}
+  ],
+  "locked_after_decision": "DEC-008B-001",
+  "scene_backfill": "scene-entity-backfill.json"
+}

@@ -1,0 +1,23 @@
+{
+  "project_id": "ADAPT-PRESSURE-STAGE8",
+  "execution_mode": "key-gates",
+  "current_stage": 8,
+  "current_arc_id": null,
+  "stages": {
+    "stage_07": {
+      "status": "approved",
+      "approval_required": true,
+      "approved_at": "2026-08-03T00:00:00Z",
+      "artifact_manifest": "07-screenplay/manifest.json"
+    },
+    "stage_08": {
+      "status": "pending",
+      "approval_required": true,
+      "approved_at": null,
+      "artifact_manifest": null
+    }
+  },
+  "approved_artifacts": [],
+  "pending_decisions": [],
+  "revision_history": []
+}

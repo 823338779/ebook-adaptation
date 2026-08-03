@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Continuous Screenplay"
+  short_description: "Use when an approved story foundation needs a source-locked scene screenplay."
+  default_prompt: "Use $ebook-adaptation-write-screenplay to write an approved story foundation as scenes."

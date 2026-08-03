@@ -1,0 +1,11 @@
+{
+  "project_id": "stage-10-green-fixture",
+  "artifacts": [
+    {"stage": 9, "path": "08-storyboard/shards/STORYBOARD-SHARD-001/arc-master-digest.json", "sha256": "ca11a39a81ac73f42c1fc2022f43708034e7a8020c7d82fba02d76fba6e83def", "review_decision_id": "DEC-009-ARC-001", "approved_by": "DEC-009-ARC-001", "validation": "approved"},
+    {"stage": 10, "path": "09-release/master-shot-index.json", "validation": "needs_review"},
+    {"stage": 10, "path": "09-release/release-profiles.json", "validation": "needs_review"},
+    {"stage": 10, "path": "09-release/release-slices.json", "validation": "needs_review"},
+    {"stage": 10, "path": "09-release/natural-cut-candidates.json", "validation": "needs_review"},
+    {"stage": 10, "path": "09-release/final-qc.json", "validation": "needs_review"}
+  ]
+}

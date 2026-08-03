@@ -1,0 +1,29 @@
+{
+  "project_id": "stage-06-green-fixture",
+  "artifact_count": 23,
+  "artifacts": [
+    {"stage": 2, "path": "source-inventory.json", "validation": "passed"},
+    {"stage": 2, "path": "source-index.json", "validation": "passed"},
+    {"stage": 2, "path": "source-segments.jsonl", "validation": "passed"},
+    {"stage": 2, "path": "working/source-cache/SHARD-001/manifest.json", "validation": "passed"},
+    {"stage": 3, "path": "02-story-analysis/analysis-manifest.json", "validation": "approved"},
+    {"stage": 4, "path": "03-story-atoms/story-atoms.jsonl", "validation": "passed"},
+    {"stage": 4, "path": "03-story-atoms/atom-source-coverage.json", "validation": "passed"},
+    {"stage": 4, "path": "03-story-atoms/atom-ambiguities.json", "validation": "passed"},
+    {"stage": 4, "path": "03-story-atoms/atomization-report.md", "validation": "passed"},
+    {"stage": 5, "path": "04-story-graph/atom-relations.jsonl", "validation": "passed"},
+    {"stage": 5, "path": "04-story-graph/atom-graph.json", "validation": "passed"},
+    {"stage": 5, "path": "04-story-graph/story-arcs.json", "validation": "passed"},
+    {"stage": 5, "path": "04-story-graph/arc-boundary-options.md", "validation": "passed"},
+    {"stage": 5, "path": "04-story-graph/story-graph-qc.md", "validation": "approved_fixture_input"},
+    {"stage": 6, "path": "05-story-foundation/shards/FOUNDATION-SHARD-001/manifest.json", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/shards/FOUNDATION-SHARD-001/arc-foundation.json", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/shards/FOUNDATION-SHARD-002/manifest.json", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/shards/FOUNDATION-SHARD-002/arc-foundation.json", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/adaptation-beats.jsonl", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/adaptation-atoms.jsonl", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/source-adaptation-map.json", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/omission-register.json", "validation": "passed"},
+    {"stage": 6, "path": "05-story-foundation/foundation-qc.json", "validation": "passed_needs_review"}
+  ]
+}

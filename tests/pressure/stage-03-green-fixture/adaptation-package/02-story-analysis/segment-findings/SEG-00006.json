@@ -1,0 +1,132 @@
+{
+  "segment_id": "SEG-00006",
+  "reading_order": 6,
+  "observations": [
+    {
+      "finding_id": "FACT-0007",
+      "classification": "source_direct",
+      "claim": "The signal house contains blank forms and sealed envelopes.",
+      "source_segments": [
+        "SEG-00006"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00006",
+          "source_anchor": {
+            "heading_path": [
+              "Volume II: South Register",
+              "Chapter 3: Hill Ledger",
+              "Scene 2: Upper Road"
+            ],
+            "line": 3,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-003/SEG-00006.txt",
+          "text_locator": {
+            "line_start": 3,
+            "line_end": 3,
+            "exact_text": "Inside, a shelf held blank forms and sealed envelopes."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "candidate_events": [
+    {
+      "event_id": "EVENT-0004",
+      "classification": "source_direct",
+      "claim": "The desk lamp is turned off before the inspection record is filed.",
+      "source_segments": [
+        "SEG-00006"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00006",
+          "source_anchor": {
+            "heading_path": [
+              "Volume II: South Register",
+              "Chapter 3: Hill Ledger",
+              "Scene 2: Upper Road"
+            ],
+            "line": 4,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-003/SEG-00006.txt",
+          "text_locator": {
+            "line_start": 3,
+            "line_end": 3,
+            "exact_text": "The desk lamp was turned off before the inspection record was filed."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "actors": [],
+  "pov": {
+    "classification": "ambiguous",
+    "ambiguity": "The person acting is not identified and no interior viewpoint is stated.",
+    "alternatives": [
+      "external observational narration",
+      "unidentified recordkeeper viewpoint"
+    ],
+    "review_question": "Who turns off the lamp and files the record?",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00006",
+        "cache_path": "working/source-cache/SHARD-003/SEG-00006.txt",
+        "text_locator": {
+          "line_start": 3,
+          "line_end": 3,
+          "exact_text": "was turned off before the inspection record was filed"
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume II: South Register",
+            "Chapter 3: Hill Ledger",
+            "Scene 2: Upper Road"
+          ],
+          "line": 41,
+          "character": 2038
+        }
+      }
+    ]
+  },
+  "chronology": {
+    "classification": "source_direct",
+    "claim": "The source declares this the end of the source after the final divider.",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00006",
+        "cache_path": "working/source-cache/SHARD-003/SEG-00006.txt",
+        "text_locator": {
+          "line_start": 5,
+          "line_end": 5,
+          "exact_text": "End of source."
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume II: South Register",
+            "Chapter 3: Hill Ledger",
+            "Scene 2: Upper Road"
+          ],
+          "line": 41,
+          "character": 2038
+        }
+      }
+    ]
+  },
+  "open_questions": [
+    "The envelopes have no stated sender, recipient, or significance."
+  ],
+  "prohibited_content_check": "passed"
+}

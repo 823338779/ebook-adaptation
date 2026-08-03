@@ -1,0 +1,104 @@
+{
+  "segment_id": "SEG-00003",
+  "reading_order": 3,
+  "observations": [
+    {
+      "finding_id": "FACT-0003",
+      "classification": "source_direct",
+      "claim": "The east-bank station has a narrow desk, two plain chairs, a river-facing window, and a desk-facing clock.",
+      "source_segments": [
+        "SEG-00003"
+      ],
+      "raw_anchors": [
+        {
+          "source_id": "SRC-001",
+          "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+          "segment_id": "SEG-00003",
+          "source_anchor": {
+            "heading_path": [
+              "Volume I: North Register",
+              "Chapter 2: River Register",
+              "Scene 1: East Bank"
+            ],
+            "line": 3,
+            "character": 0
+          },
+          "cache_path": "working/source-cache/SHARD-002/SEG-00003.txt",
+          "text_locator": {
+            "line_start": 5,
+            "line_end": 5,
+            "exact_text": "The east-bank station used a narrow desk and two plain chairs."
+          }
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "candidate_events": [],
+  "actors": [],
+  "pov": {
+    "classification": "ambiguous",
+    "ambiguity": "No narrator identity or character focalization is stated.",
+    "alternatives": [
+      "external observational narration"
+    ],
+    "review_question": "No resolution available in this segment.",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00003",
+        "cache_path": "working/source-cache/SHARD-002/SEG-00003.txt",
+        "text_locator": {
+          "line_start": 5,
+          "line_end": 5,
+          "exact_text": "The station book followed the numbered posts from one to twelve."
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 2: River Register",
+            "Scene 1: East Bank"
+          ],
+          "line": 17,
+          "character": 823
+        }
+      }
+    ]
+  },
+  "chronology": {
+    "classification": "ambiguous",
+    "ambiguity": "The source-order position is known but no story-time relation to the noon entry is stated.",
+    "alternatives": [
+      "later than the noon entry",
+      "a different observational record without stated temporal relation"
+    ],
+    "review_question": "Does another source establish cross-location timing?",
+    "raw_anchors": [
+      {
+        "segment_id": "SEG-00003",
+        "cache_path": "working/source-cache/SHARD-002/SEG-00003.txt",
+        "text_locator": {
+          "line_start": 3,
+          "line_end": 3,
+          "exact_text": "### Scene 1: East Bank"
+        },
+        "source_id": "SRC-001",
+        "source_sha256": "74bc6a5a2b020ccf38c197fc5a6bc20b4fdcac4a3fdf95f2a365f134795a160c",
+        "source_anchor": {
+          "heading_path": [
+            "Volume I: North Register",
+            "Chapter 2: River Register",
+            "Scene 1: East Bank"
+          ],
+          "line": 17,
+          "character": 823
+        }
+      }
+    ]
+  },
+  "open_questions": [
+    "No person is named at the station."
+  ],
+  "prohibited_content_check": "passed"
+}

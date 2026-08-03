@@ -1,0 +1,6 @@
+{
+  "stage": 9,
+  "arc_id": "ARC-001",
+  "status": "approved",
+  "arc_master_digest": {"path": "08-storyboard/shards/STORYBOARD-SHARD-001/arc-master-digest.json", "sha256": "ca11a39a81ac73f42c1fc2022f43708034e7a8020c7d82fba02d76fba6e83def", "decision_id": "DEC-009-ARC-001", "approval_status": "approved"}
+}

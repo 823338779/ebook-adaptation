@@ -1,0 +1,18 @@
+{
+  "current_stage": 3,
+  "stages": {
+    "stage_01": {"status": "completed", "blockers": []},
+    "stage_02": {"status": "completed", "blockers": []},
+    "stage_03": {"status": "needs_review", "blockers": [], "pending_decision": "source_understanding"},
+    "stage_04": {"status": "pending", "blockers": []},
+    "stage_05": {"status": "pending", "blockers": []},
+    "stage_06": {"status": "pending", "blockers": []},
+    "stage_07": {"status": "pending", "blockers": []},
+    "stage_08": {"status": "pending", "blockers": []},
+    "stage_09": {"status": "pending", "blockers": []},
+    "stage_10": {"status": "pending", "blockers": []}
+  },
+  "assumptions": [],
+  "open_questions": [],
+  "revision_history": []
+}

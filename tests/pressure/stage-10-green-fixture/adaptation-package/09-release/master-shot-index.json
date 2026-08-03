@@ -1,0 +1,14 @@
+{
+  "master_id": "MASTER-001",
+  "source_paths": ["08-storyboard/shards/STORYBOARD-SHARD-001/shots.jsonl"],
+  "source_shot_hash": "7e8a819e26ddf7d2d6cb2902a09ad923d81a1aa7713f7ef9700797681fb14d44",
+  "approved_arc_digests": [
+    {"arc_id": "ARC-001", "arc_order": 1, "path": "08-storyboard/shards/STORYBOARD-SHARD-001/arc-master-digest.json", "sha256": "ca11a39a81ac73f42c1fc2022f43708034e7a8020c7d82fba02d76fba6e83def", "aggregate_sha256": "8f319023bd35741e3708eeae143307734d8daba781e9a1a664f4623e0ab32d70", "ordered_shot_ids": ["SHOT-000001", "SHOT-000002", "SHOT-000003"]}
+  ],
+  "shots": [
+    {"master_index": 1, "shot_id": "SHOT-000001", "duration_seconds": 3, "start_seconds": 0, "end_seconds": 3, "end_state": "The notice is understood.", "content_sha256": "ff3a2b02a10da505708b0c96b3ea6077f7dd686c29f8ab4cffe8bb50c36c623b"},
+    {"master_index": 2, "shot_id": "SHOT-000002", "duration_seconds": 5, "start_seconds": 3, "end_seconds": 8, "end_state": "The route is known.", "content_sha256": "99e89cdfa6a65dfef3722301a899f2e3bc579a72ed9350a1e7f4b4cb70af35f2"},
+    {"master_index": 3, "shot_id": "SHOT-000003", "duration_seconds": 4, "start_seconds": 8, "end_seconds": 12, "end_state": "The search begins.", "content_sha256": "6e3235d6fa973fc1386f4113b4b6bcf30da997a2693f9fbe488ce54bcfa57d20"}
+  ],
+  "total_duration_seconds": 12
+}

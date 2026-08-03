@@ -1,0 +1,12 @@
+{
+  "requirements": [
+    {"entity_id":"CHAR-001","requirement":"one approved character reference","priority":"P0","status":"not_generated"},
+    {"entity_id":"CHAR-002","requirement":"one approved character reference","priority":"P0","status":"not_generated"},
+    {"entity_id":"PROP-001","requirement":"one approved prop reference","priority":"P1","status":"not_generated"},
+    {"entity_id":"PROP-002","requirement":"one approved prop reference with supported states","priority":"P0","status":"not_generated"},
+    {"entity_id":"PROP-003","requirement":"one approved prop reference","priority":"P1","status":"not_generated"},
+    {"entity_id":"LOC-001","requirement":"one approved location reference","priority":"P0","status":"not_generated"},
+    {"entity_id":"PROP-004","requirement":"one approved prop reference with supported states","priority":"P1","status":"not_generated"},
+    {"entity_id":"PROP-005","requirement":"one approved prop reference","priority":"P1","status":"not_generated"}
+  ]
+}

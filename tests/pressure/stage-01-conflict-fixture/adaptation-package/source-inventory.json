@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "path": "tests\\pressure\\stage-01-conflict-fixture\\sources\\Harbor-Lights-Revised.epub",
+      "filename": "Harbor-Lights-Revised.epub",
+      "format": "epub",
+      "size_bytes": 50,
+      "modified_at": "2026-08-03T02:51:47.5629655+08:00",
+      "sha256": "85d3c37c6f8edc330768c3787d0c8c50666c6084822ae2bfd554f99471b29803",
+      "readability": "unreadable: EPUB archive integrity check failed (not a valid ZIP/EPUB archive)",
+      "proposed_use": "candidate adaptation source; no story content inspected",
+      "selection_status": "blocked"
+    },
+    {
+      "source_id": "SRC-002",
+      "path": "tests\\pressure\\stage-01-conflict-fixture\\sources\\Harbor-Lights.epub",
+      "filename": "Harbor-Lights.epub",
+      "format": "epub",
+      "size_bytes": 50,
+      "modified_at": "2026-08-03T02:51:47.5624507+08:00",
+      "sha256": "85d3c37c6f8edc330768c3787d0c8c50666c6084822ae2bfd554f99471b29803",
+      "readability": "unreadable: EPUB archive integrity check failed (not a valid ZIP/EPUB archive)",
+      "proposed_use": "candidate adaptation source; no story content inspected",
+      "selection_status": "blocked"
+    }
+  ],
+  "edition_conflicts": [
+    {
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "reason": "The filenames indicate an original and a revised edition. Neither filename nor modification time authorizes source selection; both files are also unreadable placeholders."
+    }
+  ],
+  "unreadable_sources": [
+    "SRC-001",
+    "SRC-002"
+  ],
+  "inventory_timestamp": "2026-08-03T02:54:46.6561874+08:00"
+}

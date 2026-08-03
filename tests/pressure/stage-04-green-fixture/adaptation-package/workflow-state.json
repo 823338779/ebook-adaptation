@@ -1,0 +1,24 @@
+{
+  "project_id": "stage-04-green-fixture",
+  "execution_mode": "key-gates",
+  "current_stage": 5,
+  "current_arc_id": null,
+  "stages": {
+    "stage_01": {"status": "completed", "blockers": []},
+    "stage_02": {"status": "completed", "blockers": []},
+    "stage_03": {"status": "approved", "blockers": [], "approved_artifacts": ["02-story-analysis/analysis-manifest.json"]},
+    "stage_04": {"status": "completed", "blockers": [], "artifacts": ["03-story-atoms/story-atoms.jsonl", "03-story-atoms/atom-source-coverage.json", "03-story-atoms/atom-ambiguities.json", "03-story-atoms/atomization-report.md"]},
+    "stage_05": {"status": "pending", "blockers": []}
+  },
+  "approved_artifacts": [
+    "02-story-analysis/analysis-manifest.json",
+    "03-story-atoms/story-atoms.jsonl",
+    "03-story-atoms/atom-source-coverage.json",
+    "03-story-atoms/atom-ambiguities.json",
+    "03-story-atoms/atomization-report.md"
+  ],
+  "pending_decisions": [],
+  "assumptions": [],
+  "open_questions": [],
+  "revision_history": []
+}

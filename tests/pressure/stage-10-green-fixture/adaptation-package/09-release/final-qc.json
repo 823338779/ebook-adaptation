@@ -1,0 +1,7 @@
+{
+  "status": "needs_review",
+  "errors": [],
+  "master_shot_hash": "7e8a819e26ddf7d2d6cb2902a09ad923d81a1aa7713f7ef9700797681fb14d44",
+  "profiles": ["PROFILE-001", "PROFILE-002"],
+  "validation_scope": "full_master_and_each_profile"
+}

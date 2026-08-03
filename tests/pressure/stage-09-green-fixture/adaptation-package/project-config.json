@@ -1,0 +1,8 @@
+{
+  "project_id": "stage-07-green-fixture",
+  "title": "Synthetic Beacon Ledger",
+  "source_lock": true,
+  "prompt_language": "en",
+  "global_prompt": "source-locked animated adaptation",
+  "negative_prompt": "no watermark"
+}

@@ -1,0 +1,6 @@
+{
+  "profiles": [
+    {"profile_id": "PROFILE-001", "label": "brief", "target_duration_seconds": 5, "duration_policy": "soft"},
+    {"profile_id": "PROFILE-002", "label": "longer", "target_duration_seconds": 8, "duration_policy": "soft"}
+  ]
+}

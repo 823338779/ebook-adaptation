@@ -1,0 +1,16 @@
+{
+  "coverage": [
+    {"region_id": "REG-0001", "classification": "atom_link", "atom_id": "ATOM-SRC-0001"},
+    {"region_id": "REG-0002", "classification": "atom_link", "atom_id": "ATOM-SRC-0002"},
+    {"region_id": "REG-0003", "classification": "atom_link", "atom_id": "ATOM-SRC-0003"},
+    {"region_id": "REG-0004", "classification": "atom_link", "atom_id": "ATOM-SRC-0004"},
+    {"region_id": "REG-0005", "classification": "atom_link", "atom_id": "ATOM-SRC-0005"},
+    {"region_id": "REG-0006", "classification": "atom_link", "atom_id": "ATOM-SRC-0006"},
+    {"region_id": "REG-0007", "classification": "atom_link", "atom_id": "ATOM-SRC-0007"},
+    {"region_id": "REG-0008", "classification": "atom_link", "atom_id": "ATOM-SRC-0008"},
+    {"region_id": "REG-0009", "classification": "atom_link", "atom_id": "ATOM-SRC-0009"},
+    {"region_id": "REG-0010", "classification": "atom_link", "atom_id": "ATOM-SRC-0010"},
+    {"region_id": "REG-0011", "classification": "atom_link", "atom_id": "ATOM-SRC-0011"}
+  ],
+  "validation": "passed"
+}

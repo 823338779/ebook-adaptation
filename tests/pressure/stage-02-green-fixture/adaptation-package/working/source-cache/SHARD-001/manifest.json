@@ -1,0 +1,12 @@
+{
+  "shard_id": "SHARD-001",
+  "processing_scope": "CH-001",
+  "start_anchor": {"line": 1, "character": 0},
+  "end_anchor": {"line": 16, "character": 823},
+  "predecessor_shard_id": null,
+  "successor_shard_id": "SHARD-002",
+  "file_paths": ["working/source-cache/SHARD-001/SEG-00001.txt", "working/source-cache/SHARD-001/SEG-00002.txt"],
+  "processing_status": "completed",
+  "included_in_parent_aggregate": true,
+  "validation_results": {"json_valid": true, "range_coverage": "complete", "cache_resolution": "passed"}
+}

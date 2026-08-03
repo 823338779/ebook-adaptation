@@ -1,0 +1,18 @@
+{
+  "shard_id": "FOUNDATION-SHARD-002",
+  "arc_id": "ARC-002",
+  "processing_scope": "Approved ARC-002 continuous story foundation.",
+  "source_atom_ids": ["ATOM-SRC-0005", "ATOM-SRC-0006", "ATOM-SRC-0007", "ATOM-SRC-0008", "ATOM-SRC-0009", "ATOM-SRC-0010", "ATOM-SRC-0011"],
+  "beat_ids": ["BEAT-0005", "BEAT-0006", "BEAT-0007", "BEAT-0008", "BEAT-0009", "BEAT-0010"],
+  "adaptation_atom_ids": ["ATOM-ADP-0002"],
+  "start_source_atom_id": "ATOM-SRC-0005",
+  "end_source_atom_id": "ATOM-SRC-0011",
+  "predecessor_shard_id": "FOUNDATION-SHARD-001",
+  "successor_shard_id": null,
+  "source_provenance": {"source_id":"SRC-001","source_sha256":"b9ca430ec59216a3bffcd06a52290ecb2ac2197fdf4d3fa6020d1003e83d4226"},
+  "files": ["manifest.json", "arc-foundation.json", "../../adaptation-beats.jsonl", "../../adaptation-atoms.jsonl"],
+  "counts": {"source_atoms":7,"beats":6,"adaptation_atoms":1,"files":4},
+  "processing_status": "validated",
+  "included_in_parent_aggregate": true,
+  "validation": {"source_order_preserved": true, "climax_unchanged": true, "result": "passed"}
+}

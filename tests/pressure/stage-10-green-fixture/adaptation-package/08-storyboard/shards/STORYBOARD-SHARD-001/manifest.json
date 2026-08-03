@@ -1,0 +1,8 @@
+{
+  "shard_id": "STORYBOARD-SHARD-001",
+  "arc_id": "ARC-001",
+  "scene_ids": ["SCENE-0001", "SCENE-0002"],
+  "shot_ids": ["SHOT-000001", "SHOT-000002", "SHOT-000003"],
+  "files": ["shots.jsonl", "shot-derived.jsonl", "shot-prompts.jsonl", "storyboard-qc.json", "arc-master-digest.json"],
+  "arc_master_digest": {"path": "08-storyboard/shards/STORYBOARD-SHARD-001/arc-master-digest.json", "sha256": "ca11a39a81ac73f42c1fc2022f43708034e7a8020c7d82fba02d76fba6e83def", "decision_id": "DEC-009-ARC-001", "approval_status": "approved"}
+}

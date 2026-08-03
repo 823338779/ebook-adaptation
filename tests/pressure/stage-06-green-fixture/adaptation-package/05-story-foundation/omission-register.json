@@ -1,0 +1,6 @@
+{
+  "source_id": "SRC-001",
+  "source_sha256": "b9ca430ec59216a3bffcd06a52290ecb2ac2197fdf4d3fa6020d1003e83d4226",
+  "entries": [],
+  "validation": {"all_non_retained_source_atoms_registered": true, "omission_or_defer_count": 0}
+}

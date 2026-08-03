@@ -1,0 +1,19 @@
+{
+  "project_id": "stage-05-green-fixture",
+  "execution_mode": "key-gates",
+  "current_stage": 5,
+  "current_arc_id": null,
+  "stages": {
+    "stage_01": {"status": "completed"},
+    "stage_02": {"status": "completed"},
+    "stage_03": {"status": "approved", "approved_artifacts": ["02-story-analysis/analysis-manifest.json"]},
+    "stage_04": {"status": "completed", "artifacts": ["03-story-atoms/story-atoms.jsonl", "03-story-atoms/atom-source-coverage.json", "03-story-atoms/atom-ambiguities.json", "03-story-atoms/atomization-report.md"]},
+    "stage_05": {"status": "needs_review", "approval_required": true, "artifact_manifest": "04-story-graph/story-graph-qc.md"},
+    "stage_06": {"status": "pending"}
+  },
+  "approved_artifacts": ["02-story-analysis/analysis-manifest.json", "03-story-atoms/story-atoms.jsonl", "03-story-atoms/atom-source-coverage.json", "03-story-atoms/atom-ambiguities.json", "03-story-atoms/atomization-report.md"],
+  "pending_decisions": [
+    {"decision_id": "DEC-005-001", "stage": 5, "question": "Approve ARC-001 and ARC-002 boundaries and the source-locked relation graph before Stage 6?", "status": "pending", "options": ["approve", "revise"]}
+  ],
+  "revision_history": []
+}

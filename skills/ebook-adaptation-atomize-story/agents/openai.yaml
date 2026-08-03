@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atomize Source Story"
+  short_description: "Use when approved story analysis needs traceable causal story atoms."
+  default_prompt: "Use $ebook-adaptation-atomize-story to derive story atoms from approved analysis."
