@@ -9,9 +9,11 @@ Create a source-only, machine-readable handoff for later analysis. Extract text 
 
 Read `references/segment-contract.md` before creating artifacts. Read the controller's `references/common-contract.md` when available.
 
+Run as the Stage-2 Owner SubAgent under the controller's assignment. Write only the assigned task workspace and `01-source-ingestion/`; never edit root control files, approvals, or the global package manifest. Return a handoff for Main-Agent validation and promotion. Parallel extraction is allowed only across preassigned non-overlapping natural shards; ordered coverage aggregation is single-writer.
+
 ## Preconditions
 
-1. Read `workflow-state.json`, `project-config.json`, and `source-inventory.json` in the adaptation-package root.
+1. Read `workflow-state.json`, `project-config.json`, `source-inventory.json`, and `package-manifest.json` in the adaptation-package root.
 2. Continue only when stage 1 is `completed` or `approved`, exactly one source is `selected`, the selected source is readable, and its inventory hash is present. Otherwise report the blocker; do not create partial stage-2 artifacts.
 3. Use the selected source ID and inventory hash unchanged. Do not choose an edition, replace a source, or overwrite existing stage-2 artifacts without explicit authorization.
 
@@ -25,15 +27,16 @@ Read `references/segment-contract.md` before creating artifacts. Read the contro
 
 ## Write the Artifact Set
 
-Write only these stage-2 artifacts beneath the adaptation-package root:
+For layout v2, write only these Stage-2 artifacts beneath `01-source-ingestion/`. For a legacy package, preserve its declared Stage-2 paths; never migrate it silently.
 
 | Artifact | Required contents |
 | --- | --- |
-| `source-index.json` | selected source ID, recorded hash, adapter, inventory reference, extraction timestamp, explicit artifact manifest, declared coverage, and ordered segment IDs |
-| `source-structure.json` | structural tree and reversible anchors only; no prose synopsis or chapter/scene summaries |
-| `source-segments.jsonl` | one contract-compliant segment per line in source order |
-| `01-extraction-report.md` | format/adapter, extraction and OCR decisions, coverage evidence, unresolved gaps, shard decision, validation result, and explicit statement that no plot analysis was performed |
-| `working/source-cache/` | UTF-8 cache files referenced by segment records; keep files until downstream work is complete |
+| `index/source-index.json` | selected source ID, recorded hash, adapter, inventory reference, extraction timestamp, explicit artifact manifest, declared coverage, and ordered segment IDs |
+| `structure/source-structure.json` | structural tree and reversible anchors only; no prose synopsis or chapter/scene summaries |
+| `segments/source-segments.jsonl` | one contract-compliant segment per line in source order |
+| `reports/extraction-report.md` | format/adapter, extraction and OCR decisions, coverage evidence, unresolved gaps, shard decision, validation result, and explicit statement that no plot analysis was performed |
+| `cache/` | UTF-8 cache files referenced by segment records; keep files until downstream work is complete |
+| `shards/<shard>/manifest.json` | one manifest per natural source shard |
 
 Use source IDs, segment IDs, manifests, and status values from the contract. Do not create story facts, character lists, event lists, themes, beats, or summaries.
 
@@ -45,7 +48,7 @@ Use source IDs, segment IDs, manifests, and status values from the contract. Do 
 4. Confirm each cache file exists, its declared range resolves, and first, middle, and last anchors resolve to the source/cache context.
 5. Confirm declared source ranges have 100% coverage with no overlap. A documented unreadable range is a failed coverage check, not permission to continue.
 6. Confirm the structural tree and report contain no chapter summaries, plot claims, character claims, event claims, theme claims, or adaptation prose.
-7. Write a shard manifest for every shard as specified by the common contract. On success, record the artifact manifest and validation in the package manifest, then mark stage 2 `completed`; otherwise mark it `blocked` and stop.
+7. Write a shard manifest for every shard as specified by the common contract. On success, return `candidate_ready` with paths, hashes, and validation; the Main Agent records the manifest and marks Stage 2 `completed`. On failure return `blocked` and do not edit workflow state.
 
 ## Prohibited Shortcuts
 

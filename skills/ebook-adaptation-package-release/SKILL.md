@@ -7,6 +7,10 @@ description: Use when every story-arc storyboard is approved and a continuous ma
 
 Release clips are distribution views of one immutable continuous master. Read `workflow-state.json`, all approved Stage-9 storyboard shards, and [the shared contract](../ebook-adaptation/references/common-contract.md) before working. Before trusting any approval, validate the complete `pending_decisions` history as records with scalar string, non-blank, format-valid, globally unique `decision_id` values; arrays, objects, numbers, booleans, and null are malformed or missing rather than lookup keys. Never build a lookup that silently overwrites duplicates. Refuse if Stage 9 or any `DEC-009-<arc>` is not approved.
 
+Run as the Stage-10 Owner SubAgent. Write only the assigned task workspace and `09-release/`; do not edit controller-owned state, approvals, or manifests. Release-profile calculations may run in parallel against the same frozen master, but master construction, exact coverage validation, QC, and handoff are single-writer.
+
+Before packaging, run Stage-10 intake readiness. Confirm target platform/profile, preferred episode duration or range, whether a stated limit is soft or truly hard, and required subtitles/title/cover/export packaging. If missing, return `needs_user_input`. A hard limit that conflicts with natural whole-shot cuts is a user decision, not permission to rewrite the master.
+
 ## Build the master first
 
 1. For every arc, load `arc-master-digest.json` and recompute its ordered authored-row hashes, derived/prompt array hashes, aggregate hash, and digest-file hash from current Stage-9 files. Require the identical path/hash under the approved `DEC-009-<arc>` resolution, workflow Stage-9 and global approved-artifact ledgers, package manifest, storyboard shard manifest, and storyboard QC. Any mismatch is an approved-master identity failure.
@@ -35,4 +39,4 @@ Titles, covers, and summaries belong only in the separately labeled `suggestions
 
 Run `validate_release.py --root <adaptation-package>`. It first builds one validated decision index shared by Stage-9 gates, frozen-master checks, boundary exceptions, and final review. Duplicate, missing, malformed, or non-record decisions are errors. It then checks immutable master hashes/content, all-profile exact coverage and ordering, overlap, whole-shot timecodes, independently approved boundary exceptions, evidence-locked suggestions, soft-duration policy, approval prerequisites, manifest consistency, and final review state.
 
-Write `final-qc.json`, add all five Stage-10 artifacts to `package-manifest.json` with `needs_review`, set `stage_10.artifact_manifest` to `09-release/final-qc.json`, create pending `DEC-010-001`, and stop for final human approval. A release-cut defect returns to Stage 10; any story, scene, entity, or shot defect returns to its owning earlier stage.
+Write `final-qc.json` and return `candidate_ready` with all Stage-10 paths and hashes. The Main Agent adds the artifacts to `package-manifest.json`, sets `stage_10.artifact_manifest`, creates `DEC-010-001`, and stops for final human approval. A release-cut defect returns to Stage 10; any story, scene, entity, or shot defect returns to its owning earlier stage.

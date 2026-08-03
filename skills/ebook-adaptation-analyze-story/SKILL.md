@@ -7,12 +7,15 @@ description: Use when indexed source segments need source-anchored story analysi
 
 Build a source-locked understanding of an indexed work. Read `references/analysis-contract.md` and, when present, the controller's `references/common-contract.md` before creating artifacts.
 
+Run as the Stage-3 Owner SubAgent. Write only the assigned task workspace and `02-story-analysis/`; never edit controller-owned state, approvals, or manifests. Segment findings may be parallelized by immutable Stage-2 shard, but chapter/volume/whole-work aggregation is ordered and single-writer.
+
 ## Preconditions
 
-1. Read `workflow-state.json`, `project-config.json`, `source-index.json`, `source-structure.json`, and `source-segments.jsonl` from the adaptation-package root.
-2. Continue only when stages 1 and 2 are `completed` or `approved`, stage 3 is `pending`, `in_progress`, or an explicitly authorized `revision_required`, and source-index coverage is complete.
-3. Resolve every declared cache path and read the raw text of every source segment in source order. Never substitute chapter summaries, extraction reports, prior story models, or a table of contents for raw segment reading.
-4. Stop as `blocked` for an unreadable segment, an unresolved anchor, incomplete/overlapping coverage, a changed source hash, or a missing predecessor artifact. Do not create partial conclusions that imply complete coverage.
+1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, and the Stage-2 index, structure, and segments at the manifest-declared paths. New packages use `01-source-ingestion/`; legacy packages may retain flat Stage-2 paths.
+2. Confirm the Stage-3 intake requirements in `project-intake.md`: source/translation priority and adaptation mode must be resolved when ambiguity would change interpretation. If missing, return `needs_user_input` with focused questions before analysis.
+3. Continue only when stages 1 and 2 are `completed` or `approved`, stage 3 is `pending`, `in_progress`, or an explicitly authorized `revision_required`, and source-index coverage is complete.
+4. Resolve every declared cache path and read the raw text of every source segment in source order. Never substitute chapter summaries, extraction reports, prior story models, or a table of contents for raw segment reading.
+5. Stop as `blocked` for an unreadable segment, an unresolved anchor, incomplete/overlapping coverage, a changed source hash, or a missing predecessor artifact. Do not create partial conclusions that imply complete coverage.
 
 ## Analyze in Ordered Shards
 
@@ -26,13 +29,13 @@ Build a source-locked understanding of an indexed work. Read `references/analysi
 
 Aggregate only in this order: raw segment findings -> chapter fact cards -> volume/whole-work `story-model.json`. Each aggregate must cite its lower-level artifact and direct raw anchors; each chapter card must carry enough direct raw anchors for every listed fact and event, not only references to segment findings. Never derive a conclusion solely from a chapter card or another summary.
 
-Write the required Stage-3 artifact set and content described in `references/analysis-contract.md`: analysis manifests; segment findings; chapter fact cards; story model; chronology/timeline; character arcs; relationship map; plot-thread register; alias registry; source conflicts; and an analysis report. Record every artifact, stable ID, provenance, and validation result in `package-manifest.json`.
+Write the required Stage-3 artifact set and content described in `references/analysis-contract.md`: analysis manifests; segment findings; chapter fact cards; story model; chronology/timeline; character arcs; relationship map; plot-thread register; alias registry; source conflicts; and an analysis report. Include every artifact, stable ID, provenance, and validation result in the handoff so the Main Agent can record them in `package-manifest.json`.
 
 ## Validate and Gate
 
 Before handoff, perform every contract validation: parse artifacts; compare segment coverage against `source-index.json`; resolve every key-conclusion/event anchor to its raw cache file and source metadata; check classification values; reject visual IDs and adaptation content; verify alias evidence; and scan for unanchored facts.
 
-On success, mark stage 3 `needs_review`, record the named pending decision (source understanding), preserve open ambiguities, and stop. Do not start stages 4-10, create story atoms, cinematic supplements, scenes, shots, dialogue rewrites, production entities, asset prompts, or adaptation artifacts. Only a user may approve this gate.
+On success, return `candidate_ready` with the named review item and preserved ambiguities. The Main Agent validates, promotes, marks Stage 3 `needs_review`, and records the pending decision. Do not start stages 4-10, create story atoms, cinematic supplements, scenes, shots, dialogue rewrites, production entities, asset prompts, or adaptation artifacts. Only a user may approve this gate.
 
 ## Prohibited Shortcuts
 

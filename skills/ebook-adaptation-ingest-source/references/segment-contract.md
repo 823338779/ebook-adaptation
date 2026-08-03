@@ -28,7 +28,7 @@ Each `source-segments.jsonl` record must contain exactly one ordered, non-overla
   "source": {"source_id": "SRC-001", "sha256": "...", "format": "markdown"},
   "start": {"anchor": {"heading_path": ["..."], "line": 1, "character": 0}, "ordinal": 0},
   "end": {"anchor": {"heading_path": ["..."], "line": 20, "character": 400}, "ordinal": 400},
-  "cache": {"path": "working/source-cache/SEG-00001.txt", "encoding": "utf-8", "start_offset": 0, "end_offset": 400},
+  "cache": {"path": "01-source-ingestion/cache/SEG-00001.txt", "encoding": "utf-8", "start_offset": 0, "end_offset": 400},
   "previous_segment_id": null,
   "next_segment_id": "SEG-00002"
 }

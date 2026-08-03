@@ -7,11 +7,14 @@ description: Use when an approved story graph needs a source-locked continuous f
 
 Turn an approved source story graph into a reviewable sequence of adaptation beats. This is still planning, not a screenplay: do not write scenes, dialogue, shot lists, durations, hooks, recaps, previews, or release/platform structure.
 
+Run as the Stage-6 Owner SubAgent. Write only the assigned task workspace and `05-story-foundation/`; do not edit controller-owned state, approvals, or manifests. Per-arc drafting may be parallel only with preallocated IDs and locked entry/exit boundaries; the global source map, omission register, QC, and handoff are single-writer.
+
 ## Preconditions
 
 1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, every Stage-4 atom and coverage artifact, and the complete approved Stage-5 graph, arcs, and QC record. Read the raw source/cache for every atom being retained, compressed, merged, reordered, omitted, deferred, or served by a supplement.
 2. Continue only when Stages 1, 2, and 4 are `completed` or `approved`, Stage 3 is `approved`, Stage 5 is explicitly `approved`, and Stage 6 is `pending`, `in_progress`, or an explicitly authorized `revision_required`. A Stage-5 `needs_review` result is not approval.
 3. Confirm source hashes, atom IDs, source order, climax location, source provenance, and Stage-5 arc membership. Stop as `blocked` without partial output if an input, hash, approval, or manifest is invalid.
+4. Run Stage-6 intake readiness before drafting. Confirm adaptation mode, target audience, narrative format, and tone. These choices guide presentation but never authorize unsupported plot changes. If any is missing or contradictory, return `needs_user_input` with up to three focused questions and write no creative artifacts.
 
 ## Source-Locked Operations
 
@@ -42,7 +45,7 @@ Parse all JSON/JSONL and verify:
 - no supplement contains unsupported rival, trauma, diagnosis, history, motive, relationship, or factual event; and
 - every path in each shard manifest and `package-manifest.json` resolves within the package; required schemas, IDs, counts, predecessor/successor links, arc ownership, global beat/adaptation/source inventories, and arc-foundation content agree exactly; and workflow state resolves.
 
-Write `foundation-qc.json` with inputs, counts, validation results, blocked issues, and the explicit review decision. On success, set Stage 6 to `needs_review`, keep `current_stage` at `6`, add a pending decision to approve/revise the foundation, and do not start Stage 7. On failure, set Stage 6 to `blocked`.
+Write `foundation-qc.json` with inputs, counts, validation results, blocked issues, and the proposed review item. On success, return `candidate_ready`; the Main Agent promotes the artifacts, sets Stage 6 to `needs_review`, and adds the decision. Do not start Stage 7. On failure return `blocked` without editing control files.
 
 ## Never Do These Things
 

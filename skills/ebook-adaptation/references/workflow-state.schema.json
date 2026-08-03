@@ -4,7 +4,6 @@
   "type": "object",
   "required": [
     "project_id",
-    "execution_mode",
     "current_stage",
     "current_arc_id",
     "stages",
@@ -18,6 +17,25 @@
     },
     "execution_mode": {
       "const": "key-gates"
+    },
+    "review_mode": {
+      "const": "key-gates"
+    },
+    "agent_execution": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "enum": ["subagent_required", "subagent_preferred", "single_agent"]
+        },
+        "active_run_id": {
+          "type": ["string", "null"]
+        },
+        "active_task_id": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
     },
     "current_stage": {
       "type": "integer",
@@ -70,5 +88,9 @@
       "type": "array"
     }
   },
+  "anyOf": [
+    {"required": ["review_mode"]},
+    {"required": ["execution_mode"]}
+  ],
   "additionalProperties": true
 }

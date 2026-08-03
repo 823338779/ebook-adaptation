@@ -42,6 +42,13 @@ REQUIRED = {
     10: ("09-release/master-shot-index.json", "09-release/release-slices.json", "09-release/release-profiles.json", "09-release/natural-cut-candidates.json", "09-release/final-qc.json"),
 }
 
+PATH_ALIASES = {
+    "source-index.json": "01-source-ingestion/index/source-index.json",
+    "source-structure.json": "01-source-ingestion/structure/source-structure.json",
+    "source-segments.jsonl": "01-source-ingestion/segments/source-segments.jsonl",
+    "01-extraction-report.md": "01-source-ingestion/reports/extraction-report.md",
+}
+
 
 @dataclass
 class Report:
@@ -66,7 +73,21 @@ class PackageValidator:
             self.report.warnings.append(message)
 
     def path(self, relative: str) -> Path:
-        return self.root / relative
+        legacy = self.root / relative
+        if legacy.exists():
+            return legacy
+        alias = PATH_ALIASES.get(relative)
+        if alias is not None:
+            candidate = self.root / alias
+            if candidate.exists():
+                return candidate
+        cache_prefix = "working/source-cache/"
+        normalized = relative.replace("\\", "/")
+        if normalized.startswith(cache_prefix):
+            candidate = self.root / "01-source-ingestion" / "cache" / normalized[len(cache_prefix):]
+            if candidate.exists():
+                return candidate
+        return legacy
 
     def list_field(self, record: dict[str, Any], field: str, context: str, *, required: bool = False) -> list[Any]:
         """Return a list field or report its stable schema error without throwing."""
@@ -233,7 +254,7 @@ class PackageValidator:
             return 9
         if name.startswith(("09-release/",)):
             return 10
-        if name.startswith(("working/source-cache/", "source-", "01-extraction")):
+        if name.startswith(("working/source-cache/", "01-source-ingestion/", "source-", "01-extraction")):
             return 2
         if name in {"project-config.json", "source-inventory.json", "workflow-state.json", "package-manifest.json"}:
             return 1

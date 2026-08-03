@@ -7,10 +7,12 @@ description: Use when an approved story analysis needs source-locked causal stor
 
 Create the smallest source-grounded units that a later stage can connect causally. An atom is **one causally meaningful primary state change**. This stage produces source atoms only; it never creates `ATOM-ADP-*` or any adaptation, visual, scene, beat, shot, character-asset, or dialogue content.
 
+Run as the Stage-4 Owner SubAgent. Write only the assigned task workspace and `03-story-atoms/`; do not edit controller-owned state or manifests. Shard workers may propose non-overlapping source regions only after the Owner preallocates ID ranges; the final source order, coverage, and uniqueness pass is single-writer.
+
 ## Preconditions
 
 1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, the complete Stage-2 source index/segments, and the complete approved `02-story-analysis/` artifact set.
-2. Continue only when stages 1 and 2 are `completed` or `approved`, stage 3 is explicitly `approved`, and stage 4 is `pending`, `in_progress`, or an explicitly authorized `revision_required`. A Stage-3 `needs_review` state is not approval.
+2. Continue only when stages 1 and 2 are `completed` or `approved`, stage 3 is explicitly `approved`, and stage 4 is `pending`, `in_progress`, or an explicitly authorized `revision_required`. A Stage-3 `needs_review` state is not approval. Resolve Stage-2 paths from `package-manifest.json`; do not assume flat root files in a layout-v2 package.
 3. Resolve and read every raw cache file named by `source-segments.jsonl` in source order. Confirm every Stage-3 anchor still resolves to the exact text in its cache file and matching source metadata.
 4. Stop as `blocked` if an input, approval, source segment, cache path, anchor, or source coverage record is missing or invalid. Do not write a partial atom set.
 
@@ -63,9 +65,9 @@ Write `03-story-atoms/` beneath the adaptation-package root:
 - `atom-ambiguities.json`: all ambiguity records, including `REG-*` and relevant `ATOM-SRC-*` references. Use an empty array when none exist.
 - `atomization-report.md`: inputs, approval check, source-region inventory, atom count, non-atom counts, ambiguity count, validation results, and blocked issues if any.
 
-Before completion, parse JSON/JSONL; check unique `ATOM-SRC-*` IDs and absence of `ATOM-ADP-*`; resolve every atom and coverage anchor; confirm one and only one coverage classification per declared region; confirm every `atom_link` points to an existing atom and every atom has at least one link; compare primary state changes for compound records; and preserve all ambiguous regions. Record the artifact paths, IDs, provenance, and results in `package-manifest.json`.
+Before completion, parse JSON/JSONL; check unique `ATOM-SRC-*` IDs and absence of `ATOM-ADP-*`; resolve every atom and coverage anchor; confirm one and only one coverage classification per declared region; confirm every `atom_link` points to an existing atom and every atom has at least one link; compare primary state changes for compound records; and preserve all ambiguous regions. Return the artifact paths, IDs, provenance, and results for the Main Agent to record.
 
-Only after all checks pass, set stage 4 to `completed`, set `current_stage` to 5, and leave stage 5 pending. Stage 4 has no review gate. On failure, set stage 4 to `blocked` and do not advance the workflow.
+Only after all checks pass, return `candidate_ready`. The Main Agent promotes the artifacts, sets Stage 4 to `completed`, and advances `current_stage` to 5. On failure return `blocked`; the SubAgent never edits workflow state.
 
 ## Never Do These Things
 

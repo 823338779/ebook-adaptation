@@ -2,9 +2,13 @@
 
 Apply this contract to every stage Skill and every controller transition.
 
+Also apply `project-intake.md`, `artifact-layout.md`, and `subagent-protocol.md`. The first controls when to ask the user, the second owns all output paths, and the third owns Agent responsibilities and promotion of candidate artifacts.
+
 ## Workflow State
 
 The adaptation package root contains `project-config.json`, `source-inventory.json`, `workflow-state.json`, and `package-manifest.json`. Read `workflow-state.json` before work. Its stage statuses are exactly `pending`, `in_progress`, `needs_review`, `approved`, `revision_required`, `blocked`, and `completed`.
+
+New packages record `layout_version: 2`, `review_mode: key-gates`, and `agent_execution.mode: subagent_required`. Read the legacy `execution_mode: key-gates` as `review_mode` for existing packages. The Main Agent alone updates control files and approval evidence; stage workers submit candidate artifacts through the SubAgent protocol.
 
 `current_stage` identifies the next candidate stage; it is not permission to bypass its predecessor. A review-gate predecessor must be `approved`, not merely `completed` or `needs_review`. The review gates are stage 3, 5, 6, 7, 8, 9, and 10. Stage 9 additionally requires the prior `current_arc_id` to be approved before a different arc can begin.
 
@@ -56,6 +60,8 @@ Assign IDs once and never recycle them:
 Shard long work by volume, chapter, scene, and story arc; split an overlong chapter only at a natural scene or narrative boundary, never within dialogue or continuous action. Every shard has a `manifest.json` with shard ID, processing scope, start/end source anchors, predecessor/successor shards, file paths, processing status, inclusion in its parent aggregate, and validation results.
 
 Aggregate only through `text segments → chapter facts → volume models → whole-book model`. Each higher level cites its lower-level files and source anchors; do not create summaries from summaries alone. Record every validated stage artifact in `package-manifest.json` with its ID references, provenance, version, and validation result.
+
+Preallocate stable ID ranges before parallel shard work. No two active Agents may append to the same JSONL or own the same path. Global aggregates, registries, digests, and manifests are single-writer artifacts.
 
 ## Rollback Routing
 

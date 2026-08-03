@@ -7,11 +7,14 @@ description: Use when an approved source-locked story foundation needs a continu
 
 Turn the approved foundation into readable scene action, dialogue, sound, and continuous handoffs. This stage stops after the screenplay package is ready for human review.
 
+Run as the Stage-7 Owner SubAgent. Write only the assigned task workspace and `06-screenplay/`; do not edit controller-owned state, approvals, or manifests. Per-arc scene drafts may be parallel only after shared handoffs and ID ranges are locked; global scene order, action claims, dialogue provenance, continuity, QC, and handoff are single-writer.
+
 ## Preconditions
 
 1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, all Stage-4 source atoms, the approved Stage-5 arcs, and every Stage-6 foundation artifact, including every shard manifest. The live authorization source is `workflow-state.json` plus resolved `DEC-006-001`: continue only if `stage_06.status` is `approved`, the decision resolution is `approved`, its registered artifact path and source hash resolve, and Stage 7 is `pending`, `in_progress`, or authorized `revision_required`. A prior Stage-6 QC record's embedded `needs_review` / `next_stage_permitted: false` is historical generation-time evidence and never overrides this later explicit approval.
 2. For each scene, re-read the exact raw source anchors for every referenced `ATOM-SRC-*`. Re-read the claim ledger and source basis for every referenced `ATOM-ADP-*`. Do not write from a prior summary alone.
 3. Source priority is explicit: raw source and its anchors first; then approved source atoms; then approved Stage-5 arc/foundation state; then only a closed, approved Stage-6 adaptation atom. Where these are silent, preserve ambiguity, omit the assertion, and record missing support.
+4. Run Stage-7 intake readiness before writing. Confirm language, narration mode, and dialogue policy. Confirm content boundaries when the source or requested treatment makes them relevant. If a required choice is missing or contradictory, return `needs_user_input`; do not infer a preference from platform conventions.
 
 ## Write the Package
 
@@ -52,4 +55,4 @@ The action-claim ledger uses only Stage-7 semantic names/aliases and approved so
 
 Do not write shot sizes, camera direction, framing, image/video generation prompts, clip or release slicing, durations, hooks, recaps, previews, or platform strategy. Those belong to later stages.
 
-On generation success set Stage 7 to `needs_review`, keep `current_stage` at `7`, add a pending approve/revise screenplay decision, and do not start Stage 8. After real approval, record exact ledger path/hash/decision ID in DEC-007's resolved evidence, workflow approved-artifact objects, QC, package manifest, and every shard manifest. A later hash requires a new approval; coordinated edits to mutable metadata cannot replace DEC-007's recorded hash. On validation failure set Stage 7 to `blocked`.
+On generation success return `candidate_ready` with the proposed screenplay review. The Main Agent validates and promotes, sets Stage 7 to `needs_review`, and adds the pending decision. After real approval, only the Main Agent records exact ledger path/hash/decision ID in DEC-007's resolved evidence, workflow approved-artifact objects, QC, package manifest, and every shard manifest. A later hash requires a new approval. On failure return `blocked`.

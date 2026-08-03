@@ -7,6 +7,8 @@ description: Use when validated story atoms need a source-locked relation graph 
 
 Connect approved source atoms without changing their order or their source-grounded outcomes. This stage proposes a human-reviewable story foundation; it does not write an adaptation, beats, scenes, shots, durations, clips, or release plan.
 
+Run as the Stage-5 Owner SubAgent. Write only the assigned task workspace and `04-story-graph/`; do not edit controller-owned state, approvals, or manifests. Relation candidates may be reviewed in parallel, but the graph, arc boundaries, stable IDs, QC, and final handoff are single-writer.
+
 ## Preconditions
 
 1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, Stage-3 analysis, and all Stage-4 artifacts, especially `03-story-atoms/story-atoms.jsonl` and `atom-source-coverage.json`.
@@ -47,7 +49,7 @@ Before writing a completion state, parse all JSON and JSONL and check:
 - all adjacent arc exit/entry handoffs agree; and
 - arcs are justified by story evidence rather than chapter, duration, clip, or release balancing.
 
-Write the results, inputs, relation/arc inventories, failed checks, and an explicit approval decision to `04-story-graph/story-graph-qc.md`. Record all five artifacts in `package-manifest.json`. If validation passes, set Stage 5 to `needs_review`, keep `current_stage` at `5`, and add a pending decision asking a human to approve or revise the graph and arc boundaries. Do not set Stage 5 to `completed` or `approved`, and do not begin Stage 6 until approval is recorded. If a check fails, set Stage 5 to `blocked` and do not advance.
+Write the results, inputs, relation/arc inventories, failed checks, and proposed review item to `04-story-graph/story-graph-qc.md`. If validation passes, return `candidate_ready`; the Main Agent promotes all five artifacts, sets Stage 5 to `needs_review`, keeps `current_stage` at `5`, and adds the approval decision. Do not begin Stage 6. If a check fails, return `blocked` without editing control files.
 
 ## Never Do These Things
 

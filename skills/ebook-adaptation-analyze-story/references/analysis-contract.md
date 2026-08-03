@@ -4,7 +4,7 @@ Use this contract only after a complete Stage-2 index exists. Stage 3 is source-
 
 ## Inputs and raw-anchor shape
 
-Read every record in `source-segments.jsonl` and the cache file it names, in listed order. Retain the stage-2 `source_id`, SHA-256, format, source anchor, cache path, and an exact local text locator in each source anchor:
+Read every record in the manifest-declared Stage-2 segments file and the cache file it names, in listed order. Layout v2 uses `01-source-ingestion/segments/source-segments.jsonl`; legacy packages may retain `source-segments.jsonl`. Retain the Stage-2 `source_id`, SHA-256, format, source anchor, cache path, and an exact local text locator in each source anchor:
 
 ```json
 {
@@ -12,7 +12,7 @@ Read every record in `source-segments.jsonl` and the cache file it names, in lis
   "source_sha256": "...",
   "segment_id": "SEG-00001",
   "source_anchor": {"heading_path": ["..."], "line": 1, "character": 0},
-  "cache_path": "working/source-cache/SHARD-001/SEG-00001.txt",
+  "cache_path": "01-source-ingestion/cache/SHARD-001/SEG-00001.txt",
   "text_locator": {"line_start": 5, "line_end": 5, "exact_text": "short source phrase"}
 }
 ```
@@ -50,4 +50,4 @@ Maintain distinct fields for source order, story-time position, narrator/POV evi
 
 Validate JSON/JSONL parsing; unique IDs; exact-once ordered segment coverage; shard links; chapter membership; raw anchor resolution; key-event anchor count; classification vocabulary; no `project_override`; alias evidence; and no forbidden adaptation/visual IDs or terms. Record failed checks and stop as `blocked`.
 
-If every check passes, set stage 3 to `needs_review`, add `source_understanding` as the pending decision, retain ambiguity questions, add the artifact manifest to `package-manifest.json`, and stop. Approval is external; no downstream artifact may be created.
+If every check passes, return a `candidate_ready` handoff naming `source_understanding` as the proposed decision and retaining ambiguity questions. The Main Agent validates, promotes, updates state/manifest, and requests approval. Approval is external; no downstream artifact may be created.

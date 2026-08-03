@@ -64,6 +64,29 @@ class StageValidatorTests(unittest.TestCase):
             self.assertEqual([], report.errors)
             self.assertFalse(any("story-model" in error for error in report.errors))
 
+    def test_stage_two_accepts_layout_v2_paths(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            make_stage_two(root)
+            destinations = {
+                "source-index.json": "01-source-ingestion/index/source-index.json",
+                "source-structure.json": "01-source-ingestion/structure/source-structure.json",
+                "source-segments.jsonl": "01-source-ingestion/segments/source-segments.jsonl",
+            }
+            for source, destination in destinations.items():
+                target = root / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(root / source, target)
+            cache = root / "01-source-ingestion/cache/SHARD-001/SEG-00001.txt"
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(root / "working/source-cache/SHARD-001/SEG-00001.txt", cache)
+            segment_path = root / destinations["source-segments.jsonl"]
+            segment = json.loads(segment_path.read_text(encoding="utf-8").strip())
+            segment["cache_path"] = "01-source-ingestion/cache/SHARD-001/SEG-00001.txt"
+            segment_path.write_text(json.dumps(segment) + "\n", encoding="utf-8")
+            report = validate_stage(root, 2)
+            self.assertEqual([], report.errors)
+
     def test_stage_two_ignores_future_entity_registry(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
