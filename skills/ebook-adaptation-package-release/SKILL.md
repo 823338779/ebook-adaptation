@@ -1,42 +1,42 @@
 ---
 name: ebook-adaptation-package-release
-description: Use when every story-arc storyboard is approved and a continuous master must be packaged into reviewable release clips without altering the adaptation.
+description: 用于在每个故事弧分镜都已批准后，将连续母版包装为可审核的发布切片，且不改变改编内容。
 ---
 
-# Package Release Slices
+# 打包发布切片
 
-Release clips are distribution views of one immutable continuous master. Read `workflow-state.json`, all approved Stage-9 storyboard shards, and [the shared contract](../ebook-adaptation/references/common-contract.md) before working. Before trusting any approval, validate the complete `pending_decisions` history as records with scalar string, non-blank, format-valid, globally unique `decision_id` values; arrays, objects, numbers, booleans, and null are malformed or missing rather than lookup keys. Never build a lookup that silently overwrites duplicates. Refuse if Stage 9 or any `DEC-009-<arc>` is not approved.
+发布切片是同一份不可变连续母版的分发视图。工作前读取 `workflow-state.json`、所有已批准的阶段 9 分镜分片和[公共契约](../ebook-adaptation/references/common-contract.md)。信任任何批准前，验证完整 `pending_decisions` 历史中的每条记录都具有标量字符串、非空、格式有效且全局唯一的 `decision_id`；数组、对象、数字、布尔值和 null 都是格式错误或缺失，不能作为查找键。绝不能创建会静默覆盖重复项的查找表。如果阶段 9 或任意 `DEC-009-<arc>` 尚未批准，拒绝执行。
 
-Run as the Stage-10 Owner SubAgent. Write only the assigned task workspace and `09-release/`; do not edit controller-owned state, approvals, or manifests. Release-profile calculations may run in parallel against the same frozen master, but master construction, exact coverage validation, QC, and handoff are single-writer.
+作为阶段 10 负责人子 Agent 运行。只能写入分配的任务工作区和 `09-release/`；不得修改总控拥有的状态、批准记录或清单。发布配置计算可以针对同一冻结母版并行运行，但母版构建、精确覆盖验证、QC 和交接为单写入者。
 
-Before packaging, run Stage-10 intake readiness. Confirm target platform/profile, preferred episode duration or range, whether a stated limit is soft or truly hard, and required subtitles/title/cover/export packaging. If missing, return `needs_user_input`. A hard limit that conflicts with natural whole-shot cuts is a user decision, not permission to rewrite the master.
+包装前运行阶段 10 信息就绪检查。确认目标平台/配置、偏好的单集时长或范围、声明的限制是软限制还是确实为硬限制，以及必需的字幕/标题/封面/导出包装。如果缺失，返回 `needs_user_input`。硬限制与自然整镜头切点冲突时，需要用户决策，不构成改写母版的许可。
 
-## Build the master first
+## 先构建母版
 
-1. For every arc, load `arc-master-digest.json` and recompute its ordered authored-row hashes, derived/prompt array hashes, aggregate hash, and digest-file hash from current Stage-9 files. Require the identical path/hash under the approved `DEC-009-<arc>` resolution, workflow Stage-9 and global approved-artifact ledgers, package manifest, storyboard shard manifest, and storyboard QC. Any mismatch is an approved-master identity failure.
-2. Concatenate those frozen arcs by approved `arc_order` and predecessor/successor chain. Do not edit a row, its ID, duration, order, state, dialogue, action, or prompt reference.
-3. Write `09-release/master-shot-index.json`: approved per-arc digest identities, source shard paths, a canonical SHA-256 of the unmodified source rows, and one ordered record per shot with master index, whole-shot timecode, copied end state, and content SHA-256. Every release profile references this same aggregate.
-4. Propose `09-release/natural-cut-candidates.json` only after complete actions or dialogue, scene/time changes, decisions, reveals, or natural emotional pauses. Every candidate names one approved final shot and a concrete reason.
+1. 对每个故事弧加载 `arc-master-digest.json`，根据当前阶段 9 文件重新计算其有序创作行哈希、派生/提示词数组哈希、聚合哈希和摘要文件哈希。要求已批准的 `DEC-009-<arc>` 结果、工作流阶段 9 和全局已批准产物账本、包清单、分镜分片清单及分镜 QC 中存在相同路径/哈希。任何不匹配都属于已批准母版身份失败。
+2. 按已批准的 `arc_order` 和前序/后续链连接这些冻结故事弧。不得修改任何行及其 ID、时长、顺序、状态、对白、动作或提示词引用。
+3. 写入 `09-release/master-shot-index.json`：包含已批准的各故事弧摘要身份、原文分片路径、未修改源行的规范 SHA-256，以及每个镜头的一条有序记录，记录母版索引、整镜头时间码、复制的结束状态和内容 SHA-256。每个发布配置都引用同一份聚合母版。
+4. 只有在完整动作或对白、场景/时间变化、决策、揭示或自然情绪停顿之后，才提出 `09-release/natural-cut-candidates.json`。每个候选指定一个已批准的末镜头和具体原因。
 
-## Slice by profile
+## 按配置切片
 
-Write `release-profiles.json` with stable profile IDs and `duration_policy: "soft"`. A target duration is a planning preference, never an instruction to trim a shot or alter the master. Multiple profiles must reference the same master, not profile-specific shot lists.
+写入带稳定配置 ID 和 `duration_policy: "soft"` 的 `release-profiles.json`。目标时长是规划偏好，绝不代表可以裁剪镜头或改动母版。多个配置必须引用同一母版，不能使用配置专属镜头列表。
 
-For each profile, write `release-slices.json`. Every `CLIP-*` contains a non-empty contiguous range of whole master shots. Across that profile, ranges must cover the master exactly once and in order. Generate local timecodes, start/end states, reciprocal prior/next clip IDs, and a cut rationale. Unequal clip durations are valid.
+对每个配置写入 `release-slices.json`。每个 `CLIP-*` 包含非空且连续的整镜头母版范围。在同一配置中，这些范围必须按顺序恰好覆盖母版一次。生成局部时间码、开始/结束状态、双向对应的前一/后一切片 ID 和切点理由。切片时长不等是有效结果。
 
-A non-final boundary must be a natural candidate. An exception is valid only after its own `DEC-010-BND-*` decision is approved; pending final review never approves it. Bind the decision and slice record to the same profile, clip, after/before shot pair, stable boundary ID, `approved_storyboard_boundary` evidence, master-index path/hash, exact shot refs, and controlled `continuity_safe_editorial_exception` rationale. Exact-runtime, platform-metric, hook, or engagement rationales are unsupported.
+非最终边界必须是自然候选。例外只有在其独立 `DEC-010-BND-*` 决策获批后才有效；待决的最终审核绝不批准它。把决策和切片记录绑定到同一个配置、切片、前后镜头对、稳定边界 ID、`approved_storyboard_boundary` 证据、母版索引路径/哈希、精确镜头引用和受控 `continuity_safe_editorial_exception` 理由。精确时长、平台指标、钩子或互动率理由均不受支持。
 
-Titles, covers, and summaries belong only in the separately labeled `suggestions` list with `scope: "suggestion_only"`. Each suggestion cites a real profile/clip pair and a non-empty contiguous subset of that clip's shots. Use a controlled claim type (`visible_excerpt`, `action_excerpt`, `dialogue_excerpt`, or `state_excerpt`) and evidence refs carrying shot ID, approved field, exact field hash, and an extractive phrase. The rendered suggestion is the deterministic join of those phrases, so it cannot introduce an unsupported plot assertion or reveal. Suggestions never change a clip's shot list or master content.
+标题、封面和摘要只能放在单独标记的 `suggestions` 列表中，并使用 `scope: "suggestion_only"`。每项建议引用真实的配置/切片对，以及该切片镜头中非空且连续的子集。使用受控声明类型（`visible_excerpt`、`action_excerpt`、`dialogue_excerpt` 或 `state_excerpt`）和证据引用；证据引用携带镜头 ID、已批准字段、精确字段哈希和提取式短语。渲染的建议是这些短语的确定性连接，因此不能引入无依据的情节断言或揭示。建议绝不改变切片的镜头列表或母版内容。
 
-## Never negotiate these rules
+## 不可协商的规则
 
-- Do not duplicate, omit, reorder, rewrite, trim within, or insert a shot.
-- Do not add a hook, recap, preview, action, dialogue, narration, or new boundary to improve a platform metric.
-- Do not force exact runtime when a natural boundary is unavailable; record the duration variance instead.
-- Do not mark final delivery approved. Stage 10 always ends at `needs_review` with pending `DEC-010-001`.
+- 不得复制、遗漏、重排、改写、从内部裁剪或插入镜头。
+- 不得为提升平台指标而添加钩子、回顾、预告、动作、对白、旁白或新边界。
+- 没有自然边界时，不得强制精确时长；应记录时长偏差。
+- 不得把最终交付标记为已批准。阶段 10 始终以 `needs_review` 和待决 `DEC-010-001` 结束。
 
-## Validate and stop
+## 验证并停止
 
-Run `validate_release.py --root <adaptation-package>`. It first builds one validated decision index shared by Stage-9 gates, frozen-master checks, boundary exceptions, and final review. Duplicate, missing, malformed, or non-record decisions are errors. It then checks immutable master hashes/content, all-profile exact coverage and ordering, overlap, whole-shot timecodes, independently approved boundary exceptions, evidence-locked suggestions, soft-duration policy, approval prerequisites, manifest consistency, and final review state.
+运行 `validate_release.py --root <adaptation-package>`。它首先建立一个经过验证的决策索引，由阶段 9 关卡、冻结母版检查、边界例外和最终审核共享。重复、缺失、格式错误或非记录型决策均为错误。然后检查不可变母版哈希/内容、所有配置的精确覆盖和顺序、重叠、整镜头时间码、独立获批的边界例外、证据锁定的建议、软时长策略、批准前置条件、清单一致性和最终审核状态。
 
-Write `final-qc.json` and return `candidate_ready` with all Stage-10 paths and hashes. The Main Agent adds the artifacts to `package-manifest.json`, sets `stage_10.artifact_manifest`, creates `DEC-010-001`, and stops for final human approval. A release-cut defect returns to Stage 10; any story, scene, entity, or shot defect returns to its owning earlier stage.
+写入 `final-qc.json`，并返回 `candidate_ready`，附所有阶段 10 路径和哈希。主 Agent 把产物添加到 `package-manifest.json`，设置 `stage_10.artifact_manifest`，创建 `DEC-010-001`，并停下来等待最终人工批准。发布切片缺陷返回阶段 10；任何故事、场景、实体或镜头缺陷都返回其所属的更早阶段。

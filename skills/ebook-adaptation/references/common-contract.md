@@ -1,80 +1,80 @@
-# Common Controller Contract
+# 公共总控契约
 
-Apply this contract to every stage Skill and every controller transition.
+将本契约应用于每个阶段 Skill 和每次总控状态转换。
 
-Also apply `project-intake.md`, `artifact-layout.md`, and `subagent-protocol.md`. The first controls when to ask the user, the second owns all output paths, and the third owns Agent responsibilities and promotion of candidate artifacts.
+同时应用 `project-intake.md`、`artifact-layout.md` 和 `subagent-protocol.md`。第一份控制何时向用户提问，第二份规定所有输出路径，第三份规定 Agent 职责和候选产物的提升流程。
 
-## Workflow State
+## 工作流状态
 
-The adaptation package root contains `project-config.json`, `source-inventory.json`, `workflow-state.json`, and `package-manifest.json`. Read `workflow-state.json` before work. Its stage statuses are exactly `pending`, `in_progress`, `needs_review`, `approved`, `revision_required`, `blocked`, and `completed`.
+改编包根目录包含 `project-config.json`、`source-inventory.json`、`workflow-state.json` 和 `package-manifest.json`。工作前读取 `workflow-state.json`。阶段状态只能是 `pending`、`in_progress`、`needs_review`、`approved`、`revision_required`、`blocked` 和 `completed`。
 
-New packages record `layout_version: 2`, `review_mode: key-gates`, and `agent_execution.mode: subagent_required`. Read the legacy `execution_mode: key-gates` as `review_mode` for existing packages. The Main Agent alone updates control files and approval evidence; stage workers submit candidate artifacts through the SubAgent protocol.
+新建包记录 `layout_version: 2`、`review_mode: key-gates` 和 `agent_execution.mode: subagent_required`。读取现有包时，把旧版 `execution_mode: key-gates` 当作 `review_mode`。只有主 Agent 可以更新控制文件和批准证据；阶段执行者通过子 Agent 协议提交候选产物。
 
-`current_stage` identifies the next candidate stage; it is not permission to bypass its predecessor. A review-gate predecessor must be `approved`, not merely `completed` or `needs_review`. The review gates are stage 3, 5, 6, 7, 8, 9, and 10. Stage 9 additionally requires the prior `current_arc_id` to be approved before a different arc can begin.
+`current_stage` 表示下一个候选阶段，不代表可以绕过其前序阶段。设有审核关卡的前序阶段必须为 `approved`，仅为 `completed` 或 `needs_review` 不够。审核关卡位于阶段 3、5、6、7、8、9 和 10。阶段 9 还要求在开始不同故事弧前，先批准之前的 `current_arc_id`。
 
-`pending_decisions` is the complete decision history despite its legacy name. Before converting it to a lookup, validate every item as a record whose `decision_id` is a scalar string, non-blank, format-valid, and globally unique. Type-check before regex, membership, or hashing; JSON arrays, objects, numbers, booleans, and null cannot be decision keys. A duplicate ID is ambiguous authority, not a later update: reject it and never let the last record shadow an earlier approval. All gates and approval-evidence consumers in one validation run must share the same validated decision index.
+尽管名称源于旧版，`pending_decisions` 保存的是完整决策历史。将其转换为查找索引前，验证每一项都是一条记录，其 `decision_id` 是标量字符串、非空、格式有效且全局唯一。在执行正则、成员判断或哈希前先检查类型；JSON 数组、对象、数字、布尔值和 null 均不能作为决策键。重复 ID 表示授权存在歧义，不是后出现的更新：拒绝重复 ID，绝不能让最后一条记录遮蔽较早的批准。同一次验证运行中的所有关卡和批准证据使用方必须共享同一个经过验证的决策索引。
 
-| Stage | Gate or automatic result |
+| 阶段 | 审核关卡或自动结果 |
 | --- | --- |
-| 1 | Automatically proceed to 2 after validation if unblocked. |
-| 2 | Automatically proceed to 3 after source-quality validation. |
-| 3 | Human review: source understanding. |
-| 4 | Automatically proceed to 5 after validation if unblocked. |
-| 5 | Human review: causal graph and story arcs. |
-| 6 | Human review: continuous story foundation. |
-| 7 | Human review: complete scene screenplay. |
-| 8 | Two human reviews: compact entity list, then minimal entity cards and visualization inferences; lock assets only after the second approval. |
-| 9 | Human review after each completed story arc; approve the arc before the next arc. |
-| 10 | Human review: final delivery. |
+| 1 | 未阻塞且验证通过后自动进入阶段 2。 |
+| 2 | 原文质量验证通过后自动进入阶段 3。 |
+| 3 | 人工审核：原文理解。 |
+| 4 | 未阻塞且验证通过后自动进入阶段 5。 |
+| 5 | 人工审核：因果图与故事弧。 |
+| 6 | 人工审核：连续故事基础。 |
+| 7 | 人工审核：完整场景剧本。 |
+| 8 | 两次人工审核：精简实体列表，然后是最小实体卡与视觉化推断；只有第二次批准后才能锁定资产。 |
+| 9 | 每完成一个故事弧后进行人工审核；批准当前故事弧后才能进入下一个。 |
+| 10 | 人工审核：最终交付。 |
 
-## Source Provenance and Source Lock
+## 原文溯源与原文锁定
 
-Stages 3–9 operate in source-lock mode unless the user explicitly authorizes a recorded free-adaptation scope. Every key conclusion, atom, beat, scene, and shot must cite a source anchor or an approved adaptation supplement. Read the corresponding source before writing scenes. Preserve ambiguity when the source is silent; submit a question instead of inventing people, relationships, motives, key events, crises, diagnoses, past histories, or endings.
+除非用户明确授权并记录自由改编范围，否则阶段 3–9 均以原文锁定模式运行。每个关键结论、原子、节拍、场景和镜头都必须引用原文锚点或已批准的改编补充。编写场景前读取相应原文。原文未说明时保留歧义；提交问题，不得虚构人物、关系、动机、关键事件、危机、诊断、过往经历或结局。
 
-Use source classifications `source_direct`, `source_inferred`, `ambiguous`, and `project_override`. Stage 3 produces no adaptation supplements. An `ATOM-ADP-*` supplement may cover only movement/entry/exit, time passage, externalized interiority, necessary dialogue reaction, an already-mentioned prop's appearance, or a continuity transition. It must name its source atoms, reason, and deviation risk; it cannot independently change a character's goal, knowledge, relationship, or event outcome.
+使用原文分类 `source_direct`、`source_inferred`、`ambiguous` 和 `project_override`。阶段 3 不产生改编补充。`ATOM-ADP-*` 补充只能用于移动/进入/离开、时间流逝、内心外化、必要的对白反应、已提及道具的出现或连续性过渡。它必须写明对应的原文原子、原因和偏离风险；不得独立改变角色目标、认知、关系或事件结果。
 
-## Stable IDs
+## 稳定 ID
 
-Assign IDs once and never recycle them:
+ID 一经分配，绝不重复使用：
 
-| Object | ID format |
+| 对象 | ID 格式 |
 | --- | --- |
-| Source | `SRC-001` |
-| Text segment | `SEG-00001` |
-| Source story atom | `ATOM-SRC-0001` |
-| Adaptation supplement atom | `ATOM-ADP-0001` |
-| Story arc | `ARC-001` |
-| Story beat | `BEAT-0001` |
-| Scene | `SCENE-0001` |
-| Shot | `SHOT-000001` |
-| Character | `CHAR-001` |
-| Location asset | `LOC-001` |
-| Prop | `PROP-001` |
-| Costume | `COSTUME-001` |
-| Style | `STYLE-001` |
-| Voice, music, sound effect | `VOICE-001`, `MUSIC-001`, `SFX-001` |
-| Release clip | `CLIP-001` |
+| 原文 | `SRC-001` |
+| 文本片段 | `SEG-00001` |
+| 原文故事原子 | `ATOM-SRC-0001` |
+| 改编补充原子 | `ATOM-ADP-0001` |
+| 故事弧 | `ARC-001` |
+| 故事节拍 | `BEAT-0001` |
+| 场景 | `SCENE-0001` |
+| 镜头 | `SHOT-000001` |
+| 角色 | `CHAR-001` |
+| 场景资产 | `LOC-001` |
+| 道具 | `PROP-001` |
+| 服装 | `COSTUME-001` |
+| 风格 | `STYLE-001` |
+| 声音、音乐、音效 | `VOICE-001`、`MUSIC-001`、`SFX-001` |
+| 发布切片 | `CLIP-001` |
 
-## Shards and Manifests
+## 分片与清单
 
-Shard long work by volume, chapter, scene, and story arc; split an overlong chapter only at a natural scene or narrative boundary, never within dialogue or continuous action. Every shard has a `manifest.json` with shard ID, processing scope, start/end source anchors, predecessor/successor shards, file paths, processing status, inclusion in its parent aggregate, and validation results.
+按卷、章节、场景和故事弧对长任务分片；只有在自然场景或叙事边界处才能拆分过长章节，绝不能在对白或连续动作中间切分。每个分片都有一个 `manifest.json`，其中包含分片 ID、处理范围、起止原文锚点、前序/后续分片、文件路径、处理状态、是否纳入其父级聚合，以及验证结果。
 
-Aggregate only through `text segments → chapter facts → volume models → whole-book model`. Each higher level cites its lower-level files and source anchors; do not create summaries from summaries alone. Record every validated stage artifact in `package-manifest.json` with its ID references, provenance, version, and validation result.
+只能按 `文本片段 → 章节事实 → 分卷模型 → 全书模型` 的顺序聚合。每个高层聚合都引用其低层文件和原文锚点；不得仅从摘要再次生成摘要。把每个通过验证的阶段产物记录到 `package-manifest.json`，包括其 ID 引用、溯源、版本和验证结果。
 
-Preallocate stable ID ranges before parallel shard work. No two active Agents may append to the same JSONL or own the same path. Global aggregates, registries, digests, and manifests are single-writer artifacts.
+并行分片前预分配稳定 ID 范围。任意两个活跃 Agent 都不能追加到同一 JSONL，也不能拥有同一路径。全局聚合、注册表、摘要和清单均为单写入者产物。
 
-## Rollback Routing
+## 回退路由
 
-Return to the earliest stage that owns the defect, then rerun that stage and all affected downstream validations. Mark all later stages `revision_required`; do not patch downstream artifacts to hide an upstream fault.
+回到拥有该缺陷的最早阶段，然后重新运行该阶段及所有受影响的下游验证。把所有后续阶段标记为 `revision_required`；不得修补下游产物来掩盖上游问题。
 
-| Defect | Return stage |
+| 缺陷 | 返回阶段 |
 | --- | --- |
-| Source extraction or anchor error | 2 |
-| Source understanding, character, relationship, or theme error | 3 |
-| Atom granularity or omission | 4 |
-| Causal relation or story-arc error | 5 |
-| Compression, merge, reordering, or supplement error | 6 |
-| Scene, action, or dialogue error | 7 |
-| Entity canonical description or visualization-inference error | 8 |
-| Shot scale, composition, splitting, or duration error | 9 |
-| Release-cut error | 10 |
+| 原文提取或锚点错误 | 2 |
+| 原文理解、角色、关系或主题错误 | 3 |
+| 原子粒度或遗漏 | 4 |
+| 因果关系或故事弧错误 | 5 |
+| 压缩、合并、重排或补充错误 | 6 |
+| 场景、动作或对白错误 | 7 |
+| 实体规范描述或视觉化推断错误 | 8 |
+| 景别、构图、拆分或时长错误 | 9 |
+| 发布切片错误 | 10 |

@@ -1,81 +1,81 @@
 ---
 name: ebook-adaptation-build-entity-assets
-description: Use when a source-locked adaptation has an approved continuous screenplay and needs a concise, human-approved inventory of reusable characters, locations, props, costumes, or style assets before any storyboard work.
+description: 用于在分镜前，为已有获批连续剧本的原文锁定改编项目建立精简、经人工批准的可复用角色、场景、道具、服装或风格资产清单。
 ---
 
-# Build Concise Entity Assets
+# 构建精简实体资产
 
-Create only the assets whose identity must remain stable for the audience. This is a two-gate review stage: a shortlist first, then minimal cards; it never writes storyboards.
+只创建观众需要稳定识别的资产。本阶段有两道审核关卡：先审核候选列表，再审核最小实体卡；绝不编写分镜。
 
-Run as the Stage-8 Owner SubAgent. Write only the assigned task workspace and `07-entity-assets/`; do not edit controller-owned state, approvals, or manifests. Gate 8A candidate discovery may use read-only shard workers but shortlist deduplication is single-writer. After 8A approval, card candidates may be parallel by entity; stable ID locking, registry/backfill, QC, and handoff are single-writer.
+作为阶段 8 负责人子 Agent 运行。只能写入分配的任务工作区和 `07-entity-assets/`；不得修改总控拥有的状态、批准记录或清单。Gate 8A 候选发现可以使用只读分片执行者，但候选列表去重为单写入者。8A 获批后，可按实体并行生成实体卡候选；稳定 ID 锁定、注册表/回填、QC 和交接为单写入者。
 
-## Preconditions
+## 前置条件
 
-1. Read `workflow-state.json`, `package-manifest.json`, `project-config.json`, approved Stage-7 screenplay records/shards/QC, the Stage-6 foundation and every cited Stage-4 source atom/raw anchor. Re-read raw text for every entity assertion.
-2. Continue only when `stage_07.status` is `approved`, resolved `DEC-007-*` approves the screenplay, and Stage 8 is `pending`, `in_progress`, or an authorized revision. A Stage-7 QC record created before later approval is historical evidence, not a live veto.
-3. Require paths, hashes, scene/arc/atom IDs, and screenplay handoffs to resolve. On failure return `blocked`; do not write partial cards, stable IDs, scene backfill, or workflow state.
+1. 读取 `workflow-state.json`、`package-manifest.json`、`project-config.json`、已批准的阶段 7 剧本记录/分片/QC、阶段 6 故事基础，以及每个被引用的阶段 4 原文原子/原始锚点。针对每个实体断言重新读取原始文本。
+2. 只有 `stage_07.status` 为 `approved`、已解决的 `DEC-007-*` 批准剧本，且阶段 8 为 `pending`、`in_progress` 或获授权的修订状态时才继续。后来批准之前创建的阶段 7 QC 记录只是历史证据，不构成实时否决。
+3. 要求路径、哈希、场景/故事弧/原子 ID 和剧本交接都可解析。失败时返回 `blocked`；不得写入不完整的实体卡、稳定 ID、场景回填或工作流状态。
 
-## Gate 8A — Shortlist Only
+## Gate 8A——只做候选列表
 
-Scan screenplay nouns and record a decision for every candidate. Entityize only an object that is repeated and audience-recognizable, or is plot-critical, manipulated, state-changing, or needs a close-up. Ordinary trees, chairs, cups, passersby, incidental clothing details, and generic background stay non-entities unless one of those criteria is evidenced.
+扫描剧本名词，并为每个候选记录决策。只有对象会重复出现且观众可识别，或对情节关键、被操作、会改变状态或需要特写时，才把它实体化。普通树木、椅子、杯子、路人、偶发服装细节和通用背景保持非实体，除非有证据满足上述标准之一。
 
-Gate 8A does not require a confirmed visual style. Do not block noun/entity selection merely because video style, art style, or realism has not yet been chosen.
+Gate 8A 不要求确认视觉风格。不得仅因尚未选择视频风格、画风或写实程度，就阻塞名词/实体选择。
 
-Write `07-entity-assets/entity-shortlist.json`. Its root contains only `candidates`; each candidate has exactly these fields:
+写入 `07-entity-assets/entity-shortlist.json`。其根对象只包含 `candidates`；每个候选准确包含以下字段：
 
-| Field | Required value |
+| 字段 | 必需值 |
 |---|---|
-| `proposed_id` | A provisional `PROPOSED-*` ID for an entity; `null` for non-entity background |
-| `name`, `type` | Concise name and one allowed type |
-| `rationale` | Controlled selection reason(s): `repeated`, `plot_critical`, `manipulated`, `state_changing`, `close_up`, `ordinary_background`, or `folded_into:PROPOSED-*` |
-| `scene_ids` | Every screenplay scene where it matters |
-| `source_anchors` | Exact Stage-4 anchors supporting the decision |
-| `review_status` | `proposed` before Gate 8A approval, or the recorded final review result |
+| `proposed_id` | 实体使用临时 `PROPOSED-*` ID；非实体背景为 `null` |
+| `name`, `type` | 简洁名称和一种允许类型 |
+| `rationale` | 受控选择原因：`repeated`、`plot_critical`、`manipulated`、`state_changing`、`close_up`、`ordinary_background` 或 `folded_into:PROPOSED-*` |
+| `scene_ids` | 其具有意义的每个剧本场景 |
+| `source_anchors` | 支持该决策的精确阶段 4 锚点 |
+| `review_status` | Gate 8A 批准前为 `proposed`，之后为记录的最终审核结果 |
 
-`rationale` is not visual description: colors, materials, symbolism, personality, clothing, or other visual facts are forbidden at Gate 8A. A non-entity that belongs to a selected parent (for example, a fixed part of a selected location) uses `folded_into:PROPOSED-*` rather than falsely calling a state-changing component ordinary background.
+`rationale` 不是视觉描述：Gate 8A 禁止颜色、材料、象征、性格、服装或其他视觉事实。属于已选父实体的非实体（例如已选场景的固定组成部分）使用 `folded_into:PROPOSED-*`，不得把会改变状态的组成部分错误标为普通背景。
 
-Do not output cards, stable `CHAR-*` / `LOC-*` / `PROP-*` IDs, asset registry, scene entity references, visual prompts, or storyboard data in this gate. Return `candidate_ready` for Gate 8A; the Main Agent sets Stage 8 to `needs_review` and creates `DEC-008A-*`.
+本关卡不得输出实体卡、稳定 `CHAR-*` / `LOC-*` / `PROP-*` ID、资产注册表、场景实体引用、视觉提示词或分镜数据。为 Gate 8A 返回 `candidate_ready`；主 Agent 把阶段 8 设为 `needs_review` 并创建 `DEC-008A-*`。
 
-## Gate 8B — Minimum Cards Only
+## Gate 8B——只做最小实体卡
 
-Run only after the live Stage-8 decision records `DEC-008A-*` as approved. Build one `entity-cards.jsonl` record for each and only each approved shortlist entry. Keep provisional IDs: stable IDs still do not exist.
+只有实时阶段 8 决策记录 `DEC-008A-*` 已批准后才运行。对且仅对每个已批准的候选列表条目创建一条 `entity-cards.jsonl` 记录。保留临时 ID：此时稳定 ID 仍不存在。
 
-Before writing any card or visual prompt, run Stage-8B intake readiness. Confirm visual medium, art style, and realism/stylization level; incorporate user-supplied references and prohibited styles when present. If unclear, return `needs_user_input` with focused options. Do not make a visualization inference merely to avoid asking for the project's basic art direction.
+编写任何实体卡或视觉提示词前，运行阶段 8B 信息就绪检查。确认视觉媒介、画风和写实/风格化程度；如果用户提供了参考和禁止风格，将其纳入。如果不清楚，返回 `needs_user_input` 和聚焦选项。不得仅为避免询问项目基础美术方向而自行作出视觉化推断。
 
-Each card has exactly these seven core fields; add `type_specific` only for the fields in [entity-contract.md](references/entity-contract.md):
+每张实体卡准确包含以下七个核心字段；只添加 [entity-contract.md](references/entity-contract.md) 允许的 `type_specific` 字段：
 
-1. `identity` — provisional ID, name, and type;
-2. `canonical_description` — one sentence;
-3. `identity_features` — three to seven concise stable features;
-4. `mutable_states` — only supported allowed changes;
-5. `appearances` — source atom, arc, and scene IDs only;
-6. `visual_prompt` — a compact image-generation description;
-7. `negative_prompt` — targeted drift prevention.
+1. `identity`——临时 ID、名称和类型；
+2. `canonical_description`——一句话；
+3. `identity_features`——三到七个简洁的稳定特征；
+4. `mutable_states`——只有有依据的允许变化；
+5. `appearances`——仅原文原子、故事弧和场景 ID；
+6. `visual_prompt`——简洁的图像生成描述；
+7. `negative_prompt`——针对性的漂移防止项。
 
-Every visual attribute absent from source must carry `provenance: visualization_inference` with the closest source anchors. Do not turn inferred colors, material, age, symbolism, psychology, history, costume, or relationships into source facts. Preserve ambiguity where no safe visual inference exists.
+原文未提供的每个视觉属性都必须带 `provenance: visualization_inference` 和最近的原文锚点。不得把推断的颜色、材料、年龄、象征、心理、经历、服装或关系变成原文事实。没有安全视觉化推断时保留歧义。
 
-After cards and `entity-qc.json` validate, return `candidate_ready` for Gate 8B. The Main Agent sets Stage 8 to `needs_review` and creates `DEC-008B-*`. Do not start Stage 9.
+实体卡和 `entity-qc.json` 验证通过后，为 Gate 8B 返回 `candidate_ready`。主 Agent 把阶段 8 设为 `needs_review` 并创建 `DEC-008B-*`。不得开始阶段 9。
 
-## Lock Only After the Second Approval
+## 仅在第二次批准后锁定
 
-On a later invocation, continue only if `DEC-008B-*` is approved. Then create `entity-registry.json` with stable IDs, `scene-entity-backfill.json`, `resource-requirements.json` (references only, never generated media), and a final QC record. Backfill is bidirectional. Return these locked candidates to the Main Agent, which records the approved Stage-8 state; only then may Stage 9 consume them.
+后续调用中，只有 `DEC-008B-*` 已批准才继续。然后创建带稳定 ID 的 `entity-registry.json`、`scene-entity-backfill.json`、`resource-requirements.json`（只包含引用，绝不包含生成媒体）和最终 QC 记录。回填必须双向对应。把这些已锁定候选返回主 Agent，由其记录已批准的阶段 8 状态；只有此后阶段 9 才能使用它们。
 
-## Validate
+## 验证
 
-Parse all JSON/JSONL. Verify:
+解析所有 JSON/JSONL。验证：
 
-- Stage-7 approval is live, both Gate-8 decisions are present at their respective boundary, and no lock/backfill exists before Gate 8B approval;
-- every screenplay noun candidate gets a Gate-8A decision, but ordinary background has no entity card;
-- shortlist records use only their seven permitted fields; cards have their seven core fields plus only approved type fields;
-- proposed/stable IDs are unique and stable IDs are created only after the second approval;
-- every arc and scene exists; each cited scene belongs to a cited arc; each cited source atom is actually carried by a cited screenplay scene and its mapped foundation beat; card/registry/backfill appearances are reciprocal; and no `SHOT-*` or shot appearance exists before Stage 9;
-- Gate 8A is legally shortlist-only, Gate 8B is legally cards-only, stable registry/resource/backfill files are absent until the second approval, and QC marks future-phase checks `not_run` rather than passed or failed;
-- every unsupported visual detail is visibly labeled `visualization_inference`; and
-- manifests and QC counts agree.
+- 阶段 7 批准处于实时有效状态，两项 Gate 8 决策都存在于各自边界，并且 Gate 8B 批准前不存在锁定/回填；
+- 每个剧本名词候选都有 Gate 8A 决策，但普通背景没有实体卡；
+- 候选列表记录只使用其七个允许字段；实体卡使用七个核心字段，外加且仅外加允许的类型字段；
+- 临时/稳定 ID 唯一，并且稳定 ID 只在第二次批准后创建；
+- 每个故事弧和场景都存在；每个所引场景属于某个所引故事弧；每个所引原文原子确实由某个所引剧本场景及其映射的故事基础节拍承载；实体卡/注册表/回填中的 appearances 双向对应；阶段 9 前不存在 `SHOT-*` 或镜头出场记录；
+- Gate 8A 在结构上只包含候选列表，Gate 8B 在结构上只包含实体卡；第二次批准前稳定注册表/资源/回填文件不存在；QC 对未来阶段检查标记为 `not_run`，而不是通过或失败；
+- 每个无依据的视觉细节都明确标记为 `visualization_inference`；
+- 清单和 QC 计数一致。
 
-## Never Do These Things
+## 绝不能做的事
 
-- Make a separate entity for every background object, decorative detail, or one-off noncritical object.
-- Invent a color, material, trauma, diagnosis, motive, relationship, past event, symbolism, or visual fact without labeling it as `visualization_inference`.
-- Lock IDs, backfill screenplay scenes, generate a resource image, or proceed to storyboard work before the required human decision.
-- Add shots, timing, camera/framing, platform/release structure, or image/video generation work.
+- 不得为每个背景物体、装饰细节或一次性且不关键的物体创建独立实体。
+- 不得在未标记为 `visualization_inference` 的情况下虚构颜色、材料、创伤、诊断、动机、关系、过往事件、象征或视觉事实。
+- 在必需的人工决策前，不得锁定 ID、回填剧本场景、生成资源图像或进入分镜工作。
+- 不得添加镜头、时长、摄影机/取景、平台/发布结构或图像/视频生成工作。

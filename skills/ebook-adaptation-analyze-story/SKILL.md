@@ -1,42 +1,42 @@
 ---
 name: ebook-adaptation-analyze-story
-description: Use when indexed source segments need source-anchored story analysis before atomization.
+description: 用于在故事原子化前，对已建立索引的原文片段进行带原文锚点的故事分析。
 ---
 
-# Analyze Source Story
+# 分析原文故事
 
-Build a source-locked understanding of an indexed work. Read `references/analysis-contract.md` and, when present, the controller's `references/common-contract.md` before creating artifacts.
+建立对已索引作品的原文锁定理解。创建产物前，阅读 `references/analysis-contract.md`，并在总控的 `references/common-contract.md` 存在时一并阅读。
 
-Run as the Stage-3 Owner SubAgent. Write only the assigned task workspace and `02-story-analysis/`; never edit controller-owned state, approvals, or manifests. Segment findings may be parallelized by immutable Stage-2 shard, but chapter/volume/whole-work aggregation is ordered and single-writer.
+作为阶段 3 负责人子 Agent 运行。只能写入分配的任务工作区和 `02-story-analysis/`；不得修改总控拥有的状态、批准记录或清单。片段发现可以按不可变的阶段 2 分片并行处理，但章节/分卷/全书聚合必须有序且由单写入者完成。
 
-## Preconditions
+## 前置条件
 
-1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, and the Stage-2 index, structure, and segments at the manifest-declared paths. New packages use `01-source-ingestion/`; legacy packages may retain flat Stage-2 paths.
-2. Confirm the Stage-3 intake requirements in `project-intake.md`: source/translation priority and adaptation mode must be resolved when ambiguity would change interpretation. If missing, return `needs_user_input` with focused questions before analysis.
-3. Continue only when stages 1 and 2 are `completed` or `approved`, stage 3 is `pending`, `in_progress`, or an explicitly authorized `revision_required`, and source-index coverage is complete.
-4. Resolve every declared cache path and read the raw text of every source segment in source order. Never substitute chapter summaries, extraction reports, prior story models, or a table of contents for raw segment reading.
-5. Stop as `blocked` for an unreadable segment, an unresolved anchor, incomplete/overlapping coverage, a changed source hash, or a missing predecessor artifact. Do not create partial conclusions that imply complete coverage.
+1. 读取 `workflow-state.json`、`project-config.json`、`package-manifest.json`，以及清单声明路径下的阶段 2 索引、结构和片段文件。新建包使用 `01-source-ingestion/`；旧版包可以保留扁平的阶段 2 路径。
+2. 确认 `project-intake.md` 中的阶段 3 信息要求：当歧义会改变解读时，必须解决原文/译本优先级和改编模式。如果缺失，在分析前返回 `needs_user_input` 和聚焦问题。
+3. 只有阶段 1 和 2 为 `completed` 或 `approved`、阶段 3 为 `pending`、`in_progress` 或明确授权的 `revision_required`，且原文索引覆盖完整时才继续。
+4. 解析每个声明的缓存路径，按原文顺序读取所有原文片段的原始文本。绝不能用章节摘要、提取报告、既有故事模型或目录代替原始片段阅读。
+5. 遇到不可读片段、无法解析的锚点、不完整/重叠覆盖、原文哈希变化或缺少前序产物时，以 `blocked` 停止。不得创建暗示覆盖完整的不完整结论。
 
-## Analyze in Ordered Shards
+## 按顺序分片分析
 
-1. Make an analysis shard manifest aligned to natural stage-2 shards (volume, chapter, or explicit scene boundary). Split only an operationally overlong shard at a declared stage-2 natural boundary. Link predecessor/successor shards and process their included segments sequentially.
-2. For each segment, write a segment finding record with observations, candidate events, actors/aliases, time/chronology signals, point of view, relationships, open questions, and anchor records. An observation is not a conclusion until it has an anchor.
-3. Classify every finding and conclusion exactly as one of `source_direct`, `source_inferred`, `ambiguous`, or `project_override`. Stage 3 must not produce `project_override`; record it as invalid input if encountered.
-4. Use `source_direct` only for a claim directly stated or unambiguously enacted in raw text. Use `source_inferred` only for a conservative inference with explicit supporting anchors and an alternative reading. Use `ambiguous` whenever the source is silent or supports competing readings; preserve alternatives and a review question instead of choosing one.
-5. Resolve aliases only when raw anchors support identity continuity. Use analysis-local `ACTOR-*` IDs; do not create `CHAR-*`, visual descriptions, entity cards, locations, props, costumes, styles, or asset IDs.
+1. 创建与阶段 2 自然分片（卷、章节或明确场景边界）对齐的分析分片清单。只有运行上过长的分片才能在阶段 2 声明的自然边界拆分。链接前序/后续分片，并按顺序处理其中包含的片段。
+2. 对每个片段写入一条片段发现记录，包括观察、候选事件、参与者/别名、时间/时序信号、视角、关系、开放问题和锚点记录。没有锚点的观察不能成为结论。
+3. 把每条发现和结论准确分类为 `source_direct`、`source_inferred`、`ambiguous` 或 `project_override`。阶段 3 不得产生 `project_override`；如果遇到，把它记录为无效输入。
+4. 只有原始文本直接陈述或毫无歧义地展现的声明才使用 `source_direct`。只有具有明确支持锚点和另一种解读的保守推断才使用 `source_inferred`。原文未说明或支持多种解读时必须使用 `ambiguous`；保留替代解读和审核问题，不得自行选定一种。
+5. 只有原始锚点支持身份连续性时才解析别名。使用分析阶段局部的 `ACTOR-*` ID；不得创建 `CHAR-*`、视觉描述、实体卡、场景资产、道具、服装、风格或资产 ID。
 
-## Aggregate Without Summary Drift
+## 聚合时避免摘要漂移
 
-Aggregate only in this order: raw segment findings -> chapter fact cards -> volume/whole-work `story-model.json`. Each aggregate must cite its lower-level artifact and direct raw anchors; each chapter card must carry enough direct raw anchors for every listed fact and event, not only references to segment findings. Never derive a conclusion solely from a chapter card or another summary.
+只能按以下顺序聚合：原始片段发现 → 章节事实卡 → 分卷/全书 `story-model.json`。每个聚合都必须引用其低层产物和直接原始锚点；每张章节卡必须为其中列出的每个事实和事件携带充分的直接原始锚点，不能只引用片段发现。绝不能仅从章节卡或其他摘要推导结论。
 
-Write the required Stage-3 artifact set and content described in `references/analysis-contract.md`: analysis manifests; segment findings; chapter fact cards; story model; chronology/timeline; character arcs; relationship map; plot-thread register; alias registry; source conflicts; and an analysis report. Include every artifact, stable ID, provenance, and validation result in the handoff so the Main Agent can record them in `package-manifest.json`.
+写入 `references/analysis-contract.md` 所述的阶段 3 必需产物集和内容：分析清单、片段发现、章节事实卡、故事模型、时序/时间线、角色弧、关系图、情节线登记表、别名登记表、原文冲突和分析报告。在交接中包含每个产物、稳定 ID、溯源和验证结果，以便主 Agent 将其记录到 `package-manifest.json`。
 
-## Validate and Gate
+## 验证与审核关卡
 
-Before handoff, perform every contract validation: parse artifacts; compare segment coverage against `source-index.json`; resolve every key-conclusion/event anchor to its raw cache file and source metadata; check classification values; reject visual IDs and adaptation content; verify alias evidence; and scan for unanchored facts.
+交接前执行契约规定的全部验证：解析产物；将片段覆盖与 `source-index.json` 比较；把每个关键结论/事件锚点解析到原始缓存文件和原文元数据；检查分类值；拒绝视觉 ID 和改编内容；验证别名证据；扫描无锚点事实。
 
-On success, return `candidate_ready` with the named review item and preserved ambiguities. The Main Agent validates, promotes, marks Stage 3 `needs_review`, and records the pending decision. Do not start stages 4-10, create story atoms, cinematic supplements, scenes, shots, dialogue rewrites, production entities, asset prompts, or adaptation artifacts. Only a user may approve this gate.
+成功时返回 `candidate_ready`，附上指定审核项并保留歧义。主 Agent 验证、提升产物，把阶段 3 标记为 `needs_review` 并记录待决项。不得启动阶段 4–10，不得创建故事原子、影视化补充、场景、镜头、对白改写、制作实体、资产提示词或改编产物。只有用户可以批准此关卡。
 
-## Prohibited Shortcuts
+## 禁止的捷径
 
-Never analyze chapter summaries in place of raw segments; guess motives, diagnoses, causality, backstory, identities, chronology, or endings; collapse uncertainty to make a cleaner story; cite a cache location without its source metadata; use a higher-level summary as the sole evidence for a fact; or answer adaptation pressure with a montage, beat list, screenplay, shot, dialogue, visual, or asset proposal.
+绝不能用章节摘要代替原始片段进行分析；不得猜测动机、诊断、因果、背景故事、身份、时序或结局；不得为了让故事更整齐而消除不确定性；不得只引用没有原文元数据的缓存位置；不得把高层摘要作为事实的唯一证据；不得用蒙太奇、节拍列表、剧本、镜头、对白、视觉或资产方案回应改编压力。

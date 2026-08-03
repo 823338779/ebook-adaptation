@@ -1,37 +1,37 @@
 ---
 name: ebook-adaptation-atomize-story
-description: Use when an approved story analysis needs source-locked causal story atoms before graph construction.
+description: 用于把已批准的故事分析转成原文锁定的因果故事原子，供后续构建故事图。
 ---
 
-# Atomize Source Story
+# 原子化原文故事
 
-Create the smallest source-grounded units that a later stage can connect causally. An atom is **one causally meaningful primary state change**. This stage produces source atoms only; it never creates `ATOM-ADP-*` or any adaptation, visual, scene, beat, shot, character-asset, or dialogue content.
+创建后续阶段可以建立因果连接的最小原文依据单元。一个原子是**一个具有因果意义的主要状态变化**。本阶段只产生原文原子；绝不创建 `ATOM-ADP-*`，也不创建任何改编、视觉、场景、节拍、镜头、角色资产或对白内容。
 
-Run as the Stage-4 Owner SubAgent. Write only the assigned task workspace and `03-story-atoms/`; do not edit controller-owned state or manifests. Shard workers may propose non-overlapping source regions only after the Owner preallocates ID ranges; the final source order, coverage, and uniqueness pass is single-writer.
+作为阶段 4 负责人子 Agent 运行。只能写入分配的任务工作区和 `03-story-atoms/`；不得修改总控拥有的状态或清单。只有负责人预分配 ID 范围后，分片执行者才能针对互不重叠的原文区域提出候选；最终的原文顺序、覆盖和唯一性检查由单写入者完成。
 
-## Preconditions
+## 前置条件
 
-1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, the complete Stage-2 source index/segments, and the complete approved `02-story-analysis/` artifact set.
-2. Continue only when stages 1 and 2 are `completed` or `approved`, stage 3 is explicitly `approved`, and stage 4 is `pending`, `in_progress`, or an explicitly authorized `revision_required`. A Stage-3 `needs_review` state is not approval. Resolve Stage-2 paths from `package-manifest.json`; do not assume flat root files in a layout-v2 package.
-3. Resolve and read every raw cache file named by `source-segments.jsonl` in source order. Confirm every Stage-3 anchor still resolves to the exact text in its cache file and matching source metadata.
-4. Stop as `blocked` if an input, approval, source segment, cache path, anchor, or source coverage record is missing or invalid. Do not write a partial atom set.
+1. 读取 `workflow-state.json`、`project-config.json`、`package-manifest.json`、完整的阶段 2 原文索引/片段，以及完整且已批准的 `02-story-analysis/` 产物集。
+2. 只有阶段 1 和 2 为 `completed` 或 `approved`、阶段 3 明确为 `approved`，且阶段 4 为 `pending`、`in_progress` 或明确授权的 `revision_required` 时才继续。阶段 3 的 `needs_review` 状态不等于批准。从 `package-manifest.json` 解析阶段 2 路径；布局 v2 包中不得假定文件位于根目录。
+3. 按原文顺序解析并读取 `source-segments.jsonl` 指定的每个原始缓存文件。确认每个阶段 3 锚点仍能解析到其缓存文件中的精确文本和匹配的原文元数据。
+4. 如果输入、批准、原文片段、缓存路径、锚点或原文覆盖记录缺失或无效，以 `blocked` 停止。不得写入不完整的原子集。
 
-## Classify Source Regions Before Atomizing
+## 原子化前先分类原文区域
 
-Partition each source segment into ordered, non-overlapping source regions small enough to have exactly one coverage outcome. Give each region a stable `REG-*` ID and a direct raw anchor. A region may have exactly one of:
+把每个原文片段划分为有序、互不重叠的原文区域，每个区域足够小，恰好具有一个覆盖结果。为每个区域分配稳定的 `REG-*` ID 和直接原始锚点。一个区域必须恰好属于以下一类：
 
-- `atom_link`: exactly one `ATOM-SRC-*` ID;
-- `static_atmosphere`: setting, sensory description, or unchanged tableau;
-- `repeated_information`: information already conveyed by an earlier covered region;
-- `consequence_free_action`: an action that changes no relevant state;
-- `non_dramatic_transition`: source-grounded connective material with no causal state change;
-- `unresolved`: insufficient or competing evidence; also retain it in the ambiguity register.
+- `atom_link`：恰好一个 `ATOM-SRC-*` ID；
+- `static_atmosphere`：环境、感官描写或未变化的静态场面；
+- `repeated_information`：此前已由更早区域表达的信息；
+- `consequence_free_action`：不改变任何相关状态的动作；
+- `non_dramatic_transition`：有原文依据、但没有因果状态变化的连接内容；
+- `unresolved`：证据不足或相互竞争；同时把它保留在歧义登记表中。
 
-Do not classify by convenience. A non-atom region stays covered and traceable; it is not silently dropped, and it is not turned into a decorative atom. When a region merely restates information already covered, classify it as `repeated_information` even if the wording is visually descriptive. If it adds a new but nonchanging visual, setting, or location detail, classify that tableau as `static_atmosphere` instead; reserve `repeated_information` for a genuine restatement only.
+不得为了方便而分类。非原子区域仍然保持覆盖和可追溯；不得静默丢弃，也不得变成装饰性原子。区域只是重复此前已覆盖的信息时，即使文字具有视觉描写，也应归类为 `repeated_information`。如果它新增的是不发生变化的视觉、环境或地点细节，则归类为 `static_atmosphere`；`repeated_information` 仅用于真正的重复陈述。
 
-## Build Atoms
+## 构建原子
 
-For every `atom_link`, create one JSONL record using a unique, never-reused `ATOM-SRC-####` ID. Each record contains, at minimum:
+对每个 `atom_link` 创建一条 JSONL 记录，使用唯一且永不重复的 `ATOM-SRC-####` ID。每条记录至少包含：
 
 ```json
 {
@@ -50,29 +50,29 @@ For every `atom_link`, create one JSONL record using a unique, never-reused `ATO
 }
 ```
 
-Use `source_direct`, `source_inferred`, or `ambiguous` truthfully. For inferred or ambiguous atoms, include supporting direct anchors; an inferred atom also gives `inference_reason` and alternatives, while an ambiguous atom gives alternatives and a review question. Never upgrade silence into motive, causality, identity, chronology, relationship, or outcome.
+如实使用 `source_direct`、`source_inferred` 或 `ambiguous`。对于推断或歧义原子，包含支持它的直接锚点；推断原子还要给出 `inference_reason` 和替代解读，歧义原子则给出替代解读和审核问题。绝不能把沉默升级成动机、因果、身份、时序、关系或结果。
 
-Require each atom's `pre_state`, `trigger`, `event`, and `post_state` to describe one same transition. The following normally split when each changes a state, even in one scene: discovery (knowledge), argument (alignment/relationship or plan), decision (commitment), and departure (location/presence). Split again rather than joining two primary changes. If a source action has no causal consequence, cover it as `consequence_free_action`.
+要求每个原子的 `pre_state`、`trigger`、`event` 和 `post_state` 描述同一次状态转换。以下内容即使发生在同一场景中，只要各自改变状态，通常都要拆分：发现（认知）、争论（立场/关系或计划）、决定（承诺）和离开（地点/在场状态）。不要合并两个主要变化，应再次拆分。如果原文动作没有因果后果，将其覆盖为 `consequence_free_action`。
 
-Every anchor must retain `source_id`, source hash, `segment_id`, source anchor, cache path, and exact local text locator. `exact_text` must occur in the named UTF-8 cache file. Anchor the source evidence itself, never only a Stage-3 summary.
+每个锚点都必须保留 `source_id`、原文哈希、`segment_id`、原文锚点、缓存路径和精确局部文本定位器。`exact_text` 必须出现在指定的 UTF-8 缓存文件中。锚定原文证据本身，绝不能只锚定阶段 3 摘要。
 
-## Write and Validate Outputs
+## 写入并验证输出
 
-Write `03-story-atoms/` beneath the adaptation-package root:
+在改编包根目录下写入 `03-story-atoms/`：
 
-- `story-atoms.jsonl`: one source atom per line, in source order.
-- `atom-source-coverage.json`: ordered `REG-*` records, each with direct raw anchor, one coverage category, and either one `atom_id` or a non-atom reason. Include counts and validation results.
-- `atom-ambiguities.json`: all ambiguity records, including `REG-*` and relevant `ATOM-SRC-*` references. Use an empty array when none exist.
-- `atomization-report.md`: inputs, approval check, source-region inventory, atom count, non-atom counts, ambiguity count, validation results, and blocked issues if any.
+- `story-atoms.jsonl`：按原文顺序每行一个原文原子。
+- `atom-source-coverage.json`：有序 `REG-*` 记录，每条都包含直接原始锚点、一个覆盖类别，以及一个 `atom_id` 或非原子原因。包含计数和验证结果。
+- `atom-ambiguities.json`：所有歧义记录，包括 `REG-*` 和相关 `ATOM-SRC-*` 引用。没有歧义时使用空数组。
+- `atomization-report.md`：输入、批准检查、原文区域清单、原子数、非原子计数、歧义数、验证结果，以及存在时的阻塞问题。
 
-Before completion, parse JSON/JSONL; check unique `ATOM-SRC-*` IDs and absence of `ATOM-ADP-*`; resolve every atom and coverage anchor; confirm one and only one coverage classification per declared region; confirm every `atom_link` points to an existing atom and every atom has at least one link; compare primary state changes for compound records; and preserve all ambiguous regions. Return the artifact paths, IDs, provenance, and results for the Main Agent to record.
+完成前，解析 JSON/JSONL；检查 `ATOM-SRC-*` ID 唯一且不存在 `ATOM-ADP-*`；解析每个原子和覆盖锚点；确认每个声明区域有且只有一个覆盖分类；确认每个 `atom_link` 指向现有原子，且每个原子至少有一个链接；检查主要状态变化是否为复合记录；保留所有歧义区域。向主 Agent 返回产物路径、ID、溯源和结果，供其记录。
 
-Only after all checks pass, return `candidate_ready`. The Main Agent promotes the artifacts, sets Stage 4 to `completed`, and advances `current_stage` to 5. On failure return `blocked`; the SubAgent never edits workflow state.
+只有全部检查通过后才返回 `candidate_ready`。主 Agent 提升产物，把阶段 4 设为 `completed`，并把 `current_stage` 推进到 5。失败时返回 `blocked`；子 Agent 不得修改工作流状态。
 
-## Never Do These Things
+## 绝不能做的事
 
-- Merge discovery, argument, decision, departure, or other independently state-changing events just because they share a scene.
-- Make atoms from weather, decor, repeated facts, routine motions, or consequence-free actions.
-- Invent `ATOM-ADP-*`, cinematic supplements, motives, visuals, dialogue, or later-stage artifacts.
-- Treat a Stage-3 `needs_review` analysis as approved.
-- Use a chapter card, story model, or analysis report as the sole source evidence.
+- 不得因为发现、争论、决定、离开或其他独立改变状态的事件发生在同一场景，就把它们合并。
+- 不得把天气、装饰、重复事实、例行动作或无后果动作做成原子。
+- 不得虚构 `ATOM-ADP-*`、影视化补充、动机、视觉、对白或后续阶段产物。
+- 不得把阶段 3 的 `needs_review` 分析视为已批准。
+- 不得把章节卡、故事模型或分析报告作为唯一原文证据。

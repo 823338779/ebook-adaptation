@@ -1,29 +1,29 @@
 ---
 name: ebook-adaptation-expand-storyboard
-description: Use when an approved screenplay and twice-approved entity registry must become source-locked shot plans and prompt layers, one story arc at a time.
+description: 用于把已批准的剧本和经过两次批准的实体注册表，按故事弧逐个转成原文锁定的镜头计划与提示词分层。
 ---
 
-# Expand Storyboard
+# 扩展分镜
 
-Read `workflow-state.json`, the approved Stage 7 screenplay/source anchors, and the locked Stage 8 registry/cards/backfill. Refuse unless Stage 8 is approved and DEC-008B is approved. Work only on `current_arc_id` (or the first unreviewed arc); do not start the following arc before an explicit Stage 9 approval.
+读取 `workflow-state.json`、已批准的阶段 7 剧本/原文锚点，以及已锁定的阶段 8 注册表/实体卡/回填。除非阶段 8 和 DEC-008B 均已批准，否则拒绝执行。只处理 `current_arc_id`（或第一个未审核故事弧）；阶段 9 明确批准前不得开始下一个故事弧。
 
-Run as the Stage-9 Owner SubAgent. Write only the assigned task workspace and the current arc's `08-storyboard/shards/` directory; do not edit controller-owned state, approvals, or manifests. Arcs are strictly serial. Shot-group work inside the current arc may be parallel only after semantic claims, continuity boundaries, entity set, and ID ranges are locked; the digest, QC, and handoff are single-writer.
+作为阶段 9 负责人子 Agent 运行。只能写入分配的任务工作区和当前故事弧的 `08-storyboard/shards/` 目录；不得修改总控拥有的状态、批准记录或清单。故事弧严格串行。只有语义声明、连续性边界、实体集和 ID 范围锁定后，当前故事弧内的镜头组才能并行；摘要、QC 和交接为单写入者。
 
-Before authoring shots, run Stage-9 intake readiness. Confirm aspect ratio, intended generation method, and consistency priorities; confirm resolution if it changes composition or delivery. If missing, return `needs_user_input`. These production choices may change realization and fallback design, never the locked story action.
+创作镜头前，运行阶段 9 信息就绪检查。确认画幅、预期生成方式和一致性优先级；当分辨率会改变构图或交付时确认分辨率。如果缺失，返回 `needs_user_input`。这些制作选择可以改变实现与降级方案，绝不能改变已锁定的故事动作。
 
-## Author one arc
+## 每次创作一个故事弧
 
-1. Re-read each scene and its source anchors. Use only locked entities that appear in its Stage 8 backfill. A missing entity produces `07-entity-assets/change-requests/CHANGE-REQUEST-<id>.json` and returns to Stage 8.
-2. Author `08-storyboard/shards/STORYBOARD-SHARD-<arc>/shots.jsonl`. Every row has exactly the eight fields in [shot contract](references/shot-contract.md), with no derived field or ninth field. A scene may need several shots, but each has one main task/action.
-3. Read the DEC-007-approved `06-screenplay/approved-action-claims.jsonl`, recompute its recorded SHA-256, and refuse unless the DEC resolution, workflow Stage-7 ledger, screenplay QC, both screenplay shard manifests, and package manifest all lock that exact file and hash. Run the authoritative Stage-7 action-claim validator over the embedded upstream package; do not substitute a weaker Stage-9 schema check. Do not create, copy, amend, or emit claims in Stage 9. Claims are semantic-only: actors, recipients, target, one atomic action predicate, predicate evidence, action count, source/adaptation provenance, state-preserving transformation labels, and AI-risk features. They never prescribe framing, shot size, camera, staging, or prompt wording.
-4. In same-order `shot-derived.jsonl`, reference one locked atomic claim per shot and copy its semantic relation exactly into `semantic_realization`. Choose only declared `state_preserving_transformations`. Split compound source events into multiple ordered shots rather than combining predicates. Derive `framing` (`shot_size`, constrained `composition`) in Stage 9; framing may realize the relation but never change its actor, recipient, target, action, or outcome. The authored shot's static `visual` is the deterministic rendering of shot size, actor/recipient/target, and composition, while `performance` is the locked action predicate. This keeps action out of the first-frame layer without weakening the structured semantic lock. Also record dialogue block ID, start/end states, style/costume references, defaults/justifications, and derived risk/fallback. A dialogue may be used only through its matching `dialogue_block_id` and scene.
-5. Defaults are `fixed`, `cut`, and `unchanged`; record an override only in the derived record with a concrete justification. Never add dialogue, plot, actions, entities, or release slicing. Validate the first/last shot against the owning screenplay scene states and every handoff against its derived state.
-6. Build entity context by mapping locked registry IDs to their approved entity cards. Persist and validate global, entity, shot, static, dynamic, and negative prompt layers by exact compiler output. Static may add canonical descriptions but must not redefine them; dynamic contains only the locked performance/camera motion.
-7. Derive risk from locked `ai_risk_features`: `environmental_motion`, `complex_motion`, and `multi_actor_coordination` are high; other non-empty features, two-character interaction, or dialogue/lip-sync are medium. Every medium/high fallback is a structured record with constrained type (`reaction`, `insert`, `static_light_motion`, or `shot_split`), basis claim IDs, the exact copied semantic relation, allowed locked entities, selected state-preserving transformations, and inherited end state. It may not add an actor, action, object, outcome, or free-form instruction.
-8. Before review, build `arc-master-digest.json` for this arc. Canonicalize each exact eight-field authored shot as sorted-key compact UTF-8 JSON and record its SHA-256 in shot order. Also record canonical hashes of the ordered derived and prompt rows, `arc_order`, predecessor/successor arc IDs, and one aggregate hash over that ordered payload. Hash the digest file itself and return the path/hash identity in the handoff. The Main Agent publishes it to review/global manifests. A pending decision does not approve the digest.
+1. 重新读取每个场景及其原文锚点。只能使用阶段 8 回填中出现在该场景的已锁定实体。实体缺失时生成 `07-entity-assets/change-requests/CHANGE-REQUEST-<id>.json`，并返回阶段 8。
+2. 创作 `08-storyboard/shards/STORYBOARD-SHARD-<arc>/shots.jsonl`。每行恰好包含[镜头契约](references/shot-contract.md)中的八个字段，不得包含派生字段或第九字段。一个场景可以需要多个镜头，但每个镜头只有一个主要任务/动作。
+3. 读取经 DEC-007 批准的 `06-screenplay/approved-action-claims.jsonl`，重新计算其已记录的 SHA-256；只有 DEC 结果、工作流阶段 7 账本、剧本 QC、两个剧本分片清单和包清单都锁定该精确文件及哈希时才继续。对嵌入的上游包运行权威阶段 7 动作声明验证器；不得替换为更弱的阶段 9 schema 检查。阶段 9 不得创建、复制、修订或输出声明。声明只包含语义：执行者、接收者、目标、一个原子动作谓词、谓词证据、动作计数、原文/改编溯源、状态保持转换标签和 AI 风险特征。声明绝不规定取景、景别、摄影机、调度或提示词措辞。
+4. 在顺序相同的 `shot-derived.jsonl` 中，每个镜头引用一条已锁定原子声明，并把其语义关系精确复制到 `semantic_realization`。只能选择已声明的 `state_preserving_transformations`。把复合原文事件拆成多个有序镜头，不得合并谓词。阶段 9 推导 `framing`（`shot_size`、受限 `composition`）；取景可以实现关系，但绝不能改变执行者、接收者、目标、动作或结果。创作镜头的静态 `visual` 是对景别、执行者/接收者/目标和构图的确定性渲染，而 `performance` 是已锁定动作谓词。这样可在不削弱结构化语义锁定的前提下，把动作排除在首帧层之外。同时记录对白块 ID、开始/结束状态、风格/服装引用、默认值/理由及派生风险/降级方案。对白只能通过匹配的 `dialogue_block_id` 和场景使用。
+5. 默认值为 `fixed`、`cut` 和 `unchanged`；只有在派生记录中写明具体理由，才可覆盖默认值。绝不能添加对白、情节、动作、实体或发布拆分。依据所属剧本场景状态验证首尾镜头，并依据派生状态验证每次交接。
+6. 通过把已锁定注册表 ID 映射到已批准实体卡来构建实体上下文。按精确编译器输出保存并验证全局、实体、镜头、静态、动态和负面提示词层。静态层可以添加规范描述，但不得重新定义；动态层只包含已锁定表演/摄影机运动。
+7. 从已锁定的 `ai_risk_features` 推导风险：`environmental_motion`、`complex_motion` 和 `multi_actor_coordination` 为高风险；其他非空特征、双人互动或对白/口型同步为中风险。每个中/高风险降级方案都是结构化记录，包含受限类型（`reaction`、`insert`、`static_light_motion` 或 `shot_split`）、依据声明 ID、精确复制的语义关系、允许的已锁定实体、所选状态保持转换和继承的结束状态。不得添加执行者、动作、物体、结果或自由形式指令。
+8. 审核前，为当前故事弧构建 `arc-master-digest.json`。把每个精确八字段创作镜头规范化为按键排序、紧凑的 UTF-8 JSON，并按镜头顺序记录其 SHA-256。还要记录有序派生行和提示词行的规范哈希、`arc_order`、前序/后续故事弧 ID，以及对该有序载荷计算的一个聚合哈希。计算摘要文件自身哈希，并在交接中返回路径/哈希身份。主 Agent 将其发布到审核/全局清单。待决决策不等于批准摘要。
 
-## Outputs and gate
+## 输出与审核关卡
 
-Write per-arc `shots.jsonl`, `shot-derived.jsonl`, `shot-continuity.json`, `shot-prompts.jsonl`, `entity-shot-appearance.json`, `arc-master-digest.json`, `storyboard-qc.json`, and `manifest.json`. Do not write a Stage-9 claim ledger. Check the immutable chain and return `candidate_ready`. The Main Agent promotes the arc, marks Stage 9 `needs_review`, creates `DEC-009-<arc>`, and stops.
+按故事弧写入 `shots.jsonl`、`shot-derived.jsonl`、`shot-continuity.json`、`shot-prompts.jsonl`、`entity-shot-appearance.json`、`arc-master-digest.json`、`storyboard-qc.json` 和 `manifest.json`。不得写入阶段 9 声明账本。检查不可变链并返回 `candidate_ready`。主 Agent 提升当前故事弧，把阶段 9 标记为 `needs_review`，创建 `DEC-009-<arc>` 并停止。
 
-Before any digest or arc-transition check, validate every `pending_decisions` entry as an object with a non-empty valid, globally unique `decision_id`. Never select a first or last duplicate. The Stage Owner returns the current digest identity and candidate review; the Main Agent alone publishes `review_artifacts`, records the structured resolution, marks approvals, and advances arcs. Reject mixed pending/approved state. Any later shot/derived/prompt rewrite requires a new review and decision. Every arc has its own digest and decision; move to the next arc only after the prior arc digest is approved.
+执行任何摘要或故事弧转换检查前，验证每条 `pending_decisions` 都是对象，包含非空、有效且全局唯一的 `decision_id`。绝不能从重复项中选择第一条或最后一条。阶段负责人返回当前摘要身份和候选审核项；只有主 Agent 可以发布 `review_artifacts`、记录结构化结果、标记批准和推进故事弧。拒绝待决/已批准混合状态。后续任何镜头/派生/提示词改写都必须经过新的审核和决策。每个故事弧都有自己的摘要和决策；只有前一故事弧摘要获批后才能进入下一个。

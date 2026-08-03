@@ -1,55 +1,55 @@
 ---
 name: ebook-adaptation-ingest-source
-description: Use when a selected ebook source needs reversible extraction and provenance indexing before story analysis.
+description: 用于在故事分析前，对已选电子书原文进行可逆提取和溯源索引。
 ---
 
-# Ebook Adaptation Ingest Source
+# 摄取电子书原文
 
-Create a source-only, machine-readable handoff for later analysis. Extract text and structure; do not summarize, infer, classify story content, or draft adaptation material.
+为后续分析创建只包含原文且机器可读的交接产物。提取文本和结构；不得概述、推断、分类故事内容或起草改编材料。
 
-Read `references/segment-contract.md` before creating artifacts. Read the controller's `references/common-contract.md` when available.
+创建产物前阅读 `references/segment-contract.md`。总控的 `references/common-contract.md` 可用时也要阅读。
 
-Run as the Stage-2 Owner SubAgent under the controller's assignment. Write only the assigned task workspace and `01-source-ingestion/`; never edit root control files, approvals, or the global package manifest. Return a handoff for Main-Agent validation and promotion. Parallel extraction is allowed only across preassigned non-overlapping natural shards; ordered coverage aggregation is single-writer.
+作为总控任务分配下的阶段 2 负责人子 Agent 运行。只能写入分配的任务工作区和 `01-source-ingestion/`；不得修改根控制文件、批准记录或全局包清单。返回交接信息，供主 Agent 验证和提升。只有在预先分配、互不重叠的自然分片之间才允许并行提取；有序覆盖聚合必须由单写入者完成。
 
-## Preconditions
+## 前置条件
 
-1. Read `workflow-state.json`, `project-config.json`, `source-inventory.json`, and `package-manifest.json` in the adaptation-package root.
-2. Continue only when stage 1 is `completed` or `approved`, exactly one source is `selected`, the selected source is readable, and its inventory hash is present. Otherwise report the blocker; do not create partial stage-2 artifacts.
-3. Use the selected source ID and inventory hash unchanged. Do not choose an edition, replace a source, or overwrite existing stage-2 artifacts without explicit authorization.
+1. 读取改编包根目录中的 `workflow-state.json`、`project-config.json`、`source-inventory.json` 和 `package-manifest.json`。
+2. 只有阶段 1 为 `completed` 或 `approved`、恰好一个源文件为 `selected`、所选源文件可读且其清单哈希存在时才继续。否则报告阻塞项；不要创建不完整的阶段 2 产物。
+3. 原样使用所选原文 ID 和清单哈希。不得选择版本、替换原文或在没有明确授权时覆盖已有阶段 2 产物。
 
-## Extract and Structure
+## 提取与结构化
 
-1. Select the adapter by actual format, following the adapter contract. Preserve native reading order and source locations. For reflowable formats, retain package spine/order and heading anchors; for fixed-layout formats, retain page anchors.
-2. Use OCR only for pages or regions that have no usable embedded text. Record the exact OCR scope, engine/version if known, confidence if available, and any unresolved text. Never silently omit unreadable content: record a gap with its anchor and block stage completion when it prevents declared-range coverage.
-3. Normalize only reversible presentation noise (for example, line-wrap whitespace). Keep source text in UTF-8 cache files; preserve original order, source offsets or page/section identifiers, and enough raw context to resolve every anchor back to the source.
-4. Detect only structural boundaries: volume, part, chapter, section, scene/natural break, and page. Do not describe what happens in them. A scene boundary must be explicit in the source or a clearly marked formatting/section break; otherwise leave the chapter unsplit.
-5. Shard in this order: volume/part, then chapter, then natural scene. Split an overlong chapter only at a natural scene boundary. Never cut within uninterrupted dialogue or action. Segments must be ordered, non-overlapping, and linked with `previous_segment_id` and `next_segment_id`.
+1. 按实际格式选择适配器并遵循适配器契约。保留原生阅读顺序和原文位置。对于可重排格式，保留包的 spine/顺序和标题锚点；对于固定版式格式，保留页码锚点。
+2. 只有页面或区域不存在可用嵌入文本时才使用 OCR。记录精确 OCR 范围、已知时的引擎/版本、可用时的置信度，以及所有未解决文本。绝不能静默忽略不可读内容：记录带锚点的缺口；如果它阻碍声明范围的覆盖，则阻塞阶段完成。
+3. 只规范化可逆的排版噪声（例如换行空白）。把原文文本保存在 UTF-8 缓存文件中；保留原始顺序、原文偏移或页码/节标识，以及足够的原始上下文，使每个锚点都能回溯到原文。
+4. 只检测结构边界：卷、部、章、节、场景/自然间断和页。不得描述其中发生的内容。场景边界必须在原文中明确存在，或由清楚标记的格式/分节间断体现；否则不要拆分章节。
+5. 按以下顺序分片：卷/部，然后章节，然后自然场景。过长章节只能在自然场景边界拆分。绝不能在连续对白或动作中间切分。片段必须有序、互不重叠，并以 `previous_segment_id` 和 `next_segment_id` 相连。
 
-## Write the Artifact Set
+## 写入产物集
 
-For layout v2, write only these Stage-2 artifacts beneath `01-source-ingestion/`. For a legacy package, preserve its declared Stage-2 paths; never migrate it silently.
+布局 v2 只在 `01-source-ingestion/` 下写入以下阶段 2 产物。对于旧版包，保留其声明的阶段 2 路径；绝不能静默迁移。
 
-| Artifact | Required contents |
+| 产物 | 必需内容 |
 | --- | --- |
-| `index/source-index.json` | selected source ID, recorded hash, adapter, inventory reference, extraction timestamp, explicit artifact manifest, declared coverage, and ordered segment IDs |
-| `structure/source-structure.json` | structural tree and reversible anchors only; no prose synopsis or chapter/scene summaries |
-| `segments/source-segments.jsonl` | one contract-compliant segment per line in source order |
-| `reports/extraction-report.md` | format/adapter, extraction and OCR decisions, coverage evidence, unresolved gaps, shard decision, validation result, and explicit statement that no plot analysis was performed |
-| `cache/` | UTF-8 cache files referenced by segment records; keep files until downstream work is complete |
-| `shards/<shard>/manifest.json` | one manifest per natural source shard |
+| `index/source-index.json` | 所选原文 ID、已记录哈希、适配器、清单引用、提取时间戳、显式产物清单、声明的覆盖范围，以及有序片段 ID |
+| `structure/source-structure.json` | 仅包含结构树和可逆锚点；不得包含文字梗概或章节/场景摘要 |
+| `segments/source-segments.jsonl` | 按原文顺序每行一条符合契约的片段记录 |
+| `reports/extraction-report.md` | 格式/适配器、提取和 OCR 决策、覆盖证据、未解决缺口、分片决策、验证结果，以及未执行情节分析的明确声明 |
+| `cache/` | 片段记录所引用的 UTF-8 缓存文件；保留到下游工作完成 |
+| `shards/<shard>/manifest.json` | 每个原文自然分片一个清单 |
 
-Use source IDs, segment IDs, manifests, and status values from the contract. Do not create story facts, character lists, event lists, themes, beats, or summaries.
+使用契约规定的原文 ID、片段 ID、清单和状态值。不得创建故事事实、角色列表、事件列表、主题、节拍或摘要。
 
-## Validate Before Handoff
+## 交接前验证
 
-1. Parse both JSON files and every JSONL line.
-2. Recompute the selected source SHA-256 and compare it to the selected inventory entry and `source-index.json`.
-3. Confirm all segment IDs are unique and ordered; every segment has `source`, `start`, `end`, `cache`, `previous_segment_id`, and `next_segment_id`.
-4. Confirm each cache file exists, its declared range resolves, and first, middle, and last anchors resolve to the source/cache context.
-5. Confirm declared source ranges have 100% coverage with no overlap. A documented unreadable range is a failed coverage check, not permission to continue.
-6. Confirm the structural tree and report contain no chapter summaries, plot claims, character claims, event claims, theme claims, or adaptation prose.
-7. Write a shard manifest for every shard as specified by the common contract. On success, return `candidate_ready` with paths, hashes, and validation; the Main Agent records the manifest and marks Stage 2 `completed`. On failure return `blocked` and do not edit workflow state.
+1. 解析两个 JSON 文件和每一行 JSONL。
+2. 重新计算所选原文的 SHA-256，并与所选清单条目和 `source-index.json` 比较。
+3. 确认所有片段 ID 唯一且有序；每个片段都有 `source`、`start`、`end`、`cache`、`previous_segment_id` 和 `next_segment_id`。
+4. 确认每个缓存文件存在、声明的范围可解析，并且首、中、尾锚点都能解析到原文/缓存上下文。
+5. 确认声明的原文范围 100% 覆盖且没有重叠。记录在案的不可读范围意味着覆盖检查失败，不是继续执行的许可。
+6. 确认结构树和报告不包含章节摘要、情节声明、角色声明、事件声明、主题声明或改编文字。
+7. 按公共契约为每个分片写入分片清单。成功时返回 `candidate_ready` 及路径、哈希和验证结果；主 Agent 记录清单并把阶段 2 标记为 `completed`。失败时返回 `blocked`，不得修改工作流状态。
 
-## Prohibited Shortcuts
+## 禁止的捷径
 
-Never put an entire long work in a single JSON field; never summarize chapters while extracting; never ignore or hide an unreadable range; never use OCR when native extractable text exists; never invent a scene boundary to meet a target shard count; and never treat a cache-only location as a reversible source anchor.
+绝不能把整部长篇作品放入单个 JSON 字段；不得在提取时概述章节；不得忽略或隐藏不可读范围；原生文本可提取时不得使用 OCR；不得为了达到目标分片数而虚构场景边界；不得把只能定位到缓存的位置当作可逆原文锚点。

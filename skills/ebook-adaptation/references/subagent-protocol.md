@@ -1,63 +1,63 @@
-# Main Agent and SubAgent Protocol
+# 主 Agent 与子 Agent 协议
 
-The controller/main Agent owns orchestration, user communication, approvals, and canonical state. Stage work is SubAgent-first so long projects can be resumed and audited without mixing responsibilities.
+总控/主 Agent 负责编排、用户沟通、批准和规范状态。阶段工作优先交给子 Agent，以便长项目可以恢复和审计，同时避免职责混杂。
 
-## Required Roles
+## 必需角色
 
-- **Main Agent:** reads readiness and workflow state; asks the user; dispatches; validates; integrates; updates `workflow-state.json` and `package-manifest.json`; never delegates approval authority.
-- **Stage Owner SubAgent:** executes exactly one permitted stage or gate, coordinates optional shard workers, and returns a complete handoff. It cannot approve its own work or start another stage.
-- **Shard Worker SubAgent:** optional; processes one immutable, non-overlapping shard assigned by the Stage Owner. It cannot aggregate globally or edit canonical control files.
-- **Reviewer SubAgent:** optional and read-only; checks a completed candidate against contracts. Its finding is evidence for the Main Agent, never human approval.
+- **主 Agent：**读取就绪状态和工作流状态；向用户提问；派发任务；验证；集成；更新 `workflow-state.json` 和 `package-manifest.json`；绝不委派批准权限。
+- **阶段负责人子 Agent：**只执行一个获准的阶段或审核关卡，协调可选的分片执行者，并返回完整交接。不得批准自己的工作，也不得启动其他阶段。
+- **分片执行者子 Agent：**可选；处理阶段负责人分配的一个不可变、互不重叠分片。不得执行全局聚合，也不得修改规范控制文件。
+- **审核子 Agent：**可选且只读；依据契约检查已完成的候选产物。其结论是供主 Agent 使用的证据，绝不等同于人工批准。
 
-Stage 1 may run in the Main Agent because it is non-semantic inventory work. Stages 2–10 use a Stage Owner SubAgent when the runtime provides SubAgents. If the runtime does not provide them, state that limitation and ask once whether the user permits a serial Main-Agent fallback; never pretend delegation occurred.
+阶段 1 是非语义盘点工作，可以由主 Agent 执行。运行环境支持子 Agent 时，阶段 2–10 使用阶段负责人子 Agent。如果运行环境不支持，说明该限制，并只询问一次用户是否允许退回由主 Agent 串行执行；绝不能假装已经委派。
 
-## Dispatch Packet
+## 派发包
 
-Before spawning a Stage Owner, the Main Agent writes `00-control/agent-runs/RUN-<timestamp>/TASK-<id>/assignment.json` containing:
+创建阶段负责人之前，主 Agent 写入 `00-control/agent-runs/RUN-<timestamp>/TASK-<id>/assignment.json`，其中包含：
 
-- task/run ID, exact stage/checkpoint, and allowed Skill;
-- adaptation-package root and layout version;
-- required input paths plus hashes/approval decision IDs;
-- resolved intake values relevant to this stage;
-- exact allowed read roots and write roots;
-- expected artifacts and validation commands;
-- explicit forbidden work and stop conditions.
+- 任务/运行 ID、精确阶段/检查点和允许使用的 Skill；
+- 改编包根目录和布局版本；
+- 必需输入路径及哈希/批准决策 ID；
+- 与本阶段相关的已解决采集值；
+- 精确的允许读取根目录和允许写入根目录；
+- 预期产物和验证命令；
+- 明确禁止的工作和停止条件。
 
-Give the SubAgent only the context it needs. Do not pass unapproved downstream drafts as authority.
+只给子 Agent 提供完成任务所需的上下文。不得把未获批准的下游草稿作为权威依据传入。
 
-## Write Ownership
+## 写入所有权
 
-Only the Main Agent may edit root control files, `00-control/decisions/`, approvals, or global manifests. A Stage Owner may write only its assigned stage directory and its own task directory. A Shard Worker writes only its assigned shard workspace or exclusive canonical shard path. Two active agents must never own the same file or shard.
+只有主 Agent 可以修改根控制文件、`00-control/decisions/`、批准记录或全局清单。阶段负责人只能写入其分配的阶段目录和自己的任务目录。分片执行者只能写入其分配的分片工作区或独占的规范分片路径。两个活跃 Agent 绝不能拥有同一个文件或分片。
 
-Prefer this safe integration pattern:
+优先使用以下安全集成模式：
 
-1. Worker writes candidate artifacts under its task workspace.
-2. Stage Owner validates and assembles the stage candidate.
-3. Main Agent checks path scope, parses files, runs stage validation, and then promotes the candidate into the canonical stage directory.
-4. Main Agent alone records artifact hashes and state transitions.
+1. 执行者在自己的任务工作区写入候选产物。
+2. 阶段负责人验证并组装阶段候选产物。
+3. 主 Agent 检查路径范围、解析文件、运行阶段验证，然后把候选产物提升到规范阶段目录。
+4. 只有主 Agent 记录产物哈希和状态转换。
 
-Direct canonical shard writes are allowed only when the assignment grants exclusive ownership and the shard has never been approved. Approved artifacts are immutable.
+只有当任务分配授予独占所有权，且该分片从未获批时，才允许直接写入规范分片路径。已批准产物不可变。
 
-## Parallelism
+## 并行
 
-The 10 stages are sequential and may not run in parallel with each other. Human gates remain hard barriers.
+10 个阶段按顺序执行，不得相互并行。人工审核关卡始终是硬屏障。
 
-Within one stage, parallel work is allowed only after deterministic shard planning and only for independent, non-overlapping inputs:
+在同一阶段内，只有先完成确定性分片规划，并且输入独立且互不重叠，才允许并行：
 
-- Stage 2: extraction by source-native shard, followed by one ordered coverage aggregation.
-- Stage 3: segment findings by Stage-2 shard, followed by ordered chapter/volume/whole-work aggregation.
-- Stage 4: source-region proposals by shard, followed by one global ID/order/coverage pass.
-- Stage 5: relation candidate review may be parallel; graph and arc ownership are single-writer.
-- Stage 6: per-approved-arc foundation shards may be parallel; the global map/omission register is single-writer.
-- Stage 7: per-approved-arc screenplay shards may be parallel only after shared continuity boundaries are locked; global scenes, claims, and continuity aggregation are single-writer.
-- Stage 8: candidate discovery may be parallel by screenplay shard; Gate 8A/8B aggregation and ID locking are single-writer.
-- Stage 9: only the current approved-order arc may run; shot groups inside it may be parallel after semantic claims and continuity boundaries are locked. Digest/QC is single-writer.
-- Stage 10: profile calculations may be parallel over the same immutable master; master construction and final coverage validation are single-writer.
+- 阶段 2：按原文自然分片并行提取，然后由单写入者按顺序聚合覆盖率。
+- 阶段 3：按阶段 2 分片并行生成片段发现，然后按顺序聚合章节/分卷/全书结果。
+- 阶段 4：按分片提出原文区域候选，然后由单写入者执行全局 ID/顺序/覆盖检查。
+- 阶段 5：关系候选审核可以并行；故事图和故事弧所有权为单写入者。
+- 阶段 6：按已批准故事弧并行生成基础分片；全局映射/遗漏登记表为单写入者。
+- 阶段 7：只有共享连续性边界锁定后，才能按已批准故事弧并行生成剧本分片；全局场景、声明和连续性聚合为单写入者。
+- 阶段 8：可按剧本分片并行发现候选；Gate 8A/8B 聚合与 ID 锁定为单写入者。
+- 阶段 9：只能处理按批准顺序轮到的当前故事弧；语义声明和连续性边界锁定后，其中的镜头组可以并行。摘要/QC 为单写入者。
+- 阶段 10：可基于同一不可变母版并行计算发布配置；母版构建和最终覆盖验证为单写入者。
 
-If shared state, ordering, or boundary ownership is unclear, run serially.
+如果共享状态、顺序或边界所有权不明确，串行执行。
 
-## Handoff and Acceptance
+## 交接与验收
 
-The Stage Owner returns `handoff.json` with status `candidate_ready`, `needs_user_input`, or `blocked`; created/changed paths; input hashes; validation results; unresolved questions; assumptions used; and the exact next permitted action. `validation.json` records commands and results.
+阶段负责人返回 `handoff.json`，状态为 `candidate_ready`、`needs_user_input` 或 `blocked`；其中包含创建/更改的路径、输入哈希、验证结果、未解决问题、所用假设和精确的下一步允许动作。`validation.json` 记录命令及其结果。
 
-The Main Agent rejects a handoff when it writes outside scope, lacks source/approval evidence, changes an approved file, omits an expected artifact, fails parsing/validation, or answers a user decision itself. On acceptance, the Main Agent promotes artifacts, updates manifests/state, presents the required review, and stops at the gate.
+如果交接存在越界写入、缺少原文/批准证据、改动已批准文件、遗漏预期产物、解析/验证失败或自行回答用户决策，主 Agent 必须拒绝。验收后，主 Agent 提升产物、更新清单/状态、展示必需的审核项，并在关卡处停止。

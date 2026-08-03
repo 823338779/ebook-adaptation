@@ -1,22 +1,22 @@
-# Just-in-Time Project Intake
+# 按需采集项目信息
 
-Use this contract whenever a project preference is missing, vague, contradictory, or likely to change the work produced by the current stage.
+当项目偏好缺失、模糊、矛盾，或可能改变当前阶段产物时，使用本契约。
 
-## Ask at the Point of Use
+## 用到时再问
 
-Do not invent a preference and do not open the project with a long questionnaire. Reuse answers already present in the current request, project files, approved decisions, and `project-config.json`; never ask the same resolved question twice.
+不得虚构偏好，也不要在项目开始时抛出冗长问卷。复用当前请求、项目文件、已批准决策和 `project-config.json` 中已有的答案；绝不重复询问同一个已解决的问题。
 
-Classify each field as:
+把每个字段归为：
 
-- `required_now`: the current stage cannot produce a responsible result without it. Ask and pause before creative work.
-- `required_by_stage`: record it as `unconfirmed` with the stage/checkpoint where it becomes blocking, then continue.
-- `optional`: leave it unset unless it would materially improve the result; a default may be proposed, but it is not approved until the user accepts it.
+- `required_now`：没有该字段，当前阶段就无法负责任地产出结果。先提问并暂停，再开始创作工作。
+- `required_by_stage`：把它记录为 `unconfirmed`，注明会在哪个阶段/检查点成为阻塞项，然后继续。
+- `optional`：除非能显著改善结果，否则保持未设置；可以提出默认建议，但用户接受前不视为已批准。
 
-Ask at most three short, high-impact questions in one turn. Combine dependent choices. When useful, provide two or three concrete options, name the recommended option, and state its practical tradeoff. A request to “continue” does not approve an assumption. If the user says “你决定”, “按推荐”, or equivalent, propose or select a value, label its basis `assistant_proposal_approved`, and record the approval; never label it `user_supplied`.
+每轮最多提出三个简短且影响重大的问题。合并相互依赖的选择。适当时给出两到三个具体选项，标明推荐项，并说明实际取舍。用户要求“继续”不代表批准某项假设。如果用户说“你决定”“按推荐”或同义表达，提出或选择一个值，把其依据标记为 `assistant_proposal_approved` 并记录批准；绝不能标记为 `user_supplied`。
 
-## Field Record
+## 字段记录
 
-Store a tracked field as an object. Legacy non-empty scalar values count as confirmed, but all new writes use this form:
+把受跟踪字段保存为对象。旧版非空标量值视为已确认，但所有新写入都使用以下形式：
 
 ```json
 {
@@ -29,46 +29,46 @@ Store a tracked field as an object. Legacy non-empty scalar values count as conf
 }
 ```
 
-Allowed `status` values are `unconfirmed`, `confirmed`, `approved_default`, and `not_applicable`. A resolved value records one of `user_supplied`, `project_file`, `approved_project_setting`, or `assistant_proposal_approved` as its basis. Preserve superseded answers in `intake_history`; do not silently overwrite them.
+允许的 `status` 值为 `unconfirmed`、`confirmed`、`approved_default` 和 `not_applicable`。已解决的值把依据记录为 `user_supplied`、`project_file`、`approved_project_setting` 或 `assistant_proposal_approved` 之一。把被取代的答案保存在 `intake_history` 中；不得静默覆盖。
 
-## Intake Groups
+## 信息分组
 
-Use these groups in `project-config.json`:
+在 `project-config.json` 中使用以下分组：
 
-- `source_scope`: selected source/edition, whole work or range, source/translation priority, adaptation mode, and any explicitly permitted departures.
-- `creative_brief`: target audience, narrative format, genre/tone, language, narration mode, dialogue policy, content boundaries, and desired viewer experience.
-- `visual_brief`: visual medium, art style, realism/stylization level, character representation, era/geography, palette/lighting, references, prohibited styles, aspect ratio, and resolution.
-- `episode_brief`: continuous-story policy, preferred episode duration or range, hard maximum if one truly exists, planned episode count if relevant, and preferred shot-duration range.
-- `release_brief`: target platforms, subtitle/language variants, title/cover/summary requirements, and export packaging.
-- `production_brief`: available assets, intended generation method/tools, audio strategy, complexity limits, budget/schedule constraints, consistency priorities, and approval cadence.
+- `source_scope`：选定的原文/版本、整部作品或范围、原文/译本优先级、改编模式，以及任何明确允许的偏离。
+- `creative_brief`：目标受众、叙事形式、类型/基调、语言、旁白模式、对白策略、内容边界和期望观众体验。
+- `visual_brief`：视觉媒介、画风、写实/风格化程度、角色呈现方式、时代/地域、色彩/灯光、参考素材、禁止风格、画幅和分辨率。
+- `episode_brief`：连续故事策略、偏好的单集时长或范围、确实存在时的硬上限、相关时的计划集数，以及偏好的镜头时长范围。
+- `release_brief`：目标平台、字幕/语言版本、标题/封面/摘要要求，以及导出包装。
+- `production_brief`：可用资产、预期生成方式/工具、音频策略、复杂度限制、预算/排期约束、一致性优先级和审核节奏。
 
-Do not confuse `narrative format` with `visual medium`: “心理治愈短剧” can be the format while “二维手绘动画” is the medium and “温暖绘本感” is the art style.
+不要混淆 `narrative format` 与 `visual medium`：“心理治愈短剧”可以是叙事形式，“二维手绘动画”是视觉媒介，“温暖绘本感”则是画风。
 
-## Readiness by Stage
+## 各阶段就绪条件
 
-Only fields listed for the current checkpoint block work:
+只有当前检查点列出的字段才能阻塞工作：
 
-| Checkpoint | Confirm before creative work |
+| 检查点 | 创作工作前必须确认 |
 | --- | --- |
-| Stage 1 | adaptation scope; source/edition selection when candidates conflict; package-root and exact overwrite authorization when material exists |
-| Stage 3 | source/translation priority and adaptation mode when ambiguity would change interpretation |
-| Stage 6 | adaptation mode, target audience, narrative format, and tone |
-| Stage 7 | language, narration mode, and dialogue policy; content boundaries when the source or requested treatment makes them relevant |
-| Stage 8A | no visual-style decision is required for the entity shortlist |
-| Stage 8B | visual medium, art style, realism/stylization level; references and prohibited styles when the user has them |
-| Stage 9 | aspect ratio, intended generation method, and consistency priorities; resolution when it changes composition or delivery |
-| Stage 10 | target platform/profile, preferred episode duration or range, whether any limit is truly hard, and required packaging |
+| 阶段 1 | 改编范围；候选版本冲突时的原文/版本选择；包根目录，以及已有内容存在时的精确覆盖授权 |
+| 阶段 3 | 当歧义会改变解读时，确认原文/译本优先级和改编模式 |
+| 阶段 6 | 改编模式、目标受众、叙事形式和基调 |
+| 阶段 7 | 语言、旁白模式和对白策略；当原文或请求的处理方式使其相关时，还要确认内容边界 |
+| 阶段 8A | 实体候选列表无需视觉风格决策 |
+| 阶段 8B | 视觉媒介、画风、写实/风格化程度；用户有参考或禁止风格时也要确认 |
+| 阶段 9 | 画幅、预期生成方式和一致性优先级；当分辨率会影响构图或交付时也要确认 |
+| 阶段 10 | 目标平台/配置、偏好的单集时长或范围、任何限制是否确为硬限制，以及所需包装 |
 
-An episode-duration preference is a release constraint, not permission to redesign source arcs, beats, scenes, or shots. If natural story cuts cannot meet an exact duration, explain the variance and ask whether variable durations or a specifically evidenced exception is acceptable.
+单集时长偏好是发布约束，不是重新设计原文故事弧、节拍、场景或镜头的许可。如果自然故事切点无法满足精确时长，说明偏差，并询问是否接受可变时长或有具体依据的例外。
 
-## Asking and Recording
+## 提问与记录
 
-Before dispatch:
+派发前：
 
-1. Merge explicit answers from the latest user message and project files into the tracked fields.
-2. Check only the current checkpoint's requirements.
-3. If required values are missing or contradictory, write/update the matching `open_questions` entry, mark the stage blocked by `needs_user_input`, ask up to three questions, and stop before creative output.
-4. If only future fields are unknown, continue and report when they will be requested.
-5. After the user answers, append the prior value to `intake_history`, update the field, resolve the matching question, and rerun readiness before dispatch.
+1. 把用户最新消息和项目文件中的明确答案合并到受跟踪字段中。
+2. 只检查当前检查点的要求。
+3. 如果必需值缺失或矛盾，写入/更新匹配的 `open_questions` 条目，以 `needs_user_input` 标记阶段阻塞，最多提出三个问题，并在创作输出前停止。
+4. 如果只有未来字段未知，继续执行，并说明何时会请求这些信息。
+5. 用户回答后，把旧值追加到 `intake_history`，更新字段，解决匹配的问题，然后重新运行就绪检查再派发。
 
-Questions and approvals belong to the controller/main Agent. A stage SubAgent may identify a missing field in its handoff, but it may not decide the answer or continue past the ambiguity.
+提问与批准归总控/主 Agent 所有。阶段子 Agent 可以在交接中指出字段缺失，但不得自行决定答案或越过歧义继续工作。

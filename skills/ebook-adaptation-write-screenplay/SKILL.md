@@ -1,35 +1,35 @@
 ---
 name: ebook-adaptation-write-screenplay
-description: Use when an approved source-locked story foundation needs a continuous scene screenplay before entity planning.
+description: 用于把已批准的原文锁定故事基础写成实体规划前的连续场景剧本。
 ---
 
-# Write Continuous Screenplay
+# 编写连续场景剧本
 
-Turn the approved foundation into readable scene action, dialogue, sound, and continuous handoffs. This stage stops after the screenplay package is ready for human review.
+把已批准的故事基础转成可读的场景动作、对白、声音和连续交接。本阶段在剧本包可供人工审核后停止。
 
-Run as the Stage-7 Owner SubAgent. Write only the assigned task workspace and `06-screenplay/`; do not edit controller-owned state, approvals, or manifests. Per-arc scene drafts may be parallel only after shared handoffs and ID ranges are locked; global scene order, action claims, dialogue provenance, continuity, QC, and handoff are single-writer.
+作为阶段 7 负责人子 Agent 运行。只能写入分配的任务工作区和 `06-screenplay/`；不得修改总控拥有的状态、批准记录或清单。只有共享交接和 ID 范围锁定后，才可按故事弧并行起草场景；全局场景顺序、动作声明、对白溯源、连续性、QC 和交接均为单写入者。
 
-## Preconditions
+## 前置条件
 
-1. Read `workflow-state.json`, `project-config.json`, `package-manifest.json`, all Stage-4 source atoms, the approved Stage-5 arcs, and every Stage-6 foundation artifact, including every shard manifest. The live authorization source is `workflow-state.json` plus resolved `DEC-006-001`: continue only if `stage_06.status` is `approved`, the decision resolution is `approved`, its registered artifact path and source hash resolve, and Stage 7 is `pending`, `in_progress`, or authorized `revision_required`. A prior Stage-6 QC record's embedded `needs_review` / `next_stage_permitted: false` is historical generation-time evidence and never overrides this later explicit approval.
-2. For each scene, re-read the exact raw source anchors for every referenced `ATOM-SRC-*`. Re-read the claim ledger and source basis for every referenced `ATOM-ADP-*`. Do not write from a prior summary alone.
-3. Source priority is explicit: raw source and its anchors first; then approved source atoms; then approved Stage-5 arc/foundation state; then only a closed, approved Stage-6 adaptation atom. Where these are silent, preserve ambiguity, omit the assertion, and record missing support.
-4. Run Stage-7 intake readiness before writing. Confirm language, narration mode, and dialogue policy. Confirm content boundaries when the source or requested treatment makes them relevant. If a required choice is missing or contradictory, return `needs_user_input`; do not infer a preference from platform conventions.
+1. 读取 `workflow-state.json`、`project-config.json`、`package-manifest.json`、所有阶段 4 原文原子、已批准的阶段 5 故事弧，以及阶段 6 的每个故事基础产物，包括所有分片清单。实时授权来源是 `workflow-state.json` 加已解决的 `DEC-006-001`：只有 `stage_06.status` 为 `approved`、决策结果为 `approved`、其登记的产物路径和原文哈希可解析，且阶段 7 为 `pending`、`in_progress` 或获授权的 `revision_required` 时才继续。先前阶段 6 QC 记录内嵌的 `needs_review` / `next_stage_permitted: false` 是生成时的历史证据，绝不能覆盖后来的明确批准。
+2. 对每个场景，重新读取每个引用的 `ATOM-SRC-*` 对应的精确原始锚点。对每个引用的 `ATOM-ADP-*`，重新读取其声明账本和原文依据。不得只根据先前摘要写作。
+3. 明确原文优先级：首先是原始原文及其锚点；其次是已批准原文原子；然后是已批准的阶段 5 故事弧/故事基础状态；最后只能使用闭合且已批准的阶段 6 改编原子。如果这些来源没有说明，保留歧义、删去断言并记录依据缺失。
+4. 写作前运行阶段 7 信息就绪检查。确认语言、旁白模式和对白策略。当原文或请求的处理方式使内容边界相关时，也要确认内容边界。如果必需选择缺失或矛盾，返回 `needs_user_input`；不得从平台惯例推断偏好。
 
-## Write the Package
+## 编写剧本包
 
-Create `06-screenplay/` with:
+创建包含以下内容的 `06-screenplay/`：
 
-- `shards/SCREENPLAY-SHARD-###/screenplay.md` and `manifest.json`, one shard per approved `ARC-###`;
-- `scenes.jsonl`, one ordered `SCENE-####` record per scene;
-- `dialogue-provenance.jsonl`, one record per dialogue block;
-- `scene-continuity.json`, with structured start/end states for each scene plus each handoff;
-- `approved-action-claims.jsonl`, the locked scene-level action-relation input for Stage 9;
-- `screenplay-qc.json`, including counts, source hashes, validation, missing-support register, and review decision.
+- `shards/SCREENPLAY-SHARD-###/screenplay.md` 和 `manifest.json`，每个已批准 `ARC-###` 一个分片；
+- `scenes.jsonl`，每个场景一条有序 `SCENE-####` 记录；
+- `dialogue-provenance.jsonl`，每个对白块一条记录；
+- `scene-continuity.json`，包含每个场景的结构化开始/结束状态及每次交接；
+- `approved-action-claims.jsonl`，供阶段 9 使用的已锁定场景级动作关系输入；
+- `screenplay-qc.json`，包含计数、原文哈希、验证、依据缺失登记表和审核决策。
 
-Each scene must cite one or more approved `BEAT-####`, all supporting `ATOM-SRC-####`, any needed approved `ATOM-ADP-####`, and re-read raw anchors. Give it exactly one scene goal, conflict, observable action, dialogue blocks, sound, and a next-scene handoff. A scene may combine only adjacent foundation beats without losing causal order. Shard manifests must declare arc, ordered scene/beat/source/adaptation inventories, predecessor/successor, source provenance, paths, counts, and validation.
+每个场景必须引用一个或多个已批准 `BEAT-####`、所有支持它的 `ATOM-SRC-####`、任何必需且已批准的 `ATOM-ADP-####`，以及重新读取过的原始锚点。每个场景恰好给出一个场景目标、冲突、可观察动作、对白块、声音和下一场景交接。只有相邻的故事基础节拍才能合并为一个场景，且不得丢失因果顺序。分片清单必须声明故事弧、有序场景/节拍/原文/改编清单、前序/后续、原文溯源、路径、计数和验证。
 
-Write each shard `screenplay.md` in this closed format, with no prose outside the declared blocks:
+每个分片的 `screenplay.md` 使用以下闭合格式，声明块之外不得有其他文字：
 
 ```text
 # ARC ARC-001
@@ -39,20 +39,20 @@ DIALOGUE: NONE
 SOUND: exact `sound` from scenes.jsonl
 ```
 
-For dialogue, replace `DIALOGUE: NONE` with one ordered line per ledger block: `DIALOGUE: DIALOGUE-0001 | Speaker | exact ledger text`. Preserve manifest/global scene order. Every action, dialogue, and sound line must match the JSONL record exactly; never add decorative prose.
+有对白时，把 `DIALOGUE: NONE` 替换为账本中每个块的一行，且顺序一致：`DIALOGUE: DIALOGUE-0001 | Speaker | exact ledger text`。保留清单/全局场景顺序。每个动作、对白和声音行必须与 JSONL 记录完全相同；绝不添加装饰性文字。
 
-Before writing claims, derive a complete expected atomic-relation inventory from every approved observable source action and every approved Stage-5 adaptation action supplement. The derivation plan must explicitly cover every source and adaptation atom, assign each relation a stable `relation_id`, identify its approved field, preserve scene/actor/recipient/target ownership, and split a compound approved field only through a declared clause operation over that exact field. Subject inheritance may normalize an elided second clause, but it may not add a fact. Do not replace an observable action such as finding fuel or learning that a wick is ruined with an abstract state summary.
+写入声明前，从每个已批准的可观察原文动作和每个已批准的阶段 5 改编动作补充中，推导完整的预期原子关系清单。推导计划必须明确覆盖每个原文和改编原子，为每条关系分配稳定 `relation_id`，指出其已批准字段，保持场景/执行者/接收者/目标所有权，并且只能通过对该精确字段声明的分句操作拆分复合字段。主语继承可以规范化省略主语的第二个分句，但不得添加事实。不得把发现燃料或得知灯芯损坏之类的可观察动作替换为抽象状态摘要。
 
-Write action claims using only scene/source/adaptation ownership, raw-anchor references, screenplay-level actor/recipient/target names, action predicates, approved state-preserving transformation categories, and AI risk features. Every claim has exactly one `predicate_evidence` object (`atom_id`, `relation_id`, `field`) and literal integer `action_count: 1`. A predicate cannot self-authorize: it must equal the predicate derived for that approved relation. The actor, recipient, and target relation must match the same inventory record. Do not accept raw-anchor prose, free paraphrase, token overlap, or the claim's `action_count` alone as predicate proof. If one source atom contains multiple approved atomic relations, emit multiple claims with distinct relation IDs. Natural-language `and` is not itself an error; the structural rule is one evidence relation and one main action per claim. Do not assign Stage-8 entity IDs or Stage-9 realization details. Reject shot size, view, lens, camera, framing, composition, cut, transition, prompt, or release language anywhere in a claim.
+动作声明只能使用场景/原文/改编所有权、原始锚点引用、剧本层执行者/接收者/目标名称、动作谓词、已批准的状态保持转换类别和 AI 风险特征。每条声明恰好包含一个 `predicate_evidence` 对象（`atom_id`、`relation_id`、`field`）和字面整数 `action_count: 1`。谓词不能自我授权：它必须等于从该已批准关系推导出的谓词。执行者、接收者和目标关系必须匹配同一条清单记录。不得把原始锚点文字、自由改写、词元重叠或声明自身的 `action_count` 当作谓词证明。如果一个原文原子包含多条已批准的原子关系，使用不同关系 ID 输出多条声明。自然语言中的 `and` 本身不是错误；结构规则是一条声明只包含一个证据关系和一个主要动作。不得分配阶段 8 实体 ID 或阶段 9 实现细节。声明中任何位置都不得出现景别、视角、镜头、摄影机、取景、构图、剪辑、转场、提示词或发布语言。
 
-Use concise continuous screenplay action. Dialogue blocks may be `source_direct` only when the cited source atom explicitly registers a `verbatim_dialogue_span` for that complete line and speaker, and the span resolves through source ID, hash, segment, cache path, and character offsets. Exact source wording alone is insufficient when the passage is narration or the registered speaker differs. Use `approved_bridge` only when an existing approved adaptation atom and its claim/source basis support the line. Record every line in `dialogue-provenance.jsonl`. If a desired line would create a new fact, motive, history, diagnosis, relationship claim, or event, omit it and add a specific missing-support record; do not infer it.
+使用简洁、连续的剧本动作。只有当引用的原文原子为完整台词和说话者明确登记 `verbatim_dialogue_span`，且该区间可通过原文 ID、哈希、片段、缓存路径和字符偏移解析时，对白块才能使用 `source_direct`。即使文字与原文完全相同，如果该段是叙述文字或登记的说话者不同，也不充分。只有现有且已批准的改编原子及其声明/原文依据支持该台词时，才使用 `approved_bridge`。把每句台词记录到 `dialogue-provenance.jsonl`。如果期望的台词会产生新事实、动机、经历、诊断、关系声明或事件，删去它并添加具体的依据缺失记录；不得推断。
 
-## Continuity and Validation
+## 连续性与验证
 
-Represent every start/end state as a structured object. The prior scene's `end_state` must equal the next scene's `start_state`; additionally validate the ARC boundary handoff against the approved arc exit/entry state. Validate all IDs, reciprocal scene/beat/source/adaptation maps, scene order, paths, counts, source hashes, raw anchors, dialogue provenance, one-main-action predicate evidence, exact predicate semantic identity and actor-action-target relation, exact expected-relation multiset coverage, and shard inventories. Require every expected relation exactly once. Reject missing, duplicate, extra, or unapproved relations; a scene that references an unknown beat/atom; a bridge dialogue line that cites a missing/unapproved adaptation atom; a claim with `action_count` other than integer `1`; unledgered dialogue fact; forbidden field; or manifest mismatch.
+把每个开始/结束状态表示为结构化对象。前一场景的 `end_state` 必须等于下一场景的 `start_state`；还要依据已批准故事弧的退出/进入状态验证 ARC 边界交接。验证所有 ID、双向场景/节拍/原文/改编映射、场景顺序、路径、计数、原文哈希、原始锚点、对白溯源、单一主要动作的谓词证据、精确谓词语义同一性和执行者-动作-目标关系、预期关系多重集的精确覆盖，以及分片清单。要求每个预期关系恰好出现一次。拒绝缺失、重复、额外或未批准的关系；引用未知节拍/原子的场景；引用缺失/未批准改编原子的桥接对白；`action_count` 不是整数 `1` 的声明；未入账的对白事实；禁止字段；或清单不匹配。
 
-The action-claim ledger uses only Stage-7 semantic names/aliases and approved source relations; never require or introduce Stage-8 stable entity IDs. Lock its SHA-256 identity in Stage-7 QC, both shard manifests, package state, and resolved DEC-007 evidence. Later stages may not alter it.
+动作声明账本只使用阶段 7 语义名称/别名和已批准原文关系；绝不要求或引入阶段 8 稳定实体 ID。把它的 SHA-256 身份锁定在阶段 7 QC、两个分片清单、包状态和已解决的 DEC-007 证据中。后续阶段不得修改。
 
-Do not write shot sizes, camera direction, framing, image/video generation prompts, clip or release slicing, durations, hooks, recaps, previews, or platform strategy. Those belong to later stages.
+不得编写景别、摄影机方向、取景、图像/视频生成提示词、切片或发布拆分、时长、钩子、回顾、预告或平台策略。这些属于后续阶段。
 
-On generation success return `candidate_ready` with the proposed screenplay review. The Main Agent validates and promotes, sets Stage 7 to `needs_review`, and adds the pending decision. After real approval, only the Main Agent records exact ledger path/hash/decision ID in DEC-007's resolved evidence, workflow approved-artifact objects, QC, package manifest, and every shard manifest. A later hash requires a new approval. On failure return `blocked`.
+生成成功后返回 `candidate_ready` 和建议的剧本审核项。主 Agent 验证并提升产物，把阶段 7 设为 `needs_review`，并添加待决项。真实批准后，只有主 Agent 可以在 DEC-007 的已解决证据、工作流已批准产物对象、QC、包清单和每个分片清单中记录精确的账本路径/哈希/决策 ID。之后哈希如有变化，必须重新批准。失败时返回 `blocked`。

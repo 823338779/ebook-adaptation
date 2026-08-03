@@ -11,7 +11,7 @@ class OrchestrationContractTests(unittest.TestCase):
         text = (SKILLS / "ebook-adaptation" / "SKILL.md").read_text(encoding="utf-8")
         for name in ("project-intake.md", "artifact-layout.md", "subagent-protocol.md"):
             self.assertIn(name, text)
-        self.assertIn("only writer", text)
+        self.assertIn("唯一写入者", text)
 
     def test_every_non_initial_stage_declares_stage_owner_subagent(self):
         stage_dirs = [
@@ -28,8 +28,8 @@ class OrchestrationContractTests(unittest.TestCase):
         for directory in stage_dirs:
             with self.subTest(directory=directory):
                 text = (SKILLS / directory / "SKILL.md").read_text(encoding="utf-8")
-                self.assertIn("Owner SubAgent", text)
-                self.assertIn("Main Agent", text)
+                self.assertIn("负责人子 Agent", text)
+                self.assertIn("主 Agent", text)
 
     def test_storyboard_change_request_uses_entity_stage_directory(self):
         text = (SKILLS / "ebook-adaptation-expand-storyboard" / "SKILL.md").read_text(encoding="utf-8")
@@ -40,7 +40,7 @@ class OrchestrationContractTests(unittest.TestCase):
         text = (SKILLS / "ebook-adaptation" / "references" / "artifact-layout.md").read_text(encoding="utf-8")
         self.assertIn("00-control/agent-runs/", text)
         self.assertIn("01-source-ingestion/", text)
-        self.assertIn("All later artifacts go in the owning numbered stage directory", text)
+        self.assertIn("所有后续产物都放在其所属的带编号阶段目录中", text)
 
 
 if __name__ == "__main__":
