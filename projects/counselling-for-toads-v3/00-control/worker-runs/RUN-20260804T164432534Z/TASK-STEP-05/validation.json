@@ -1,0 +1,68 @@
+{
+  "run_id": "RUN-20260804T164432534Z",
+  "task_id": "TASK-STEP-05",
+  "step": 5,
+  "worker": "ebook-adaptation-build-entity-bible",
+  "validated_at": "2026-08-04T16:52:28.005Z",
+  "validation_mode": "read_only_after_controller_gate",
+  "command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 5",
+  "exit_code": 0,
+  "result": "passed",
+  "report": {
+    "errors": [],
+    "warnings": [],
+    "artifacts": [
+      "05-entity-bible/entity-bible.md",
+      "05-entity-bible/entity-bible-review.md",
+      "05-entity-bible/data/entity-candidates.jsonl",
+      "05-entity-bible/data/provisional-entity-cards.jsonl"
+    ]
+  },
+  "controller_gate": {
+    "step_05_status": "needs_review",
+    "decision_id": "DEC-V3-016",
+    "decision_status": "pending",
+    "review_item": "entity_bible",
+    "review_artifact": {
+      "path": "05-entity-bible/entity-bible-review.md",
+      "sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d"
+    }
+  },
+  "candidate_artifacts": [
+    {
+      "path": "05-entity-bible/entity-bible.md",
+      "sha256": "183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1"
+    },
+    {
+      "path": "05-entity-bible/data/provisional-entity-cards.jsonl",
+      "sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51"
+    },
+    {
+      "path": "05-entity-bible/data/scene-noun-inventory.jsonl",
+      "sha256": "b622fee2d6ec9c260cb4814141c012cb64f70ae6f375e35e511b70eb3fbfd4a8"
+    },
+    {
+      "path": "05-entity-bible/data/entity-candidates.jsonl",
+      "sha256": "6dace17bd6a7a52824e538da2f02ab983999fc340cc8894fe5362477656c41a7"
+    },
+    {
+      "path": "05-entity-bible/data/entity-bible-review.json",
+      "sha256": "5797cb84b758a2ae8c019110018765c187dd6f7ee523ae8340d8689dd85a95f4"
+    }
+  ],
+  "counts": {
+    "scenes_covered": 23,
+    "candidates": 31,
+    "selected_candidates": 22,
+    "provisional_cards": 22,
+    "source_locked_visual_details": 16,
+    "visualization_inference_details": 22
+  },
+  "approval_boundary": {
+    "approved": false,
+    "stable_entity_ids_created": false,
+    "entity_registry_exists": false,
+    "scene_entity_backfill_exists": false,
+    "step_06_entered": false
+  }
+}

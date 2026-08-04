@@ -1,0 +1,9 @@
+{
+  "decision_id": "DEC-V3-021",
+  "field": "episode_brief.duration_preference",
+  "value": {"target_seconds": 8, "policy": "soft_preference", "hard_maximum": null},
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:59:05.228Z",
+  "constraints": ["只影响相邻镜头分组", "不得删对白", "不得压缩动作", "不得改变场景结果"]
+}

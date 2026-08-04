@@ -1,0 +1,18 @@
+{
+  "decision_id": "DEC-V3-010",
+  "review_item": "screenplay",
+  "status": "revision_required",
+  "artifact": {"path": "04-screenplay/screenplay-review.md", "sha256": "74030e9c874ee29b67b5bc73b7d36c46516013759c7a7f5f256dfd38d03d2efe"},
+  "candidate_created_at": "2026-08-04T16:31:21.435Z",
+  "reviewed_at": "2026-08-04T16:34:07.723Z",
+  "approved": false,
+  "user_feedback": [
+    "将机械的 61 原子=61 场按地点、时间、在场人物与连续行动合并为自然可拍场景，同时保持来源原子唯一覆盖。",
+    "正文移除面向审计的元语言，GOAL/CONFLICT/ACTION 留 sidecar，正文使用自然场景标题、动作、对白和必要旁白。",
+    "旁白只用于时间/场景转换或无法视觉化的已锚定内在状态，不复述可由动作对白表达的内容。",
+    "移除无价值的 SOUND: NONE；声音仅在有叙事作用时出现。",
+    "修复换行破碎、5/6、中英文标点和过长照搬对白；允许锚点范围内保意压缩。",
+    "保留 8 弧、61/61 原子和 97/97 语义声明覆盖，提高人工可读、可表演、可分镜质量。"
+  ],
+  "note": "Explicit user rejection; not approval."
+}

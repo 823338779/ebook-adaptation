@@ -1,0 +1,23 @@
+{
+  "arc_id": "ARC-005",
+  "start_state": {
+    "narrative_position": "现实自主行动完成",
+    "toad_condition": "精力与理性思考恢复，变化获朋友观察",
+    "consulting_relationship": "咨询洞见已转化为拒绝辞职的行动",
+    "autonomy": "保留校董职位并自主作答",
+    "open_threads": [
+      "责任归属",
+      "人生经历整合"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "完整人生叙述结束",
+    "toad_condition": "能够说出情感缺失、羞耻与求赞赏的循环",
+    "consulting_relationship": "蛤蟆主动设定叙述议题并完成讲述",
+    "autonomy": "成人状态与个人责任成为行动框架",
+    "open_threads": [
+      "人生脚本如何形成",
+      "重复机制如何打破"
+    ]
+  }
+}

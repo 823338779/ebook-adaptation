@@ -1,0 +1,55 @@
+{
+  "node_id": "NODE-000018",
+  "sequence": 18,
+  "arc_id": "ARC-003",
+  "scene_id": "SCENE-0019",
+  "shot_ids": [
+    "SHOT-000018"
+  ],
+  "previous_node_id": "NODE-000017",
+  "next_node_id": "NODE-000019",
+  "inputs": [
+    {
+      "path": "04-screenplay/data/semantic-action-claims.jsonl",
+      "sha256": "830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2"
+    },
+    {
+      "path": "04-screenplay/data/scene-index.json",
+      "sha256": "a07b1838f8ef38f25b4e1dedebf3d0057dee1a3ee9767e663ac3649e7d003242"
+    },
+    {
+      "path": "05-entity-bible/data/entity-registry.json",
+      "sha256": "5687169782d2207afe5b817ff7d5a963cf7db25a9afa28c0ecd615f9e26cf6df"
+    },
+    {
+      "path": "05-entity-bible/data/provisional-entity-cards.jsonl",
+      "sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51"
+    },
+    {
+      "shot_record_sha256": "c1535f52600fe03ff3bbfdbdda36e61569bb539a0c1e6505d188fc5fd3565e13"
+    },
+    {
+      "node_record_sha256": "ed57bac9e5bc6d1689e36fd83a3ace88f65d844ec2f315af5437ce78540fc281"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "06-video-task-package/nodes/NODE-000018/compiled-task.json",
+      "sha256": "d7303a04228b8ce9d6b1adbc2842561764c6055cd6afe4791f94e85c82354800"
+    },
+    {
+      "path": "06-video-task-package/nodes/NODE-000018/video-node-task.md",
+      "sha256": "eced62f1c068ef0c03cdd289531cc88c2a6837617f2a3257440e5a8a5eebb049"
+    }
+  ],
+  "compiled_task_sha256": "d7303a04228b8ce9d6b1adbc2842561764c6055cd6afe4791f94e85c82354800",
+  "video_node_task_sha256": "eced62f1c068ef0c03cdd289531cc88c2a6837617f2a3257440e5a8a5eebb049",
+  "processing_status": "candidate_ready",
+  "validation": {
+    "single_shot": true,
+    "action_count_one": true,
+    "stable_entities_only": true,
+    "compiled_from_approved_inputs": true
+  },
+  "parent_aggregation_status": "referenced_by_arc_storyboard"
+}

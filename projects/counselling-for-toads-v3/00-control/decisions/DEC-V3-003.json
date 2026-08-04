@@ -1,0 +1,12 @@
+{
+  "decision_id": "DEC-V3-003",
+  "field": "source_scope.adaptation_scope",
+  "value": {
+    "scope": "whole_book",
+    "coverage": "完整处理全部章节",
+    "aggregation": "按自然故事弧拆成连续短视频节点"
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T15:41:19.478Z"
+}

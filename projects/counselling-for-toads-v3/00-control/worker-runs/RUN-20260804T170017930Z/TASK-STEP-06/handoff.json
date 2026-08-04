@@ -1,0 +1,116 @@
+{
+  "run_id": "RUN-20260804T170017930Z",
+  "task_id": "TASK-STEP-06",
+  "step": 6,
+  "from_worker": "ebook-adaptation-build-video-package",
+  "to": "controller",
+  "handoff_at": "2026-08-04T17:11:20.776656Z",
+  "status": "blocked_validation_failure",
+  "review_item": "video_task_package",
+  "decision": {
+    "decision_id": "DEC-V3-022",
+    "status": "pending",
+    "is_approval": false,
+    "artifact": {
+      "path": "06-video-task-package/video-package-review.md",
+      "sha256": "3c08efd27e677f20b6ab70774f5b4c088a072020c439f9ede60a8ea2deab4a87"
+    }
+  },
+  "candidate_bindings": {
+    "review_markdown": {
+      "path": "06-video-task-package/video-package-review.md",
+      "sha256": "3c08efd27e677f20b6ab70774f5b4c088a072020c439f9ede60a8ea2deab4a87"
+    },
+    "review_sidecar": {
+      "path": "06-video-task-package/data/video-package-review.json",
+      "sha256": "d2d6f094c341e1a3c3688ce85479cbcd54bd754f7a18653f259f93fe5bf4ece7"
+    },
+    "shot_index": {
+      "path": "06-video-task-package/data/shot-index.jsonl",
+      "sha256": "17dd99aee1e57c5d72d5fd7fd150a33025e6c1066ed65ce885d175ee8dca6ba6"
+    },
+    "node_index": {
+      "path": "06-video-task-package/data/node-index.jsonl",
+      "sha256": "56a100b22da95ba208d6c55c173e22885705f61807c56646f8c97866d3bc4ecc"
+    },
+    "continuity": {
+      "path": "06-video-task-package/data/continuity.jsonl",
+      "sha256": "07498ffd97dfdbbdc6f6d85e01e8a3d00a5ced3875a7406a0da653dcb7062980"
+    },
+    "node_manifest_set_sha256": "33695aaf81a16ce53637d8475761ade3b272d6a87a707ef0e983e3beeab3bab1",
+    "storyboard_set_sha256": "992391cc91326b3382cb93150ff064a54b4315f63bd2efdadbb9c596392bde11",
+    "compiled_task_set_sha256": "bfeb4ebaac216ef9b8c4c1f7298bbc11d04b0c92785d8d3acb5bcb973969159a",
+    "video_node_task_set_sha256": "abe50454786aafa417a930448b2ae59ba8b957b95e1b9339c4e6d240fa8acd49"
+  },
+  "validation": {
+    "path": "00-control/worker-runs/RUN-20260804T170017930Z/TASK-STEP-06/validation.json",
+    "sha256": "5926324f2b44a6a82ba759959dbbac1aed49247002548946a91582910577b136",
+    "result": "failed_blocked",
+    "exit_code": 1,
+    "errors": 262,
+    "warnings": 0,
+    "by_message": {
+      "video package project realization settings incomplete": 1,
+      "adjacent node state mismatch": 67,
+      "compiled node output mismatch": 97,
+      "video node markdown mismatch": 97
+    }
+  },
+  "summary": {
+    "claims": 97,
+    "shots": 97,
+    "nodes": 97,
+    "scenes": 23,
+    "arcs": 8,
+    "stable_entities": 22,
+    "temporary_entity_references": 0,
+    "media_files": 0
+  },
+  "blockers": [
+    {
+      "severity": "P0",
+      "id": "P0-STEP6-CLAIM-ORDER-NONNARRATIVE",
+      "evidence": "9 scene-sequence regressions and 10 beat-sequence regressions; CLAIM-000060 ending -> CLAIM-000061 early crisis",
+      "earliest_owner": "Step 4 semantic-action-claims ordering or Step 6 order contract"
+    },
+    {
+      "severity": "P0",
+      "id": "P0-STEP6-TRACKED-CONFIG-RAW-READ",
+      "evidence": "validator reads four tracked objects as raw dicts; one realization-incomplete error and 97 compiled/97 markdown mismatches",
+      "earliest_owner": "Step 6 validator project adapter"
+    },
+    {
+      "severity": "P0",
+      "id": "P0-STEP6-ENTITY-CARD-DETAIL-TEXT",
+      "evidence": "approved cards contain 38 detail values and 0 text values; validator reconstruction drops all descriptions",
+      "earliest_owner": "Step 6 validator entity-card adapter"
+    },
+    {
+      "severity": "P0",
+      "id": "P0-STEP6-SCENE-STATE-NODE-CHAIN",
+      "evidence": "67 adjacent-node mismatches: 45 same-scene and 22 cross-scene under mandatory claim order",
+      "earliest_owner": "Step 4 per-claim state granularity or Step 6 continuity contract"
+    },
+    {
+      "severity": "P0",
+      "id": "P0-STEP6-MULTISHOT-UNIMPLEMENTED",
+      "evidence": "contract permits segmented multi-shot nodes, compiler has no segmented schema, validator rejects every len != 1 node",
+      "earliest_owner": "Step 6 compiler and validator"
+    },
+    {
+      "severity": "P1",
+      "id": "P1-STEP6-SCENE-DIALOGUE-REPEATED",
+      "evidence": "16 multi-claim scenes with dialogue repeat whole-scene dialogue IDs in each one-shot node",
+      "earliest_owner": "Step 4 claim-to-dialogue mapping or Step 6 shot dialogue contract"
+    }
+  ],
+  "prohibitions_confirmed": {
+    "no_root_or_upstream_mutation_by_worker": true,
+    "no_skill_or_validator_mutation": true,
+    "no_media_generation": true,
+    "no_self_approval": true,
+    "no_step_07_or_later": true
+  },
+  "next_action_owner": "controller_and_skill_maintainer",
+  "next_action": "Do not approve this validation-failing package. Resolve the earliest-owner P0s, then rebuild Step 6 from unchanged approved semantics or formally revise the owning upstream step."
+}

@@ -1,0 +1,123 @@
+{
+  "review_item": "story_understanding",
+  "climax_atom_id": "ATOM-SRC-0044",
+  "chapter_manifests": [
+    {
+      "chapter_id": "CH-0001",
+      "path": "02-story-understanding/chapters/CH-0001/manifest.json",
+      "sha256": "ddce95629f853a16a22f5919c4e429785b1c4a8568f775f4e5273464d337b893"
+    },
+    {
+      "chapter_id": "CH-0002",
+      "path": "02-story-understanding/chapters/CH-0002/manifest.json",
+      "sha256": "7063b918331dc7c881972c57471211977b741077fa41c16ebd08ac827c808f16"
+    },
+    {
+      "chapter_id": "CH-0003",
+      "path": "02-story-understanding/chapters/CH-0003/manifest.json",
+      "sha256": "d425ce96c027cd66a431d86a72550396beaf887a7c895abe1aa4fc073eaa4bf5"
+    },
+    {
+      "chapter_id": "CH-0004",
+      "path": "02-story-understanding/chapters/CH-0004/manifest.json",
+      "sha256": "03e16ca2bd98025575dd93dc79f7ec7927a530505d6752060600323b4f924c9c"
+    },
+    {
+      "chapter_id": "CH-0005",
+      "path": "02-story-understanding/chapters/CH-0005/manifest.json",
+      "sha256": "91d03291791bad14065ddd5daf6634d7bef55d85004cb30bc656b1e4879db179"
+    },
+    {
+      "chapter_id": "CH-0006",
+      "path": "02-story-understanding/chapters/CH-0006/manifest.json",
+      "sha256": "015b2ee4ada0e097c1ed6a1debd81a75849fa0f1e198c0bf0589daa351c9fe22"
+    },
+    {
+      "chapter_id": "CH-0007",
+      "path": "02-story-understanding/chapters/CH-0007/manifest.json",
+      "sha256": "833ff155d00cf45d62a7dbc6697dd4fa35aa233ddf79109e106276bfeca45e9d"
+    },
+    {
+      "chapter_id": "CH-0008",
+      "path": "02-story-understanding/chapters/CH-0008/manifest.json",
+      "sha256": "cd7f2cfb86545901627bca77e5ba0b0f9fe40ad146c9a169244469be5f3b0ad4"
+    },
+    {
+      "chapter_id": "CH-0009",
+      "path": "02-story-understanding/chapters/CH-0009/manifest.json",
+      "sha256": "78976fa57a52637d78a080150cde846771d83a57bccd1f260d9943e712e18d23"
+    },
+    {
+      "chapter_id": "CH-0010",
+      "path": "02-story-understanding/chapters/CH-0010/manifest.json",
+      "sha256": "703108ee4829d748fac1a21587fcd5f163d2e0b21ab63080a0ed54393eb3c8e6"
+    },
+    {
+      "chapter_id": "CH-0011",
+      "path": "02-story-understanding/chapters/CH-0011/manifest.json",
+      "sha256": "9dc04c04b6dc78f4af9e963103e7af2d5227b57052f70fbc45c98e4821115ee1"
+    },
+    {
+      "chapter_id": "CH-0012",
+      "path": "02-story-understanding/chapters/CH-0012/manifest.json",
+      "sha256": "83fa3b626e572628ab786cd08be271b5b3a877c796f19ffcdea00b32b587cdf9"
+    },
+    {
+      "chapter_id": "CH-0013",
+      "path": "02-story-understanding/chapters/CH-0013/manifest.json",
+      "sha256": "a6a5f88e63bd567f98de085d69958d3a399f2399dc8fad6fccd16e1f13b77b1c"
+    },
+    {
+      "chapter_id": "CH-0014",
+      "path": "02-story-understanding/chapters/CH-0014/manifest.json",
+      "sha256": "28270fb268dabde55b29df49c9ad5ddd75c75cf9b9c696d69c315c3ba5da6692"
+    },
+    {
+      "chapter_id": "CH-0015",
+      "path": "02-story-understanding/chapters/CH-0015/manifest.json",
+      "sha256": "5b71aef13674431b07c1c556890518808b74059a2d3397ce14f5dfb81f1fe04e"
+    },
+    {
+      "chapter_id": "CH-0016",
+      "path": "02-story-understanding/chapters/CH-0016/manifest.json",
+      "sha256": "b55d91f4e3586bff40924dc0328ce19ddd4cae8604020b1096038b76280f4b12"
+    },
+    {
+      "chapter_id": "CH-0017",
+      "path": "02-story-understanding/chapters/CH-0017/manifest.json",
+      "sha256": "a17e41cc99b6d2b35a2c57e88c2bb736bd11fd9259f48d5c3f22396714961aa6"
+    },
+    {
+      "chapter_id": "CH-0018",
+      "path": "02-story-understanding/chapters/CH-0018/manifest.json",
+      "sha256": "098681fd1e5cd0eb3778d7115abba3fb7c3f753efd4ffbadb2519bc82da27cab"
+    },
+    {
+      "chapter_id": "CH-0019",
+      "path": "02-story-understanding/chapters/CH-0019/manifest.json",
+      "sha256": "80976b55cbf6183482d8a6dac76ae5cc199311fca8525c94d354da962b6e688c"
+    },
+    {
+      "chapter_id": "CH-0020",
+      "path": "02-story-understanding/chapters/CH-0020/manifest.json",
+      "sha256": "6ba7fe12ae7af9d4bba90780695e2fa0115675a355cde2dbc8e41941cca9fa64"
+    },
+    {
+      "chapter_id": "CH-0021",
+      "path": "02-story-understanding/chapters/CH-0021/manifest.json",
+      "sha256": "b354d4008029f3dee240e03d842ad23f040a195e824164461e9c9b81854a8484"
+    }
+  ],
+  "claim_support_audit": {
+    "path": "02-story-understanding/data/claim-support-audit.jsonl",
+    "sha256": "9f4038c45b3ea0d05ebc6d0990da9c4267c4e47610e9fe8418d595fd6a12b58b"
+  },
+  "freeze_manifest": {
+    "path": "02-story-understanding/data/story-understanding-freeze.json",
+    "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"
+  },
+  "review_markdown": {
+    "path": "02-story-understanding/story-understanding-review.md",
+    "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"
+  }
+}

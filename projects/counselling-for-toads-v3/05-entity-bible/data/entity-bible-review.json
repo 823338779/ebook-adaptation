@@ -1,0 +1,21 @@
+{
+  "review_item": "entity_bible",
+  "screenplay_approval": {
+    "step": 4,
+    "review_item": "screenplay",
+    "path": "04-screenplay/screenplay-review.md",
+    "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70",
+    "decision_id": "DEC-V3-012"
+  },
+  "scene_noun_inventory_sha256": "b622fee2d6ec9c260cb4814141c012cb64f70ae6f375e35e511b70eb3fbfd4a8",
+  "entity_candidates_sha256": "6dace17bd6a7a52824e538da2f02ab983999fc340cc8894fe5362477656c41a7",
+  "provisional_cards_sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51",
+  "entity_bible": {
+    "path": "05-entity-bible/entity-bible.md",
+    "sha256": "183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1"
+  },
+  "review_markdown": {
+    "path": "05-entity-bible/entity-bible-review.md",
+    "sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d"
+  }
+}

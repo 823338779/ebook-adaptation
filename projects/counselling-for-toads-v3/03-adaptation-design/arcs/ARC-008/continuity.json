@@ -1,0 +1,23 @@
+{
+  "arc_id": "ARC-008",
+  "start_state": {
+    "narrative_position": "获批高潮后",
+    "toad_condition": "在愤怒中保持控制并坚持真实立场",
+    "consulting_relationship": "对峙后转为不求谅解的新关系",
+    "autonomy": "蛤蟆已宣示个人主权",
+    "open_threads": [
+      "康复指标确认",
+      "咨询如何收束",
+      "未来生活选择"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "全书结尾",
+    "toad_condition": "当下无自杀念头，睡眠、食欲和精力恢复，情绪自评九分",
+    "consulting_relationship": "咨询完成并回认对峙为成长转折",
+    "autonomy": "通过工作、居所与表演计划独立行动",
+    "open_threads": [
+      "未来仍需持续实践；不推断永久治愈"
+    ]
+  }
+}

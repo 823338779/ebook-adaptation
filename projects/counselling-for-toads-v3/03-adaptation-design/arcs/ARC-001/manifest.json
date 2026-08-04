@@ -1,0 +1,32 @@
+{
+  "arc_id": "ARC-001",
+  "sequence": 1,
+  "status": "candidate_ready",
+  "source_atom_ids": [
+    "ATOM-SRC-0001",
+    "ATOM-SRC-0002"
+  ],
+  "chapter_ids": [
+    "CH-0002"
+  ],
+  "previous_arc_id": null,
+  "next_arc_id": "ARC-002",
+  "story_understanding_approval": {
+    "path": "02-story-understanding/story-understanding-review.md",
+    "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156",
+    "step": 2,
+    "review_item": "story_understanding",
+    "decision_id": "DEC-V3-006"
+  },
+  "artifacts": {
+    "story_foundation_sha256": "263770d147547cd8dfa1bc04ea98b3a9f52eeeb01c57c93822f05bf236cf05cd",
+    "beats_sha256": "f8784ea31219cfb30cbd7b0e35775d3829d29e6c603a4545bc11aabd395e1db2",
+    "continuity_sha256": "898b88370a47407393e8b3935f751a91fff906afa5159c38d9cc0668e53c2ab3"
+  },
+  "validation": {
+    "source_order_preserved": true,
+    "source_atom_ownership_unique": true,
+    "bridge_claims_closed": true,
+    "adjacent_state_exact": true
+  }
+}

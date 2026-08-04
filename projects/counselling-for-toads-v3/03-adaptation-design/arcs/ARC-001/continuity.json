@@ -1,0 +1,22 @@
+{
+  "arc_id": "ARC-001",
+  "start_state": {
+    "narrative_position": "开篇咨询提问",
+    "toad_condition": "担忧自己能否康复",
+    "consulting_relationship": "蛤蟆已向苍鹭提出问题",
+    "autonomy": "尚未展开",
+    "open_threads": [
+      "能否变好"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "改变可能性已被回应",
+    "toad_condition": "仍在危机叙事展开之前",
+    "consulting_relationship": "苍鹭相信每个人具有变好的能力",
+    "autonomy": "改变被确认为可能但尚未落实",
+    "open_threads": [
+      "危机如何发生",
+      "蛤蟆是否主动求助"
+    ]
+  }
+}

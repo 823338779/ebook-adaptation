@@ -1,0 +1,23 @@
+{
+  "arc_id": "ARC-006",
+  "start_state": {
+    "narrative_position": "完整人生叙述结束",
+    "toad_condition": "能够说出情感缺失、羞耻与求赞赏的循环",
+    "consulting_relationship": "蛤蟆主动设定叙述议题并完成讲述",
+    "autonomy": "成人状态与个人责任成为行动框架",
+    "open_threads": [
+      "人生脚本如何形成",
+      "重复机制如何打破"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "人生脚本框架已建立",
+    "toad_condition": "能把PLOM、自怜与抑郁联系起来",
+    "consulting_relationship": "蛤蟆能主动质询咨询解释",
+    "autonomy": "已具备对旧脚本发起挑战的认知条件",
+    "open_threads": [
+      "能否直接表达愤怒",
+      "咨询关系能否转向独立"
+    ]
+  }
+}

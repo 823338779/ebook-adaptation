@@ -1,0 +1,8 @@
+{
+  "decision_id": "DEC-V3-017",
+  "field": "release_brief.platforms",
+  "value": ["抖音"],
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:57:07.149Z"
+}

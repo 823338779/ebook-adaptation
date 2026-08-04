@@ -1,0 +1,13 @@
+{
+  "decision_id": "DEC-V3-004",
+  "field": "source_scope.adaptation_mode",
+  "value": {
+    "mode": "source_locked_limited_adaptation",
+    "must_trace": ["事实", "因果", "人物关系", "关键对白与动作", "结局"],
+    "allowed": ["压缩重复叙述", "重排不改变因果的邻近信息", "显式 approved_bridge 的必要过渡"],
+    "forbidden": ["新增诊断", "新增经历", "新增动机", "新增事件结果"]
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T15:42:01.615Z"
+}

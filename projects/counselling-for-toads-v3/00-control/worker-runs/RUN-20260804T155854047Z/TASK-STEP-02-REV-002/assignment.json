@@ -1,0 +1,96 @@
+{
+  "run_id": "RUN-20260804T155854047Z",
+  "task_id": "TASK-STEP-02-REV-002",
+  "step": 2,
+  "revision": 2,
+  "worker": "ebook-adaptation-understand-story",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "revision_authorization": "User explicitly authorized a new Step 2 revision; this is not story_understanding approval.",
+  "preserved_failed_candidate": "00-control/worker-runs/RUN-20260804T155103120Z/TASK-STEP-02/failed-candidate-snapshot",
+  "inputs": [
+    {
+      "path": "project-config.json",
+      "sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96"
+    },
+    {
+      "path": "workflow-state.json",
+      "sha256": "7d43f265821c9c5fe3cf21a6d24295a6907798b4ad8f4023bb78a174679292a0"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "fd3d3eb6d74105dcfcac00dea956040109589cdd7e5877eabdc8a971ce2cd3f6"
+    },
+    {
+      "path": "01-source-preparation/book-index.json",
+      "sha256": "4aecb9f2079cd3fb923fcc13cc3dbd7c6cf3564c5ac1c968cfc616864dfdc788"
+    },
+    {
+      "path": "02-story-understanding/data/story-understanding-freeze.json",
+      "sha256": "17ba6c23c6b6ce322abe227dbb531445f76b0ed8e51066ef02762ba2345ead3d",
+      "role": "failed_unapproved_candidate_for_revision_only"
+    },
+    {
+      "path": "02-story-understanding/data/story-understanding-review.json",
+      "sha256": "556246284b3a85cee1f240ec4eae8f00c31a048729dbb1b208a7d55f196942df",
+      "role": "failed_unapproved_candidate_for_revision_only"
+    },
+    {
+      "path": "02-story-understanding/story-understanding-review.md",
+      "sha256": "609888929165da202756c134cb109271b503c4dbb7c448d8651e088219789e03",
+      "role": "failed_unapproved_candidate_for_revision_only"
+    },
+    {
+      "path": "00-control/worker-runs/RUN-20260804T155103120Z/TASK-STEP-02/validation-failure.json",
+      "sha256": "79ff82f1514fb5669129080bbe7df4969f0953677c16c72714e7a53febf770ba"
+    }
+  ],
+  "upstream_approval_decision_id": null,
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-understand-story"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\02-story-understanding",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T155854047Z\\TASK-STEP-02-REV-002"
+  ],
+  "exclusive_scope": {
+    "revision": 2,
+    "chapter_ids": [
+      "CH-0001",
+      "CH-0021"
+    ],
+    "fact_ids": [
+      "FACT-000001",
+      "FACT-999999"
+    ],
+    "atom_ids": [
+      "ATOM-SRC-0001",
+      "ATOM-SRC-9999"
+    ],
+    "relationship_ids": [
+      "REL-000001",
+      "REL-999999"
+    ],
+    "actor_ids": [
+      "ACTOR-0001",
+      "ACTOR-9999"
+    ]
+  },
+  "revision_requirements": [
+    "Do not modify the preserved snapshot.",
+    "Build revision 2 from verified Step 1 source plus a revalidation of any retained semantic content; failed candidate is not approved authority.",
+    "Freeze manifest must use the official validator key artifacts, not frozen_artifacts.",
+    "Recompute story-understanding-review.json so its freeze_manifest path/hash matches the new final freeze.",
+    "Publish a complete new canonical Step 2 candidate; the old failed candidate remains preserved in the task snapshot.",
+    "After creating the new freeze, 02-story-understanding is read-only."
+  ],
+  "controller_gate_handshake": {
+    "reason": "Official Step 2 validator requires controller-owned needs_review status and one pending story_understanding decision before it can pass.",
+    "phase_1": "Create and freeze revision 2, then message controller with review Markdown path/hash, freeze path/hash, climax_atom_id, and confirmation that 02 is now read-only.",
+    "phase_2": "Wait for controller to create DEC-V3-005 pending candidate and set step_02 needs_review; then run official validator read-only and write validation.json/handoff.json only in this task directory."
+  },
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 2",
+  "stop_condition": "Stop after freeze and request controller gate setup. After controller confirmation, run validator read-only, write task evidence/handoff, return candidate_ready. Never approve or start Step 3."
+}

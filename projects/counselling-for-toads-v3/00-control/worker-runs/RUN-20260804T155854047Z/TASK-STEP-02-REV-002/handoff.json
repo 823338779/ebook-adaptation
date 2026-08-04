@@ -1,0 +1,47 @@
+{
+  "run_id": "RUN-20260804T155854047Z",
+  "task_id": "TASK-STEP-02-REV-002",
+  "step": 2,
+  "revision": 2,
+  "worker": "ebook-adaptation-understand-story",
+  "status": "candidate_ready",
+  "requested_controller_status": "needs_review",
+  "review_item": "story_understanding",
+  "pending_decision_id": "DEC-V3-005",
+  "approval_granted": false,
+  "climax_atom_id": "ATOM-SRC-0044",
+  "artifacts": [
+    {
+      "path": "02-story-understanding/chapter-index.json",
+      "sha256": "59fc3a5d8f0963d87bbd08794df9a45bec7f82f5de1a58508c77f9d6d7c24acf"
+    },
+    {
+      "path": "02-story-understanding/data/global-registers.json",
+      "sha256": "c7d696071f1c97f992f32c904ebd1ad7a93fd770887042467eeb89fe232a13be"
+    },
+    {
+      "path": "02-story-understanding/data/claim-support-audit.jsonl",
+      "sha256": "c23c2c6dbf1d2055042f51c0ecc4abcf5c11d33a30185b03e48d8ac949d4c5eb"
+    },
+    {
+      "path": "02-story-understanding/data/story-understanding-review.json",
+      "sha256": "652827a0cca06419fa7c1a6469344be6f2923e98b403accfc9dae23e6c19ad14"
+    },
+    {
+      "path": "02-story-understanding/data/story-understanding-freeze.json",
+      "sha256": "4393ef473f10720c832313deb2b59c9c3a1ce44fe6a77ccab4e803fc76ade03b"
+    },
+    {
+      "path": "02-story-understanding/story-understanding-review.md",
+      "sha256": "609888929165da202756c134cb109271b503c4dbb7c448d8651e088219789e03"
+    }
+  ],
+  "validation": {
+    "path": "00-control/worker-runs/RUN-20260804T155854047Z/TASK-STEP-02-REV-002/validation.json",
+    "status": "passed",
+    "errors": [],
+    "warnings": []
+  },
+  "freeze_read_only": true,
+  "next_action": "Human review of the exact story-understanding review and freeze bound by DEC-V3-005; do not start Step 3 until explicit approval."
+}

@@ -1,0 +1,71 @@
+{
+  "run_id": "RUN-20260804T170017930Z",
+  "task_id": "TASK-STEP-06",
+  "step": 6,
+  "worker": "ebook-adaptation-build-video-package",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "inputs": [
+    {"path":"project-config.json","sha256":"95114638e33ffb7a390b5b0a5aca2ef4f7bb28bf6e4ea8c8619240a390dd034a"},
+    {"path":"workflow-state.json","sha256":"79feb71d0af698f4fc2deded7951c6a9bc9c5b11bab35b676fdf327e02a4ed9e"},
+    {"path":"package-manifest.json","sha256":"a300bacd078c09903c0a7b29a0c4ae4275ce1f53d87286dbe1b2b1f4d7f5b27c"},
+    {"path":"00-control/decisions/DEC-V3-012.json","sha256":"353bbe0bb2c6e48b0831bf399a3d810948a575f2d1920123af9331e58e34f1eb"},
+    {"path":"00-control/decisions/DEC-V3-016.json","sha256":"beb9047a73bcd0d49b530bb4d0c454ef186aa65dd921722777a80e8b16db203c"},
+    {"path":"04-screenplay/screenplay-review.md","sha256":"a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70"},
+    {"path":"04-screenplay/data/scene-index.json","sha256":"a07b1838f8ef38f25b4e1dedebf3d0057dee1a3ee9767e663ac3649e7d003242"},
+    {"path":"04-screenplay/data/dialogue-blocks.jsonl","sha256":"d1d413b353e61f9406076b0aad25412cc172525c9a2383bc5698e3fda03d7836"},
+    {"path":"04-screenplay/data/semantic-action-claims.jsonl","sha256":"830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2"},
+    {"path":"05-entity-bible/entity-bible-review.md","sha256":"06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d"},
+    {"path":"05-entity-bible/entity-bible.md","sha256":"183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1"},
+    {"path":"05-entity-bible/data/provisional-entity-cards.jsonl","sha256":"5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51"},
+    {"path":"05-entity-bible/data/entity-registry.json","sha256":"5687169782d2207afe5b817ff7d5a963cf7db25a9afa28c0ecd615f9e26cf6df"},
+    {"path":"05-entity-bible/data/scene-entity-backfill.jsonl","sha256":"fdab590dc7162d160f9730c65f21f861b8fe077615b57e546ed9e91b295bb821"}
+  ],
+  "upstream_approval_decision_ids": ["DEC-V3-012", "DEC-V3-016"],
+  "confirmed_configuration": {
+    "platform": "抖音",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "generation_method": "Seedance 2.0 首帧驱动图生视频",
+    "duration_preference": {"target_seconds":8,"policy":"soft_preference","hard_maximum":null},
+    "visual_medium": "2d_picture_book_animation",
+    "style": "british_countryside_watercolor_colored_pencil",
+    "realism": "moderately_stylized_performance_realism",
+    "implementation_constraints": ["获批实体卡与静态首帧锁定角色和场景", "有限角色表演和单一主要镜头运动", "9:16 字幕安全区", "不得为凑时长删对白、压动作或改变结果"]
+  },
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-build-video-package"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\06-video-task-package",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T170017930Z\\TASK-STEP-06"
+  ],
+  "exclusive_scope": {"claim_ids":"all 97 approved semantic claims","shot_ids":"SHOT-000001..SHOT-000097","node_ids":"single-writer allocation in approved claim order","arc_ids":"ARC-001..ARC-008"},
+  "expected_artifacts": [
+    "06-video-task-package/video-package-review.md",
+    "06-video-task-package/data/shot-index.jsonl",
+    "06-video-task-package/data/node-index.jsonl",
+    "06-video-task-package/data/continuity.jsonl",
+    "06-video-task-package/data/video-package-review.json",
+    "06-video-task-package/arcs/ARC-*/storyboard.md",
+    "06-video-task-package/nodes/NODE-*/compiled-task.json",
+    "06-video-task-package/nodes/NODE-*/video-node-task.md",
+    "06-video-task-package/nodes/NODE-*/manifest.json",
+    "00-control/worker-runs/RUN-20260804T170017930Z/TASK-STEP-06/validation.json",
+    "00-control/worker-runs/RUN-20260804T170017930Z/TASK-STEP-06/handoff.json"
+  ],
+  "known_validator_risks_to_verify_not_work_around": [
+    "project-intake tracked objects versus step_06 validator raw-string reads",
+    "entity card visual_details use `detail` while step_06 compiler adapter reads `text`",
+    "contract permits multi-shot segmented nodes while validator rejects every multi-shot node",
+    "validator requires each shot to repeat whole-scene start/end state while also requiring adjacent nodes to chain, which may be unsatisfiable for multiple claims in one scene"
+  ],
+  "controller_gate_handshake": {
+    "phase_1": "Create the complete source-locked candidate package without altering approved upstream files or root controls. Report all candidate hashes, coverage counts, and any contract/validator impossibility with minimal reproducible evidence.",
+    "phase_2": "Only after controller creates the unique pending video_task_package decision and sets step_06=needs_review, run the official v3 validator read-only. Never mutate root config merely to satisfy a contradictory validator."
+  },
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 6",
+  "stop_condition": "Stop at video_task_package review. Do not generate media, self-approve, modify approved upstream artifacts, or create any Step 7+ output."
+}

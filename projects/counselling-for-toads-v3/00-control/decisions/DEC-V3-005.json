@@ -1,0 +1,23 @@
+{
+  "decision_id": "DEC-V3-005",
+  "review_item": "story_understanding",
+  "status": "revision_required",
+  "artifact": {
+    "path": "02-story-understanding/story-understanding-review.md",
+    "sha256": "609888929165da202756c134cb109271b503c4dbb7c448d8651e088219789e03"
+  },
+  "freeze_manifest": {
+    "path": "02-story-understanding/data/story-understanding-freeze.json",
+    "sha256": "4393ef473f10720c832313deb2b59c9c3a1ce44fe6a77ccab4e803fc76ade03b"
+  },
+  "candidate_created_at": "2026-08-04T16:00:49.576Z",
+  "reviewed_at": "2026-08-04T16:02:53.765Z",
+  "approved": false,
+  "user_feedback": [
+    "ATOM-SRC-0047 混合多个独立核验声明；拆分或补足精确多锚点并保持最小因果性。",
+    "ATOM-SRC-0050 参与者不完整；修正并审计全体 atoms 的 participant_actor_ids。",
+    "ATOM-SRC-0052 将解释性结果整体标为 source_direct；审计全体 facts/atoms 的 direct/inferred 分类与锚点，必要时拆分。",
+    "将抽查问题视为系统性信号，对全部 53 个原子做同类一致性复核。"
+  ],
+  "note": "Explicit user rejection; not approval."
+}

@@ -1,0 +1,199 @@
+{
+  "run_id": "RUN-20260804T155103120Z",
+  "task_id": "TASK-STEP-02",
+  "step": 2,
+  "worker": "ebook-adaptation-understand-story",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "inputs": [
+    {
+      "path": "project-config.json",
+      "sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96"
+    },
+    {
+      "path": "workflow-state.json",
+      "sha256": "4aad7c33d61dc8056170a8101d7052929d3c1caf4594ad5883fe1f05d04005f8"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "0638578fbd296418fe20156300867be3e4a454c4d89803c13a5f3cf5f6d67879"
+    },
+    {
+      "path": "01-source-preparation/book-index.json",
+      "sha256": "4aecb9f2079cd3fb923fcc13cc3dbd7c6cf3564c5ac1c968cfc616864dfdc788"
+    },
+    {
+      "path": "01-source-preparation/cache/SRC-001-utf8.txt",
+      "sha256": "cfbb53ed97bb5a7baa90a2bdeaa6d334dcbc6d7e5f74e9a1d6600cf921d3d60b"
+    },
+    {
+      "path": "00-control/worker-runs/RUN-20260804T154309673Z/TASK-STEP-01/handoff.json",
+      "sha256": "b9fe29fdaaab17bc7cc8dcd9a3234d06e1ded8496e16d352cb33e3f95e7d90ba"
+    },
+    {
+      "path": "00-control/worker-runs/RUN-20260804T154309673Z/TASK-STEP-01/validation.json",
+      "sha256": "1e021f7bf147566eac41a2f34f94bcda70dcdbac232bffb8ee309f786423ce50"
+    }
+  ],
+  "chapter_manifests": [
+    {
+      "chapter_id": "CH-0001",
+      "path": "01-source-preparation/chapters/CH-0001/manifest.json",
+      "sha256": "d9ac015ed3343fa583071fe012e385d6c1b1d5ebef50d5d73c926fe201e5f52e"
+    },
+    {
+      "chapter_id": "CH-0002",
+      "path": "01-source-preparation/chapters/CH-0002/manifest.json",
+      "sha256": "7ad4c131d53c5f66942b05d4971259f98ca93dca259b7e3a60300e4754c564e7"
+    },
+    {
+      "chapter_id": "CH-0003",
+      "path": "01-source-preparation/chapters/CH-0003/manifest.json",
+      "sha256": "e9387dd06a664db598e98000ac57e8737f45e38342cbec493450685377605a1f"
+    },
+    {
+      "chapter_id": "CH-0004",
+      "path": "01-source-preparation/chapters/CH-0004/manifest.json",
+      "sha256": "c9833cab2b87784286ccefc6083c96e9e6515da59eb809a417b973a18ed24e9d"
+    },
+    {
+      "chapter_id": "CH-0005",
+      "path": "01-source-preparation/chapters/CH-0005/manifest.json",
+      "sha256": "f3069a3d8e4c0df711d2ff81cd66999d169aa6104a7a5e89f73bdfd6dfd06958"
+    },
+    {
+      "chapter_id": "CH-0006",
+      "path": "01-source-preparation/chapters/CH-0006/manifest.json",
+      "sha256": "a56c3801d370b7895e0bc16db7c0bce3784d634bd98c4af37ddc47a848cc94c8"
+    },
+    {
+      "chapter_id": "CH-0007",
+      "path": "01-source-preparation/chapters/CH-0007/manifest.json",
+      "sha256": "cc836e9a04ddaeef4c2c8b40bc6c478754020b0a5b7b4ddd34608ef02154e76e"
+    },
+    {
+      "chapter_id": "CH-0008",
+      "path": "01-source-preparation/chapters/CH-0008/manifest.json",
+      "sha256": "eb41663f397ad9c32b2388f1813940e00292c2b75b5e14f05c6925cb11e05c62"
+    },
+    {
+      "chapter_id": "CH-0009",
+      "path": "01-source-preparation/chapters/CH-0009/manifest.json",
+      "sha256": "202aa84fe09d6d420d37030d202cabbd3fda53a51a1d3af4cb7b91948db73a9c"
+    },
+    {
+      "chapter_id": "CH-0010",
+      "path": "01-source-preparation/chapters/CH-0010/manifest.json",
+      "sha256": "fd52037c861ba09cef36fca851d9d7e64f8f9ed24235ea11f4eed9059b82692d"
+    },
+    {
+      "chapter_id": "CH-0011",
+      "path": "01-source-preparation/chapters/CH-0011/manifest.json",
+      "sha256": "402cbbb8a9e72e6216d7aa1995e9a77d20478e4b465dd05e91b1ceafe1142100"
+    },
+    {
+      "chapter_id": "CH-0012",
+      "path": "01-source-preparation/chapters/CH-0012/manifest.json",
+      "sha256": "74500cc10665722a425da7b38576910363122de45ab9dffc163ecbb6a5775c87"
+    },
+    {
+      "chapter_id": "CH-0013",
+      "path": "01-source-preparation/chapters/CH-0013/manifest.json",
+      "sha256": "118c8d0674f1b5a273c3dcdf4b81d5aeb678ab61bb58e780ec27c68f91006e26"
+    },
+    {
+      "chapter_id": "CH-0014",
+      "path": "01-source-preparation/chapters/CH-0014/manifest.json",
+      "sha256": "9dfadc003a28c19b106cf888ad1daaaf40f76a65b85c7834b2f428f103cf5e85"
+    },
+    {
+      "chapter_id": "CH-0015",
+      "path": "01-source-preparation/chapters/CH-0015/manifest.json",
+      "sha256": "02adaf0ea13d4cb6bb8d5f0d735dbc151ca61dcc2dc3e22ebbaf7a1072496774"
+    },
+    {
+      "chapter_id": "CH-0016",
+      "path": "01-source-preparation/chapters/CH-0016/manifest.json",
+      "sha256": "58b22da9f084644f788e94c443dcc76e72dd63a592a8aecc189ff678159609ad"
+    },
+    {
+      "chapter_id": "CH-0017",
+      "path": "01-source-preparation/chapters/CH-0017/manifest.json",
+      "sha256": "a13edd8ed47e9c08dca80bab26329b38750f11d97214b996951c337737d0aa3f"
+    },
+    {
+      "chapter_id": "CH-0018",
+      "path": "01-source-preparation/chapters/CH-0018/manifest.json",
+      "sha256": "08c38dbc0144a2051eab7f1adb6e63539c8d48d738bab9196c680ba2dde94f40"
+    },
+    {
+      "chapter_id": "CH-0019",
+      "path": "01-source-preparation/chapters/CH-0019/manifest.json",
+      "sha256": "e7755c3b5647eb8e7c5e81514d87c7dbe35b531bc5de5f52b29824be24db7deb"
+    },
+    {
+      "chapter_id": "CH-0020",
+      "path": "01-source-preparation/chapters/CH-0020/manifest.json",
+      "sha256": "b591e1498a596986f07fc587683d53c5316c786d69e5cc0b1a7adb71e4584038"
+    },
+    {
+      "chapter_id": "CH-0021",
+      "path": "01-source-preparation/chapters/CH-0021/manifest.json",
+      "sha256": "6d9e29beee7844d6d55226bbecdfb1c1fbe422d32b154f5b27ec9f1efeed37b6"
+    }
+  ],
+  "upstream_approval_decision_id": null,
+  "confirmed_configuration": {
+    "adaptation_scope": "whole_book",
+    "adaptation_mode": "source_locked_limited_adaptation",
+    "non_narrative_units": "must still receive exactly one segment outcome; do not treat front matter, contents, or copyright text as story events without direct narrative evidence"
+  },
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-understand-story"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\02-story-understanding",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T155103120Z\\TASK-STEP-02"
+  ],
+  "exclusive_scope": {
+    "chapter_ids": [
+      "CH-0001",
+      "CH-0021"
+    ],
+    "fact_ids": [
+      "FACT-000001",
+      "FACT-999999"
+    ],
+    "atom_ids": [
+      "ATOM-SRC-0001",
+      "ATOM-SRC-9999"
+    ],
+    "relationship_ids": [
+      "REL-000001",
+      "REL-999999"
+    ],
+    "actor_ids": [
+      "ACTOR-0001",
+      "ACTOR-9999"
+    ]
+  },
+  "expected_artifacts": [
+    "02-story-understanding/story-understanding-review.md",
+    "02-story-understanding/chapter-index.json",
+    "02-story-understanding/data/global-registers.json",
+    "02-story-understanding/data/claim-support-audit.jsonl",
+    "02-story-understanding/data/story-understanding-review.json",
+    "02-story-understanding/data/story-understanding-freeze.json",
+    "02-story-understanding/chapters/CH-*/chapter-analysis.md",
+    "02-story-understanding/chapters/CH-*/facts.jsonl",
+    "02-story-understanding/chapters/CH-*/story-atoms.jsonl",
+    "02-story-understanding/chapters/CH-*/ambiguities.json",
+    "02-story-understanding/chapters/CH-*/manifest.json",
+    "00-control/worker-runs/RUN-20260804T155103120Z/TASK-STEP-02/handoff.json",
+    "00-control/worker-runs/RUN-20260804T155103120Z/TASK-STEP-02/validation.json"
+  ],
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 2",
+  "stop_condition": "Phase A 完成全部候选内容，Phase B 最后写 freeze manifest；冻结后 02-story-understanding 只读。官方校验通过后返回 candidate_ready 并请求总控设 needs_review；不得创建批准、修改根控制文件或进入 Step 3。"
+}

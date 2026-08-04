@@ -1,0 +1,12 @@
+{
+  "decision_id": "DEC-V3-013",
+  "field": "visual_brief.visual_medium",
+  "value": {
+    "medium": "2d_picture_book_animation",
+    "technique": ["分层插画", "有限角色动画", "镜头内动作"],
+    "intent": ["保留动物角色寓言感", "表现咨询与内心变化", "优先长线一致性"]
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:41:54.079Z"
+}

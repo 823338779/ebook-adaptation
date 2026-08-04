@@ -1,0 +1,89 @@
+{
+  "run_id": "RUN-20260804T162432185Z",
+  "task_id": "TASK-STEP-04",
+  "step": 4,
+  "worker": "ebook-adaptation-write-screenplay",
+  "status": "candidate_ready",
+  "completed_at": "2026-08-04T16:32:07.8537243Z",
+  "upstream_approval": {
+    "decision_id": "DEC-V3-006",
+    "review_item": "story_understanding",
+    "artifact": {
+      "path": "02-story-understanding/story-understanding-review.md",
+      "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"
+    },
+    "freeze_manifest": {
+      "path": "02-story-understanding/data/story-understanding-freeze.json",
+      "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"
+    }
+  },
+  "controller_gate_transition": {
+    "field": "workflow-state.json.steps.step_04.status",
+    "assigned_value": "in_progress",
+    "validated_value": "needs_review",
+    "owner": "controller",
+    "authorized_by": "assignment.controller_gate_handshake.phase_2",
+    "pending_decision": {
+      "decision_id": "DEC-V3-010",
+      "review_item": "screenplay",
+      "status": "pending",
+      "record_path": "00-control/decisions/DEC-V3-010.json",
+      "record_sha256": "7dd17d248d9e3cdbeaf0f534fb925571279398e0e921a376833fbba411d52edb",
+      "artifact": {
+        "path": "04-screenplay/screenplay-review.md",
+        "sha256": "74030e9c874ee29b67b5bc73b7d36c46516013759c7a7f5f256dfd38d03d2efe"
+      },
+      "is_approval": false
+    }
+  },
+  "outputs": [
+    {"path": "04-screenplay/screenplay-review.md", "sha256": "74030e9c874ee29b67b5bc73b7d36c46516013759c7a7f5f256dfd38d03d2efe"},
+    {"path": "04-screenplay/data/scene-index.json", "sha256": "f419e63bb6df6ca460e33f2f30d37e6bcfb67a04a3db51f3483afd4af841d921"},
+    {"path": "04-screenplay/data/dialogue-blocks.jsonl", "sha256": "00152196e0f03416dafccda0af9bdb445dddf77d86dd1203bf8e91893dd0524b"},
+    {"path": "04-screenplay/data/scene-continuity.jsonl", "sha256": "5bffd3ee2942ace53aa254e2eaddad3bc4121cb59edcc347ae4b520457de1ad8"},
+    {"path": "04-screenplay/data/semantic-action-claims.jsonl", "sha256": "590cb7a271240aa8c2faa25542a9bb672f8b15285c9e2a1b7ca489f7c71fe872"},
+    {"path": "04-screenplay/data/screenplay-review.json", "sha256": "c12477907905d59036a74bcc3be1526e04c21238af3f7744bbead6164142d289"},
+    {"path": "04-screenplay/arcs/ARC-001/manifest.json", "sha256": "1de1ee4b9ff84e6c65f47d304a2ea7fe0f01913da916cebd209d90d6b72e79cc"},
+    {"path": "04-screenplay/arcs/ARC-002/manifest.json", "sha256": "b07527201b69d1441a1068650bdbf0093fec87316741ed7e8e955987fe2455d5"},
+    {"path": "04-screenplay/arcs/ARC-003/manifest.json", "sha256": "b124bf0374cab1e670b89042584078ab63067e5077d511b594e0ef14327d8de6"},
+    {"path": "04-screenplay/arcs/ARC-004/manifest.json", "sha256": "3b2d68deff6b6ed70283c7cc49974eb08af14858055b0f7b8d0a7d00d6f64086"},
+    {"path": "04-screenplay/arcs/ARC-005/manifest.json", "sha256": "37d0f8dc789e6a284dbada3fc63223d0c8fe1ece8422d25281bbe5d68a6da1c7"},
+    {"path": "04-screenplay/arcs/ARC-006/manifest.json", "sha256": "daabed2053ebf2e5d0b38239b50186d292e0e00e6797a14e18bdcc2fa828c4e7"},
+    {"path": "04-screenplay/arcs/ARC-007/manifest.json", "sha256": "6134a351006e18bf14549dddd181cbd4c557512cac83879092967f3608c4066b"},
+    {"path": "04-screenplay/arcs/ARC-008/manifest.json", "sha256": "623110f523dbeafcabbccd6974ee5ec48b3e4f6809d4fc3ca96086063daffad4"},
+    {"path": "00-control/worker-runs/RUN-20260804T162432185Z/TASK-STEP-04/validation.json", "sha256": "ead4177b3465079262ff0bfbb4a117cba05e242d44824cdf73791f51000daa4d"}
+  ],
+  "aggregation": {
+    "arc_count": 8,
+    "scene_count": 61,
+    "beat_coverage": "61/61 unique",
+    "source_atom_coverage": "61/61 unique",
+    "source_direct_dialogue_count": 32,
+    "semantic_action_claim_count": 97,
+    "relation_coverage": "97/97 unique",
+    "failed_arcs": 0,
+    "parent_aggregation_status": "needs_review"
+  },
+  "validation": {
+    "path": "00-control/worker-runs/RUN-20260804T162432185Z/TASK-STEP-04/validation.json",
+    "sha256": "ead4177b3465079262ff0bfbb4a117cba05e242d44824cdf73791f51000daa4d",
+    "exit_code": 0,
+    "errors": [],
+    "warnings": []
+  },
+  "unresolved_issues": [],
+  "assumptions": [
+    "一个获准 beat 对应一个连续场景，以保持 61 个来源原子完整且有序。",
+    "只有能从章节 source.txt 精确定位且说话者明确的关键原句被标记为 source_direct 对白。",
+    "其他获准事实使用有限第三人称旁白连接，不创建 approved_bridge 对白。",
+    "结尾只陈述当前康复指标，不推断永久治愈。"
+  ],
+  "only_allowed_next_action": "Controller may present DEC-V3-010 and the exact screenplay review artifact to the user for screenplay review; no Step 5 dispatch is allowed before explicit approval.",
+  "scope_compliance": {
+    "self_approved_screenplay": false,
+    "entered_step_05": false,
+    "created_entity_ids": false,
+    "added_production_fields": false,
+    "phase_2_modified_step_04_candidate": false
+  }
+}

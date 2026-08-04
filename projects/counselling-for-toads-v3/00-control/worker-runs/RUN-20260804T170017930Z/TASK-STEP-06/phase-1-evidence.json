@@ -1,0 +1,544 @@
+{
+  "phase": 1,
+  "status": "candidate_ready_official_validation_gated",
+  "input_hash_verification": [
+    {
+      "path": "project-config.json",
+      "expected_sha256": "95114638e33ffb7a390b5b0a5aca2ef4f7bb28bf6e4ea8c8619240a390dd034a",
+      "actual_sha256": "95114638e33ffb7a390b5b0a5aca2ef4f7bb28bf6e4ea8c8619240a390dd034a",
+      "match": true
+    },
+    {
+      "path": "workflow-state.json",
+      "expected_sha256": "79feb71d0af698f4fc2deded7951c6a9bc9c5b11bab35b676fdf327e02a4ed9e",
+      "actual_sha256": "79feb71d0af698f4fc2deded7951c6a9bc9c5b11bab35b676fdf327e02a4ed9e",
+      "match": true
+    },
+    {
+      "path": "package-manifest.json",
+      "expected_sha256": "a300bacd078c09903c0a7b29a0c4ae4275ce1f53d87286dbe1b2b1f4d7f5b27c",
+      "actual_sha256": "a300bacd078c09903c0a7b29a0c4ae4275ce1f53d87286dbe1b2b1f4d7f5b27c",
+      "match": true
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-012.json",
+      "expected_sha256": "353bbe0bb2c6e48b0831bf399a3d810948a575f2d1920123af9331e58e34f1eb",
+      "actual_sha256": "353bbe0bb2c6e48b0831bf399a3d810948a575f2d1920123af9331e58e34f1eb",
+      "match": true
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-016.json",
+      "expected_sha256": "beb9047a73bcd0d49b530bb4d0c454ef186aa65dd921722777a80e8b16db203c",
+      "actual_sha256": "beb9047a73bcd0d49b530bb4d0c454ef186aa65dd921722777a80e8b16db203c",
+      "match": true
+    },
+    {
+      "path": "04-screenplay/screenplay-review.md",
+      "expected_sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70",
+      "actual_sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70",
+      "match": true
+    },
+    {
+      "path": "04-screenplay/data/scene-index.json",
+      "expected_sha256": "a07b1838f8ef38f25b4e1dedebf3d0057dee1a3ee9767e663ac3649e7d003242",
+      "actual_sha256": "a07b1838f8ef38f25b4e1dedebf3d0057dee1a3ee9767e663ac3649e7d003242",
+      "match": true
+    },
+    {
+      "path": "04-screenplay/data/dialogue-blocks.jsonl",
+      "expected_sha256": "d1d413b353e61f9406076b0aad25412cc172525c9a2383bc5698e3fda03d7836",
+      "actual_sha256": "d1d413b353e61f9406076b0aad25412cc172525c9a2383bc5698e3fda03d7836",
+      "match": true
+    },
+    {
+      "path": "04-screenplay/data/semantic-action-claims.jsonl",
+      "expected_sha256": "830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2",
+      "actual_sha256": "830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2",
+      "match": true
+    },
+    {
+      "path": "05-entity-bible/entity-bible-review.md",
+      "expected_sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d",
+      "actual_sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d",
+      "match": true
+    },
+    {
+      "path": "05-entity-bible/entity-bible.md",
+      "expected_sha256": "183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1",
+      "actual_sha256": "183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1",
+      "match": true
+    },
+    {
+      "path": "05-entity-bible/data/provisional-entity-cards.jsonl",
+      "expected_sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51",
+      "actual_sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51",
+      "match": true
+    },
+    {
+      "path": "05-entity-bible/data/entity-registry.json",
+      "expected_sha256": "5687169782d2207afe5b817ff7d5a963cf7db25a9afa28c0ecd615f9e26cf6df",
+      "actual_sha256": "5687169782d2207afe5b817ff7d5a963cf7db25a9afa28c0ecd615f9e26cf6df",
+      "match": true
+    },
+    {
+      "path": "05-entity-bible/data/scene-entity-backfill.jsonl",
+      "expected_sha256": "fdab590dc7162d160f9730c65f21f861b8fe077615b57e546ed9e91b295bb821",
+      "actual_sha256": "fdab590dc7162d160f9730c65f21f861b8fe077615b57e546ed9e91b295bb821",
+      "match": true
+    }
+  ],
+  "coverage": {
+    "approved_claims": 97,
+    "shots": 97,
+    "nodes": 97,
+    "arcs": 8,
+    "scenes": 23,
+    "stable_entities": 22,
+    "temporary_entity_references": 0,
+    "claim_order_exact": true,
+    "one_shot_per_node": true
+  },
+  "risk_levels": {
+    "low": 23,
+    "medium": 66,
+    "high": 8
+  },
+  "candidate_hashes": {
+    "video_package_review_md": "3c08efd27e677f20b6ab70774f5b4c088a072020c439f9ede60a8ea2deab4a87",
+    "video_package_review_json": "d2d6f094c341e1a3c3688ce85479cbcd54bd754f7a18653f259f93fe5bf4ece7",
+    "shot_index": "17dd99aee1e57c5d72d5fd7fd150a33025e6c1066ed65ce885d175ee8dca6ba6",
+    "node_index": "56a100b22da95ba208d6c55c173e22885705f61807c56646f8c97866d3bc4ecc",
+    "continuity": "07498ffd97dfdbbdc6f6d85e01e8a3d00a5ced3875a7406a0da653dcb7062980",
+    "node_manifest_set": "33695aaf81a16ce53637d8475761ade3b272d6a87a707ef0e983e3beeab3bab1",
+    "storyboard_set": "992391cc91326b3382cb93150ff064a54b4315f63bd2efdadbb9c596392bde11",
+    "compiled_task_set": "bfeb4ebaac216ef9b8c4c1f7298bbc11d04b0c92785d8d3acb5bcb973969159a",
+    "video_node_task_set": "abe50454786aafa417a930448b2ae59ba8b957b95e1b9339c4e6d240fa8acd49"
+  },
+  "validator_risks": {
+    "semantic_claim_order_not_narrative": {
+      "scene_sequence_regression_count": 9,
+      "beat_sequence_regression_count": 10,
+      "scene_sequence_regressions": [
+        {
+          "previous_claim_id": "CLAIM-000060",
+          "previous_scene_id": "SCENE-0054",
+          "previous_scene_sequence": 23,
+          "claim_id": "CLAIM-000061",
+          "scene_id": "SCENE-0003",
+          "scene_sequence": 2
+        },
+        {
+          "previous_claim_id": "CLAIM-000082",
+          "previous_scene_id": "SCENE-0047",
+          "previous_scene_sequence": 22,
+          "claim_id": "CLAIM-000083",
+          "scene_id": "SCENE-0001",
+          "scene_sequence": 1
+        },
+        {
+          "previous_claim_id": "CLAIM-000084",
+          "previous_scene_id": "SCENE-0047",
+          "previous_scene_sequence": 22,
+          "claim_id": "CLAIM-000085",
+          "scene_id": "SCENE-0003",
+          "scene_sequence": 2
+        },
+        {
+          "previous_claim_id": "CLAIM-000086",
+          "previous_scene_id": "SCENE-0047",
+          "previous_scene_sequence": 22,
+          "claim_id": "CLAIM-000087",
+          "scene_id": "SCENE-0012",
+          "scene_sequence": 6
+        },
+        {
+          "previous_claim_id": "CLAIM-000088",
+          "previous_scene_id": "SCENE-0047",
+          "previous_scene_sequence": 22,
+          "claim_id": "CLAIM-000089",
+          "scene_id": "SCENE-0012",
+          "scene_sequence": 6
+        },
+        {
+          "previous_claim_id": "CLAIM-000090",
+          "previous_scene_id": "SCENE-0047",
+          "previous_scene_sequence": 22,
+          "claim_id": "CLAIM-000091",
+          "scene_id": "SCENE-0019",
+          "scene_sequence": 9
+        },
+        {
+          "previous_claim_id": "CLAIM-000092",
+          "previous_scene_id": "SCENE-0031",
+          "previous_scene_sequence": 14,
+          "claim_id": "CLAIM-000093",
+          "scene_id": "SCENE-0024",
+          "scene_sequence": 11
+        },
+        {
+          "previous_claim_id": "CLAIM-000094",
+          "previous_scene_id": "SCENE-0044",
+          "previous_scene_sequence": 20,
+          "claim_id": "CLAIM-000095",
+          "scene_id": "SCENE-0019",
+          "scene_sequence": 9
+        },
+        {
+          "previous_claim_id": "CLAIM-000096",
+          "previous_scene_id": "SCENE-0047",
+          "previous_scene_sequence": 22,
+          "claim_id": "CLAIM-000097",
+          "scene_id": "SCENE-0033",
+          "scene_sequence": 16
+        }
+      ],
+      "beat_sequence_regressions": [
+        {
+          "previous_claim_id": "CLAIM-000060",
+          "previous_beat_id": "BEAT-0061",
+          "claim_id": "CLAIM-000061",
+          "beat_id": "BEAT-0005"
+        },
+        {
+          "previous_claim_id": "CLAIM-000081",
+          "previous_beat_id": "BEAT-0049",
+          "claim_id": "CLAIM-000082",
+          "beat_id": "BEAT-0048"
+        },
+        {
+          "previous_claim_id": "CLAIM-000082",
+          "previous_beat_id": "BEAT-0048",
+          "claim_id": "CLAIM-000083",
+          "beat_id": "BEAT-0001"
+        },
+        {
+          "previous_claim_id": "CLAIM-000084",
+          "previous_beat_id": "BEAT-0047",
+          "claim_id": "CLAIM-000085",
+          "beat_id": "BEAT-0005"
+        },
+        {
+          "previous_claim_id": "CLAIM-000086",
+          "previous_beat_id": "BEAT-0053",
+          "claim_id": "CLAIM-000087",
+          "beat_id": "BEAT-0012"
+        },
+        {
+          "previous_claim_id": "CLAIM-000088",
+          "previous_beat_id": "BEAT-0047",
+          "claim_id": "CLAIM-000089",
+          "beat_id": "BEAT-0013"
+        },
+        {
+          "previous_claim_id": "CLAIM-000090",
+          "previous_beat_id": "BEAT-0049",
+          "claim_id": "CLAIM-000091",
+          "beat_id": "BEAT-0019"
+        },
+        {
+          "previous_claim_id": "CLAIM-000092",
+          "previous_beat_id": "BEAT-0031",
+          "claim_id": "CLAIM-000093",
+          "beat_id": "BEAT-0024"
+        },
+        {
+          "previous_claim_id": "CLAIM-000094",
+          "previous_beat_id": "BEAT-0044",
+          "claim_id": "CLAIM-000095",
+          "beat_id": "BEAT-0020"
+        },
+        {
+          "previous_claim_id": "CLAIM-000096",
+          "previous_beat_id": "BEAT-0048",
+          "claim_id": "CLAIM-000097",
+          "beat_id": "BEAT-0034"
+        }
+      ],
+      "minimal_repro": {
+        "previous_claim_id": "CLAIM-000060",
+        "previous_scene_id": "SCENE-0054",
+        "previous_scene_sequence": 23,
+        "claim_id": "CLAIM-000061",
+        "scene_id": "SCENE-0003",
+        "scene_sequence": 2
+      },
+      "expected_effect": "contract-required shot order jumps backward in the approved story chronology",
+      "earliest_owner_of_fix": "Step 4 semantic-action-claims ordering or Step 6 order contract"
+    },
+    "tracked_project_config_raw_read": {
+      "repro": {
+        "release_brief.platforms_type": "dict",
+        "visual_brief.aspect_ratio_type": "dict",
+        "visual_brief.resolution_type": "dict",
+        "production_brief.generation_method_type": "dict"
+      },
+      "candidate_uses_confirmed_values": {
+        "platform": "抖音",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "generation_method": "Seedance 2.0 首帧驱动图生视频",
+        "negative_constraints": [
+          "不得新增动作、对白或道具",
+          "不得新增角色、地点或事件结果",
+          "不得改变稳定实体外观、服装与场景归属",
+          "不得使用写实摄影镜头、传感器或景深术语",
+          "保持9:16字幕安全区净空"
+        ]
+      },
+      "expected_validator_effect": "video package project realization settings incomplete; compiled output mismatch"
+    },
+    "entity_card_detail_text_mismatch": {
+      "approved_card_count": 22,
+      "visual_detail_objects_with_detail": 38,
+      "visual_detail_objects_with_text": 0,
+      "affected_compiled_nodes": 97,
+      "expected_validator_effect": "entity descriptions omitted from validator reconstruction; compiled output mismatch"
+    },
+    "segmented_multi_shot_unsupported": {
+      "candidate_policy": "default_single_shot_nodes",
+      "contract_allows_segmented_multi_shot": true,
+      "compiler_has_segmented_payload_schema": false,
+      "validator_rejects_len_owned_shots_not_one": true
+    },
+    "scene_state_vs_node_chain": {
+      "transition_count": 96,
+      "mismatch_count": 67,
+      "same_scene_mismatch_count": 45,
+      "cross_scene_mismatch_count": 22,
+      "examples": [
+        {
+          "previous_node_id": "NODE-000002",
+          "node_id": "NODE-000003",
+          "previous_scene_id": "SCENE-0003",
+          "scene_id": "SCENE-0003",
+          "same_scene": true,
+          "previous_end_state": {
+            "after_beat_id": "BEAT-0005",
+            "source_result": "蛤蟆随即放声大哭。"
+          },
+          "current_start_state": {
+            "narrative_position": "改变可能性已被回应",
+            "toad_condition": "仍在危机叙事展开之前",
+            "consulting_relationship": "苍鹭相信每个人具有变好的能力",
+            "autonomy": "改变被确认为可能但尚未落实",
+            "open_threads": [
+              "危机如何发生",
+              "蛤蟆是否主动求助"
+            ]
+          }
+        },
+        {
+          "previous_node_id": "NODE-000003",
+          "node_id": "NODE-000004",
+          "previous_scene_id": "SCENE-0003",
+          "scene_id": "SCENE-0003",
+          "same_scene": true,
+          "previous_end_state": {
+            "after_beat_id": "BEAT-0005",
+            "source_result": "蛤蟆随即放声大哭。"
+          },
+          "current_start_state": {
+            "narrative_position": "改变可能性已被回应",
+            "toad_condition": "仍在危机叙事展开之前",
+            "consulting_relationship": "苍鹭相信每个人具有变好的能力",
+            "autonomy": "改变被确认为可能但尚未落实",
+            "open_threads": [
+              "危机如何发生",
+              "蛤蟆是否主动求助"
+            ]
+          }
+        },
+        {
+          "previous_node_id": "NODE-000005",
+          "node_id": "NODE-000006",
+          "previous_scene_id": "SCENE-0006",
+          "scene_id": "SCENE-0006",
+          "same_scene": true,
+          "previous_end_state": {
+            "after_beat_id": "BEAT-0007",
+            "source_result": "心理咨询成为可执行选项。"
+          },
+          "current_start_state": {
+            "after_beat_id": "BEAT-0005",
+            "source_result": "蛤蟆随即放声大哭。"
+          }
+        },
+        {
+          "previous_node_id": "NODE-000007",
+          "node_id": "NODE-000008",
+          "previous_scene_id": "SCENE-0008",
+          "scene_id": "SCENE-0008",
+          "same_scene": true,
+          "previous_end_state": {
+            "after_beat_id": "BEAT-0009",
+            "source_result": "蛤蟆反而更加悲伤忧郁。"
+          },
+          "current_start_state": {
+            "after_beat_id": "BEAT-0007",
+            "source_result": "心理咨询成为可执行选项。"
+          }
+        },
+        {
+          "previous_node_id": "NODE-000009",
+          "node_id": "NODE-000010",
+          "previous_scene_id": "SCENE-0010",
+          "scene_id": "SCENE-0010",
+          "same_scene": true,
+          "previous_end_state": {
+            "narrative_position": "正式咨询合作成立",
+            "toad_condition": "严重低落，愿意寻找痛苦原因",
+            "consulting_relationship": "蛤蟆自愿参与并承担咨询责任",
+            "autonomy": "从取悦朋友转向亲自合作",
+            "open_threads": [
+              "抑郁风险",
+              "旧反应模式"
+            ]
+          },
+          "current_start_state": {
+            "after_beat_id": "BEAT-0009",
+            "source_result": "蛤蟆反而更加悲伤忧郁。"
+          }
+        },
+        {
+          "previous_node_id": "NODE-000011",
+          "node_id": "NODE-000012",
+          "previous_scene_id": "SCENE-0012",
+          "scene_id": "SCENE-0012",
+          "same_scene": true,
+          "previous_end_state": {
+            "after_beat_id": "BEAT-0014",
+            "source_result": "咨询获得第一个可复用的自我状态概念。"
+          },
+          "current_start_state": {
+            "narrative_position": "正式咨询合作成立",
+            "toad_condition": "严重低落，愿意寻找痛苦原因",
+            "consulting_relationship": "蛤蟆自愿参与并承担咨询责任",
+            "autonomy": "从取悦朋友转向亲自合作",
+            "open_threads": [
+              "抑郁风险",
+              "旧反应模式"
+            ]
+          }
+        },
+        {
+          "previous_node_id": "NODE-000012",
+          "node_id": "NODE-000013",
+          "previous_scene_id": "SCENE-0012",
+          "scene_id": "SCENE-0012",
+          "same_scene": true,
+          "previous_end_state": {
+            "after_beat_id": "BEAT-0014",
+            "source_result": "咨询获得第一个可复用的自我状态概念。"
+          },
+          "current_start_state": {
+            "narrative_position": "正式咨询合作成立",
+            "toad_condition": "严重低落，愿意寻找痛苦原因",
+            "consulting_relationship": "蛤蟆自愿参与并承担咨询责任",
+            "autonomy": "从取悦朋友转向亲自合作",
+            "open_threads": [
+              "抑郁风险",
+              "旧反应模式"
+            ]
+          }
+        },
+        {
+          "previous_node_id": "NODE-000014",
+          "node_id": "NODE-000015",
+          "previous_scene_id": "SCENE-0015",
+          "scene_id": "SCENE-0015",
+          "same_scene": true,
+          "previous_end_state": {
+            "after_beat_id": "BEAT-0017",
+            "source_result": "触发下的儿童状态被蛤蟆明确说出。"
+          },
+          "current_start_state": {
+            "after_beat_id": "BEAT-0014",
+            "source_result": "咨询获得第一个可复用的自我状态概念。"
+          }
+        }
+      ],
+      "expected_validator_effect": "adjacent node state mismatch",
+      "earliest_owner_of_fix": "Step 4 scene/claim state granularity or Step 6 validator contract"
+    },
+    "scene_dialogue_repeated_per_shot": {
+      "affected_scene_count": 16,
+      "examples": [
+        {
+          "scene_id": "SCENE-0001",
+          "claim_count": 2,
+          "dialogue_block_ids": [
+            "DIALOGUE-0001",
+            "DIALOGUE-0002"
+          ],
+          "forced_occurrences": 2
+        },
+        {
+          "scene_id": "SCENE-0003",
+          "claim_count": 5,
+          "dialogue_block_ids": [
+            "DIALOGUE-0003"
+          ],
+          "forced_occurrences": 5
+        },
+        {
+          "scene_id": "SCENE-0010",
+          "claim_count": 4,
+          "dialogue_block_ids": [
+            "DIALOGUE-0004",
+            "DIALOGUE-0005"
+          ],
+          "forced_occurrences": 4
+        },
+        {
+          "scene_id": "SCENE-0012",
+          "claim_count": 6,
+          "dialogue_block_ids": [
+            "DIALOGUE-0006",
+            "DIALOGUE-0007"
+          ],
+          "forced_occurrences": 6
+        },
+        {
+          "scene_id": "SCENE-0015",
+          "claim_count": 3,
+          "dialogue_block_ids": [
+            "DIALOGUE-0008",
+            "DIALOGUE-0009"
+          ],
+          "forced_occurrences": 3
+        },
+        {
+          "scene_id": "SCENE-0019",
+          "claim_count": 4,
+          "dialogue_block_ids": [
+            "DIALOGUE-0010"
+          ],
+          "forced_occurrences": 4
+        },
+        {
+          "scene_id": "SCENE-0021",
+          "claim_count": 3,
+          "dialogue_block_ids": [
+            "DIALOGUE-0012"
+          ],
+          "forced_occurrences": 3
+        },
+        {
+          "scene_id": "SCENE-0024",
+          "claim_count": 6,
+          "dialogue_block_ids": [
+            "DIALOGUE-0013",
+            "DIALOGUE-0014"
+          ],
+          "forced_occurrences": 6
+        }
+      ],
+      "expected_effect": "whole-scene dialogue IDs repeat in each one-shot node",
+      "earliest_owner_of_fix": "Step 4 claim-to-dialogue mapping or Step 6 validator contract"
+    }
+  },
+  "official_validation": {
+    "run": false,
+    "reason": "controller gate requires step_06=needs_review and exactly one pending video_task_package decision before official validation"
+  }
+}

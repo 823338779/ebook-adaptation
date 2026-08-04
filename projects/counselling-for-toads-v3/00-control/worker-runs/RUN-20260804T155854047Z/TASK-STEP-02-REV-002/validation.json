@@ -1,0 +1,27 @@
+{
+  "run_id": "RUN-20260804T155854047Z",
+  "task_id": "TASK-STEP-02-REV-002",
+  "step": 2,
+  "revision": 2,
+  "validated_at": "2026-08-04T16:01:30.828Z",
+  "validator": "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py",
+  "command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 2",
+  "status": "passed",
+  "exit_code": 0,
+  "errors": [],
+  "warnings": [],
+  "artifacts": [
+    "02-story-understanding/chapter-index.json",
+    "02-story-understanding/data/global-registers.json",
+    "02-story-understanding/data/claim-support-audit.jsonl",
+    "02-story-understanding/data/story-understanding-freeze.json",
+    "02-story-understanding/story-understanding-review.md"
+  ],
+  "controller_gate": {
+    "step_02_status": "needs_review",
+    "pending_decision_id": "DEC-V3-005",
+    "review_item": "story_understanding",
+    "approval_granted": false
+  },
+  "freeze_read_only": true
+}

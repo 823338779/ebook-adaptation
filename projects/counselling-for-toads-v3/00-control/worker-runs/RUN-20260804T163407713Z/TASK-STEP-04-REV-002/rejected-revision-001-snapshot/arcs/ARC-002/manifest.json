@@ -1,0 +1,27 @@
+{
+  "arc_id": "ARC-002",
+  "scene_ids": [
+    "SCENE-0003",
+    "SCENE-0004",
+    "SCENE-0005",
+    "SCENE-0006",
+    "SCENE-0007",
+    "SCENE-0008",
+    "SCENE-0009",
+    "SCENE-0010",
+    "SCENE-0011"
+  ],
+  "screenplay_path": "04-screenplay/arcs/ARC-002/screenplay.md",
+  "screenplay_sha256": "42bd388e9f719854536be644d0f60adb629a36f0543dc91db5087eb22bf13fac",
+  "adaptation_manifest": {
+    "path": "03-adaptation-design/arcs/ARC-002/manifest.json",
+    "sha256": "e80d91465c8b4c51a7e2a7647f11d4263f7db16cc6f4e531f3bb401f86ce0d26"
+  },
+  "status": "candidate_ready",
+  "validation": {
+    "scene_count": 9,
+    "beat_coverage_complete": true,
+    "source_atom_coverage_complete": true,
+    "continuity_boundary_match": true
+  }
+}

@@ -1,0 +1,1888 @@
+{
+  "ordered_scene_ids": [
+    "SCENE-0001",
+    "SCENE-0002",
+    "SCENE-0003",
+    "SCENE-0004",
+    "SCENE-0005",
+    "SCENE-0006",
+    "SCENE-0007",
+    "SCENE-0008",
+    "SCENE-0009",
+    "SCENE-0010",
+    "SCENE-0011",
+    "SCENE-0012",
+    "SCENE-0013",
+    "SCENE-0014",
+    "SCENE-0015",
+    "SCENE-0016",
+    "SCENE-0017",
+    "SCENE-0018",
+    "SCENE-0019",
+    "SCENE-0020",
+    "SCENE-0021",
+    "SCENE-0022",
+    "SCENE-0023",
+    "SCENE-0024",
+    "SCENE-0025",
+    "SCENE-0026",
+    "SCENE-0027",
+    "SCENE-0028",
+    "SCENE-0029",
+    "SCENE-0030",
+    "SCENE-0031",
+    "SCENE-0032",
+    "SCENE-0033",
+    "SCENE-0034",
+    "SCENE-0035",
+    "SCENE-0036",
+    "SCENE-0037",
+    "SCENE-0038",
+    "SCENE-0039",
+    "SCENE-0040",
+    "SCENE-0041",
+    "SCENE-0042",
+    "SCENE-0043",
+    "SCENE-0044",
+    "SCENE-0045",
+    "SCENE-0046",
+    "SCENE-0047",
+    "SCENE-0048",
+    "SCENE-0049",
+    "SCENE-0050",
+    "SCENE-0051",
+    "SCENE-0052",
+    "SCENE-0053",
+    "SCENE-0054",
+    "SCENE-0055",
+    "SCENE-0056",
+    "SCENE-0057",
+    "SCENE-0058",
+    "SCENE-0059",
+    "SCENE-0060",
+    "SCENE-0061"
+  ],
+  "scenes": [
+    {
+      "scene_id": "SCENE-0001",
+      "arc_id": "ARC-001",
+      "sequence": 1,
+      "goal": "使“问题被明确提出，尚未包含咨询师的回答。”在当前节拍中成立。",
+      "conflict": "咨询开始前，蛤蟆担忧自己能否康复。，但“问题被明确提出，尚未包含咨询师的回答。”尚未发生。",
+      "observable_action": "蛤蟆询问自己是否会好起来。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0001"
+      ],
+      "narration": "咨询开始前，蛤蟆担忧自己能否康复。蛤蟆询问自己是否会好起来。因此，问题被明确提出，尚未包含咨询师的回答。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "开篇咨询提问",
+        "toad_condition": "担忧自己能否康复",
+        "consulting_relationship": "蛤蟆已向苍鹭提出问题",
+        "autonomy": "尚未展开",
+        "open_threads": [
+          "能否变好"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0001",
+        "source_result": "问题被明确提出，尚未包含咨询师的回答。"
+      },
+      "beat_ids": [
+        "BEAT-0001"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0001"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0002",
+      "arc_id": "ARC-001",
+      "sequence": 2,
+      "goal": "使“咨询师对改变可能作出正面回应。”在当前节拍中成立。",
+      "conflict": "蛤蟆询问自己能否好起来。，但“咨询师对改变可能作出正面回应。”尚未发生。",
+      "observable_action": "咨询师说明自己相信每个人都有变好的能力。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0002"
+      ],
+      "narration": "蛤蟆询问自己能否好起来。咨询师说明自己相信每个人都有变好的能力。因此，咨询师对改变可能作出正面回应。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0001",
+        "source_result": "问题被明确提出，尚未包含咨询师的回答。"
+      },
+      "end_state": {
+        "narrative_position": "改变可能性已被回应",
+        "toad_condition": "仍在危机叙事展开之前",
+        "consulting_relationship": "苍鹭相信每个人具有变好的能力",
+        "autonomy": "改变被确认为可能但尚未落实",
+        "open_threads": [
+          "危机如何发生",
+          "蛤蟆是否主动求助"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0002"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0002"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0003",
+      "arc_id": "ARC-002",
+      "sequence": 3,
+      "goal": "使“庄园呈现无人打理的状态。”在当前节拍中成立。",
+      "conflict": "鼹鼠来到蛤蟆庄园。，但“庄园呈现无人打理的状态。”尚未发生。",
+      "observable_action": "鼹鼠看到庄园四周破落失修。",
+      "dialogue_block_ids": [],
+      "narration": "鼹鼠来到蛤蟆庄园。鼹鼠看到庄园四周破落失修。因此，庄园呈现无人打理的状态。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "改变可能性已被回应",
+        "toad_condition": "仍在危机叙事展开之前",
+        "consulting_relationship": "苍鹭相信每个人具有变好的能力",
+        "autonomy": "改变被确认为可能但尚未落实",
+        "open_threads": [
+          "危机如何发生",
+          "蛤蟆是否主动求助"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0003",
+        "source_result": "庄园呈现无人打理的状态。"
+      },
+      "beat_ids": [
+        "BEAT-0003"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0003"
+      ],
+      "bridge_atom_ids": [
+        "ATOM-ADP-0001"
+      ],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0004",
+      "arc_id": "ARC-002",
+      "sequence": 4,
+      "goal": "使“他找到蛤蟆。”在当前节拍中成立。",
+      "conflict": "前门无人应答，厨房炉火仍燃。，但“他找到蛤蟆。”尚未发生。",
+      "observable_action": "鼹鼠绕到后门查看。",
+      "dialogue_block_ids": [],
+      "narration": "前门无人应答，厨房炉火仍燃。鼹鼠绕到后门查看。因此，他找到蛤蟆。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0003",
+        "source_result": "庄园呈现无人打理的状态。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0004",
+        "source_result": "他找到蛤蟆。"
+      },
+      "beat_ids": [
+        "BEAT-0004"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0004"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0005",
+      "arc_id": "ARC-002",
+      "sequence": 5,
+      "goal": "使“蛤蟆随即放声大哭。”在当前节拍中成立。",
+      "conflict": "鼹鼠在厨房找到憔悴的蛤蟆。，但“蛤蟆随即放声大哭。”尚未发生。",
+      "observable_action": "蛤蟆说自己很不好。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0003"
+      ],
+      "narration": "鼹鼠在厨房找到憔悴的蛤蟆。蛤蟆说自己很不好。因此，蛤蟆随即放声大哭。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0004",
+        "source_result": "他找到蛤蟆。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0005",
+        "source_result": "蛤蟆随即放声大哭。"
+      },
+      "beat_ids": [
+        "BEAT-0005"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0005"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0006",
+      "arc_id": "ARC-002",
+      "sequence": 6,
+      "goal": "使“两位朋友开始商议援助。”在当前节拍中成立。",
+      "conflict": "鼹鼠探望蛤蟆归来。，但“两位朋友开始商议援助。”尚未发生。",
+      "observable_action": "鼹鼠向河鼠讲述所见。",
+      "dialogue_block_ids": [],
+      "narration": "鼹鼠探望蛤蟆归来。鼹鼠向河鼠讲述所见。因此，两位朋友开始商议援助。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0005",
+        "source_result": "蛤蟆随即放声大哭。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0006",
+        "source_result": "两位朋友开始商议援助。"
+      },
+      "beat_ids": [
+        "BEAT-0006"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0006"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0007",
+      "arc_id": "ARC-002",
+      "sequence": 7,
+      "goal": "使“心理咨询成为可执行选项。”在当前节拍中成立。",
+      "conflict": "朋友们不知怎样帮助蛤蟆。，但“心理咨询成为可执行选项。”尚未发生。",
+      "observable_action": "河鼠读出咨询师广告。",
+      "dialogue_block_ids": [],
+      "narration": "朋友们不知怎样帮助蛤蟆。河鼠读出咨询师广告。因此，心理咨询成为可执行选项。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0006",
+        "source_result": "两位朋友开始商议援助。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0007",
+        "source_result": "心理咨询成为可执行选项。"
+      },
+      "beat_ids": [
+        "BEAT-0007"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0007"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0008",
+      "arc_id": "ARC-002",
+      "sequence": 8,
+      "goal": "使“三位朋友一同前往蛤蟆庄园。”在当前节拍中成立。",
+      "conflict": "獾在路上听到蛤蟆近况。，但“三位朋友一同前往蛤蟆庄园。”尚未发生。",
+      "observable_action": "獾加入鼹鼠和河鼠的探访行动。",
+      "dialogue_block_ids": [],
+      "narration": "獾在路上听到蛤蟆近况。獾加入鼹鼠和河鼠的探访行动。因此，三位朋友一同前往蛤蟆庄园。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0007",
+        "source_result": "心理咨询成为可执行选项。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0008",
+        "source_result": "三位朋友一同前往蛤蟆庄园。"
+      },
+      "beat_ids": [
+        "BEAT-0008"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0008"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0009",
+      "arc_id": "ARC-002",
+      "sequence": 9,
+      "goal": "使“蛤蟆反而更加悲伤忧郁。”在当前节拍中成立。",
+      "conflict": "朋友们试图让蛤蟆振作。，但“蛤蟆反而更加悲伤忧郁。”尚未发生。",
+      "observable_action": "他们持续劝说蛤蟆。",
+      "dialogue_block_ids": [],
+      "narration": "朋友们试图让蛤蟆振作。他们持续劝说蛤蟆。因此，蛤蟆反而更加悲伤忧郁。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0008",
+        "source_result": "三位朋友一同前往蛤蟆庄园。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0009",
+        "source_result": "蛤蟆反而更加悲伤忧郁。"
+      },
+      "beat_ids": [
+        "BEAT-0009"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0009"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0010",
+      "arc_id": "ARC-002",
+      "sequence": 10,
+      "goal": "使“蛤蟆开始理解自己必须主动参与。”在当前节拍中成立。",
+      "conflict": "蛤蟆是为取悦朋友而来。，但“蛤蟆开始理解自己必须主动参与。”尚未发生。",
+      "observable_action": "苍鹭拒绝代替蛤蟆承担咨询责任。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0004"
+      ],
+      "narration": "蛤蟆是为取悦朋友而来。苍鹭拒绝代替蛤蟆承担咨询责任。因此，蛤蟆开始理解自己必须主动参与。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0009",
+        "source_result": "蛤蟆反而更加悲伤忧郁。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0010",
+        "source_result": "蛤蟆开始理解自己必须主动参与。"
+      },
+      "beat_ids": [
+        "BEAT-0010"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0010"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0011",
+      "arc_id": "ARC-002",
+      "sequence": 11,
+      "goal": "使“双方的咨询合作成立。”在当前节拍中成立。",
+      "conflict": "苍鹭说明咨询必须由蛤蟆自愿负责。，但“双方的咨询合作成立。”尚未发生。",
+      "observable_action": "蛤蟆表示愿意合作并寻找痛苦原因。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0005"
+      ],
+      "narration": "苍鹭说明咨询必须由蛤蟆自愿负责。蛤蟆表示愿意合作并寻找痛苦原因。因此，双方的咨询合作成立。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0010",
+        "source_result": "蛤蟆开始理解自己必须主动参与。"
+      },
+      "end_state": {
+        "narrative_position": "正式咨询合作成立",
+        "toad_condition": "严重低落，愿意寻找痛苦原因",
+        "consulting_relationship": "蛤蟆自愿参与并承担咨询责任",
+        "autonomy": "从取悦朋友转向亲自合作",
+        "open_threads": [
+          "抑郁风险",
+          "旧反应模式"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0011"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0011"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0012",
+      "arc_id": "ARC-003",
+      "sequence": 12,
+      "goal": "使“其严重低落获得明确基线。”在当前节拍中成立。",
+      "conflict": "苍鹭请蛤蟆量化真实感受。，但“其严重低落获得明确基线。”尚未发生。",
+      "observable_action": "蛤蟆在情绪温度计上作答。",
+      "dialogue_block_ids": [],
+      "narration": "苍鹭请蛤蟆量化真实感受。蛤蟆在情绪温度计上作答。因此，其严重低落获得明确基线。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "正式咨询合作成立",
+        "toad_condition": "严重低落，愿意寻找痛苦原因",
+        "consulting_relationship": "蛤蟆自愿参与并承担咨询责任",
+        "autonomy": "从取悦朋友转向亲自合作",
+        "open_threads": [
+          "抑郁风险",
+          "旧反应模式"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0012",
+        "source_result": "其严重低落获得明确基线。"
+      },
+      "beat_ids": [
+        "BEAT-0012"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0012"
+      ],
+      "bridge_atom_ids": [
+        "ATOM-ADP-0002"
+      ],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0013",
+      "arc_id": "ARC-003",
+      "sequence": 13,
+      "goal": "使“本原子只记录既往风险，不合并当前状态。”在当前节拍中成立。",
+      "conflict": "苍鹭直接询问自杀念头。，但“本原子只记录既往风险，不合并当前状态。”尚未发生。",
+      "observable_action": "蛤蟆说约三个月前曾想过做傻事。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0006"
+      ],
+      "narration": "苍鹭直接询问自杀念头。蛤蟆说约三个月前曾想过做傻事。因此，本原子只记录既往风险，不合并当前状态。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0012",
+        "source_result": "其严重低落获得明确基线。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0013",
+        "source_result": "本原子只记录既往风险，不合并当前状态。"
+      },
+      "beat_ids": [
+        "BEAT-0013"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0013"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0014",
+      "arc_id": "ARC-003",
+      "sequence": 14,
+      "goal": "使“咨询获得第一个可复用的自我状态概念。”在当前节拍中成立。",
+      "conflict": "他回顾朋友责骂与父亲批评带来的感受。，但“咨询获得第一个可复用的自我状态概念。”尚未发生。",
+      "observable_action": "蛤蟆识别自己像小时候一样反应。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0007"
+      ],
+      "narration": "他回顾朋友责骂与父亲批评带来的感受。蛤蟆识别自己像小时候一样反应。因此，咨询获得第一个可复用的自我状态概念。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0013",
+        "source_result": "本原子只记录既往风险，不合并当前状态。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0014",
+        "source_result": "咨询获得第一个可复用的自我状态概念。"
+      },
+      "beat_ids": [
+        "BEAT-0014"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0014"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0015",
+      "arc_id": "ARC-003",
+      "sequence": 15,
+      "goal": "使“蛤蟆进入学习模式。”在当前节拍中成立。",
+      "conflict": "蛤蟆得到持续、专注的关注。，但“蛤蟆进入学习模式。”尚未发生。",
+      "observable_action": "他尝试更准确表达所思所感。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆得到持续、专注的关注。他尝试更准确表达所思所感。因此，蛤蟆进入学习模式。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0014",
+        "source_result": "咨询获得第一个可复用的自我状态概念。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0015",
+        "source_result": "蛤蟆进入学习模式。"
+      },
+      "beat_ids": [
+        "BEAT-0015"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0015"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0016",
+      "arc_id": "ARC-003",
+      "sequence": 16,
+      "goal": "使“抽象理论开始连接个人经验。”在当前节拍中成立。",
+      "conflict": "苍鹭讲解自然型儿童的基本情感。，但“抽象理论开始连接个人经验。”尚未发生。",
+      "observable_action": "蛤蟆把概念用于自身。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0008"
+      ],
+      "narration": "苍鹭讲解自然型儿童的基本情感。蛤蟆把概念用于自身。因此，抽象理论开始连接个人经验。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0015",
+        "source_result": "蛤蟆进入学习模式。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0016",
+        "source_result": "抽象理论开始连接个人经验。"
+      },
+      "beat_ids": [
+        "BEAT-0016"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0016"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0017",
+      "arc_id": "ARC-003",
+      "sequence": 17,
+      "goal": "使“触发下的儿童状态被蛤蟆明确说出。”在当前节拍中成立。",
+      "conflict": "苍鹭提出在下次面谈前回想童年。，但“触发下的儿童状态被蛤蟆明确说出。”尚未发生。",
+      "observable_action": "蛤蟆识别“作业”触发了过去的恐惧和焦虑。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0009"
+      ],
+      "narration": "苍鹭提出在下次面谈前回想童年。蛤蟆识别“作业”触发了过去的恐惧和焦虑。因此，触发下的儿童状态被蛤蟆明确说出。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0016",
+        "source_result": "抽象理论开始连接个人经验。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0017",
+        "source_result": "触发下的儿童状态被蛤蟆明确说出。"
+      },
+      "beat_ids": [
+        "BEAT-0017"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0017"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0018",
+      "arc_id": "ARC-003",
+      "sequence": 18,
+      "goal": "使“被忽视的童年感受浮现。”在当前节拍中成立。",
+      "conflict": "蛤蟆按要求回想童年。，但“被忽视的童年感受浮现。”尚未发生。",
+      "observable_action": "他翻看家庭相册。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆按要求回想童年。他翻看家庭相册。因此，被忽视的童年感受浮现。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0017",
+        "source_result": "触发下的儿童状态被蛤蟆明确说出。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0018",
+        "source_result": "被忽视的童年感受浮现。"
+      },
+      "beat_ids": [
+        "BEAT-0018"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0018"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0019",
+      "arc_id": "ARC-003",
+      "sequence": 19,
+      "goal": "使“本原子只记录父亲评价被内化的事实。”在当前节拍中成立。",
+      "conflict": "蛤蟆回忆父亲长期批评自己。，但“本原子只记录父亲评价被内化的事实。”尚未发生。",
+      "observable_action": "蛤蟆说自己逐渐认为父亲永远正确、自己永远错误。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0010"
+      ],
+      "narration": "蛤蟆回忆父亲长期批评自己。蛤蟆说自己逐渐认为父亲永远正确、自己永远错误。因此，本原子只记录父亲评价被内化的事实。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0018",
+        "source_result": "被忽视的童年感受浮现。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0019",
+        "source_result": "本原子只记录父亲评价被内化的事实。"
+      },
+      "beat_ids": [
+        "BEAT-0019"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0019"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0020",
+      "arc_id": "ARC-003",
+      "sequence": 20,
+      "goal": "使“过去与当前行为模式被连结。”在当前节拍中成立。",
+      "conflict": "蛤蟆回看自己如何应对父母权力。，但“过去与当前行为模式被连结。”尚未发生。",
+      "observable_action": "他参与列出顺从行为。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆回看自己如何应对父母权力。他参与列出顺从行为。因此，过去与当前行为模式被连结。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0019",
+        "source_result": "本原子只记录父亲评价被内化的事实。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0020",
+        "source_result": "过去与当前行为模式被连结。"
+      },
+      "beat_ids": [
+        "BEAT-0020"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0020"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0021",
+      "arc_id": "ARC-003",
+      "sequence": 21,
+      "goal": "使“当前评分高于初次面谈的一到二分。”在当前节拍中成立。",
+      "conflict": "苍鹭再次使用情绪温度计。，但“当前评分高于初次面谈的一到二分。”尚未发生。",
+      "observable_action": "蛤蟆把当前情绪评为五到六分。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0011"
+      ],
+      "narration": "苍鹭再次使用情绪温度计。蛤蟆把当前情绪评为五到六分。因此，当前评分高于初次面谈的一到二分。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0020",
+        "source_result": "过去与当前行为模式被连结。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0021",
+        "source_result": "当前评分高于初次面谈的一到二分。"
+      },
+      "beat_ids": [
+        "BEAT-0021"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0021"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0022",
+      "arc_id": "ARC-003",
+      "sequence": 22,
+      "goal": "使“该解释作为苍鹭在面谈中的主张被记录。”在当前节拍中成立。",
+      "conflict": "蛤蟆追问自己为何不会生气。，但“该解释作为苍鹭在面谈中的主张被记录。”尚未发生。",
+      "observable_action": "苍鹭提出他学会了不带攻击性地发火。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0012"
+      ],
+      "narration": "蛤蟆追问自己为何不会生气。苍鹭提出他学会了不带攻击性地发火。因此，该解释作为苍鹭在面谈中的主张被记录。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0021",
+        "source_result": "当前评分高于初次面谈的一到二分。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0022",
+        "source_result": "该解释作为苍鹭在面谈中的主张被记录。"
+      },
+      "beat_ids": [
+        "BEAT-0022"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0022"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0023",
+      "arc_id": "ARC-003",
+      "sequence": 23,
+      "goal": "使“他开始看到旧模式的代价。”在当前节拍中成立。",
+      "conflict": "咨询梳理愤怒的稀释和防御机制。，但“他开始看到旧模式的代价。”尚未发生。",
+      "observable_action": "蛤蟆把理论映射到自身。",
+      "dialogue_block_ids": [],
+      "narration": "咨询梳理愤怒的稀释和防御机制。蛤蟆把理论映射到自身。因此，他开始看到旧模式的代价。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0022",
+        "source_result": "该解释作为苍鹭在面谈中的主张被记录。"
+      },
+      "end_state": {
+        "narrative_position": "儿童状态与防御已被识别",
+        "toad_condition": "情绪较初访改善，能观察童年与愤怒模式",
+        "consulting_relationship": "蛤蟆开始把理论用于自身经验",
+        "autonomy": "已形成观察能力但现实行动尚待检验",
+        "open_threads": [
+          "獾的压力",
+          "能否停止顺从"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0023"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0023"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0024",
+      "arc_id": "ARC-004",
+      "sequence": 24,
+      "goal": "使“蛤蟆的自主权受到直接挑战。”在当前节拍中成立。",
+      "conflict": "蛤蟆因抑郁缺席董事会议。，但“蛤蟆的自主权受到直接挑战。”尚未发生。",
+      "observable_action": "獾不请自来提出辞职方案。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0013"
+      ],
+      "narration": "蛤蟆因抑郁缺席董事会议。獾不请自来提出辞职方案。因此，蛤蟆的自主权受到直接挑战。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "儿童状态与防御已被识别",
+        "toad_condition": "情绪较初访改善，能观察童年与愤怒模式",
+        "consulting_relationship": "蛤蟆开始把理论用于自身经验",
+        "autonomy": "已形成观察能力但现实行动尚待检验",
+        "open_threads": [
+          "獾的压力",
+          "能否停止顺从"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0024",
+        "source_result": "蛤蟆的自主权受到直接挑战。"
+      },
+      "beat_ids": [
+        "BEAT-0024"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0024"
+      ],
+      "bridge_atom_ids": [
+        "ATOM-ADP-0003"
+      ],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0025",
+      "arc_id": "ARC-004",
+      "sequence": 25,
+      "goal": "使“旧有适应模式再次启动。”在当前节拍中成立。",
+      "conflict": "獾要求蛤蟆立即写辞职信。，但“旧有适应模式再次启动。”尚未发生。",
+      "observable_action": "蛤蟆在愤怒与顺从间摇摆。",
+      "dialogue_block_ids": [],
+      "narration": "獾要求蛤蟆立即写辞职信。蛤蟆在愤怒与顺从间摇摆。因此，旧有适应模式再次启动。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0024",
+        "source_result": "蛤蟆的自主权受到直接挑战。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0025",
+        "source_result": "旧有适应模式再次启动。"
+      },
+      "beat_ids": [
+        "BEAT-0025"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0025"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0026",
+      "arc_id": "ARC-004",
+      "sequence": 26,
+      "goal": "使“他为独立决定保留空间。”在当前节拍中成立。",
+      "conflict": "獾要求当晚得到答复。，但“他为独立决定保留空间。”尚未发生。",
+      "observable_action": "蛤蟆请求更多时间。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0014"
+      ],
+      "narration": "獾要求当晚得到答复。蛤蟆请求更多时间。因此，他为独立决定保留空间。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0025",
+        "source_result": "旧有适应模式再次启动。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0026",
+        "source_result": "他为独立决定保留空间。"
+      },
+      "beat_ids": [
+        "BEAT-0026"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0026"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0027",
+      "arc_id": "ARC-004",
+      "sequence": 27,
+      "goal": "使“心理游戏概念被引入本次面谈。”在当前节拍中成立。",
+      "conflict": "蛤蟆准备因獾的施压辞去校董。，但“心理游戏概念被引入本次面谈。”尚未发生。",
+      "observable_action": "苍鹭把其反复成为受害者的模式称为PLOM游戏。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0015"
+      ],
+      "narration": "蛤蟆准备因獾的施压辞去校董。苍鹭把其反复成为受害者的模式称为PLOM游戏。因此，心理游戏概念被引入本次面谈。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0026",
+        "source_result": "他为独立决定保留空间。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0027",
+        "source_result": "心理游戏概念被引入本次面谈。"
+      },
+      "beat_ids": [
+        "BEAT-0027"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0027"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0028",
+      "arc_id": "ARC-004",
+      "sequence": 28,
+      "goal": "使“蛤蟆获得预测和理解獾行为的框架。”在当前节拍中成立。",
+      "conflict": "蛤蟆说獾让他想到父亲。，但“蛤蟆获得预测和理解獾行为的框架。”尚未发生。",
+      "observable_action": "双方识别挑剔型父母状态。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆说獾让他想到父亲。双方识别挑剔型父母状态。因此，蛤蟆获得预测和理解獾行为的框架。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0027",
+        "source_result": "心理游戏概念被引入本次面谈。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0028",
+        "source_result": "蛤蟆获得预测和理解獾行为的框架。"
+      },
+      "beat_ids": [
+        "BEAT-0028"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0028"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0029",
+      "arc_id": "ARC-004",
+      "sequence": 29,
+      "goal": "使“蛤蟆识别自我谴责与自我惩罚。”在当前节拍中成立。",
+      "conflict": "蛤蟆以为自己从不批评别人。，但“蛤蟆识别自我谴责与自我惩罚。”尚未发生。",
+      "observable_action": "苍鹭追问他在审判谁。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0016"
+      ],
+      "narration": "蛤蟆以为自己从不批评别人。苍鹭追问他在审判谁。因此，蛤蟆识别自我谴责与自我惩罚。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0028",
+        "source_result": "蛤蟆获得预测和理解獾行为的框架。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0029",
+        "source_result": "蛤蟆识别自我谴责与自我惩罚。"
+      },
+      "beat_ids": [
+        "BEAT-0029"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0029"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0030",
+      "arc_id": "ARC-004",
+      "sequence": 30,
+      "goal": "使“停滞的生活重新出现主动活动。”在当前节拍中成立。",
+      "conflict": "他的精力和理性思考能力恢复。，但“停滞的生活重新出现主动活动。”尚未发生。",
+      "observable_action": "蛤蟆把旧赛艇划上河。",
+      "dialogue_block_ids": [],
+      "narration": "他的精力和理性思考能力恢复。蛤蟆把旧赛艇划上河。因此，停滞的生活重新出现主动活动。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0029",
+        "source_result": "蛤蟆识别自我谴责与自我惩罚。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0030",
+        "source_result": "停滞的生活重新出现主动活动。"
+      },
+      "beat_ids": [
+        "BEAT-0030"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0030"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0031",
+      "arc_id": "ARC-004",
+      "sequence": 31,
+      "goal": "使“蛤蟆保留校董职位。”在当前节拍中成立。",
+      "conflict": "蛤蟆考虑是否按獾要求辞职。，但“蛤蟆保留校董职位。”尚未发生。",
+      "observable_action": "蛤蟆给獾留便条，明确表示不会辞职。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0017"
+      ],
+      "narration": "蛤蟆考虑是否按獾要求辞职。蛤蟆给獾留便条，明确表示不会辞职。因此，蛤蟆保留校董职位。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0030",
+        "source_result": "停滞的生活重新出现主动活动。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0031",
+        "source_result": "蛤蟆保留校董职位。"
+      },
+      "beat_ids": [
+        "BEAT-0031"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0031"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0032",
+      "arc_id": "ARC-004",
+      "sequence": 32,
+      "goal": "使“蛤蟆的内在改变获得外部印证。”在当前节拍中成立。",
+      "conflict": "三位朋友午餐重聚。，但“蛤蟆的内在改变获得外部印证。”尚未发生。",
+      "observable_action": "朋友们在蛤蟆离开后讨论变化。",
+      "dialogue_block_ids": [],
+      "narration": "三位朋友午餐重聚。朋友们在蛤蟆离开后讨论变化。因此，蛤蟆的内在改变获得外部印证。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0031",
+        "source_result": "蛤蟆保留校董职位。"
+      },
+      "end_state": {
+        "narrative_position": "现实自主行动完成",
+        "toad_condition": "精力与理性思考恢复，变化获朋友观察",
+        "consulting_relationship": "咨询洞见已转化为拒绝辞职的行动",
+        "autonomy": "保留校董职位并自主作答",
+        "open_threads": [
+          "责任归属",
+          "人生经历整合"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0032"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0032"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0033",
+      "arc_id": "ARC-005",
+      "sequence": 33,
+      "goal": "使“成人状态成为新的行动框架。”在当前节拍中成立。",
+      "conflict": "他感到更有力量且不再被悲伤完全支配。，但“成人状态成为新的行动框架。”尚未发生。",
+      "observable_action": "蛤蟆推导出不同于父母和儿童的状态。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0018"
+      ],
+      "narration": "他感到更有力量且不再被悲伤完全支配。蛤蟆推导出不同于父母和儿童的状态。因此，成人状态成为新的行动框架。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "现实自主行动完成",
+        "toad_condition": "精力与理性思考恢复，变化获朋友观察",
+        "consulting_relationship": "咨询洞见已转化为拒绝辞职的行动",
+        "autonomy": "保留校董职位并自主作答",
+        "open_threads": [
+          "责任归属",
+          "人生经历整合"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0033",
+        "source_result": "成人状态成为新的行动框架。"
+      },
+      "beat_ids": [
+        "BEAT-0033"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0033"
+      ],
+      "bridge_atom_ids": [
+        "ATOM-ADP-0004"
+      ],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0034",
+      "arc_id": "ARC-005",
+      "sequence": 34,
+      "goal": "使“责任被提出为改变处境的前提。”在当前节拍中成立。",
+      "conflict": "蛤蟆把不快乐归因于朋友和父母。，但“责任被提出为改变处境的前提。”尚未发生。",
+      "observable_action": "苍鹭把他带到选择的十字路口。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0019"
+      ],
+      "narration": "蛤蟆把不快乐归因于朋友和父母。苍鹭把他带到选择的十字路口。因此，责任被提出为改变处境的前提。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0033",
+        "source_result": "成人状态成为新的行动框架。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0034",
+        "source_result": "责任被提出为改变处境的前提。"
+      },
+      "beat_ids": [
+        "BEAT-0034"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0034"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0035",
+      "arc_id": "ARC-005",
+      "sequence": 35,
+      "goal": "使“下一阶段的自我整合由蛤蟆设定议题。”在当前节拍中成立。",
+      "conflict": "苍鹭承认尚不了解其全部经历。，但“下一阶段的自我整合由蛤蟆设定议题。”尚未发生。",
+      "observable_action": "蛤蟆主动请求一次完整叙述。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0020"
+      ],
+      "narration": "苍鹭承认尚不了解其全部经历。蛤蟆主动请求一次完整叙述。因此，下一阶段的自我整合由蛤蟆设定议题。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0034",
+        "source_result": "责任被提出为改变处境的前提。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0035",
+        "source_result": "下一阶段的自我整合由蛤蟆设定议题。"
+      },
+      "beat_ids": [
+        "BEAT-0035"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0035"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0036",
+      "arc_id": "ARC-005",
+      "sequence": 36,
+      "goal": "使“父子关系中的情感缺失被明确说出。”在当前节拍中成立。",
+      "conflict": "蛤蟆讲述童年与父亲的关系。，但“父子关系中的情感缺失被明确说出。”尚未发生。",
+      "observable_action": "蛤蟆说自己渴望父亲的爱与关注，却从未得到。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0021"
+      ],
+      "narration": "蛤蟆讲述童年与父亲的关系。蛤蟆说自己渴望父亲的爱与关注，却从未得到。因此，父子关系中的情感缺失被明确说出。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0035",
+        "source_result": "下一阶段的自我整合由蛤蟆设定议题。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0036",
+        "source_result": "父子关系中的情感缺失被明确说出。"
+      },
+      "beat_ids": [
+        "BEAT-0036"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0036"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0037",
+      "arc_id": "ARC-005",
+      "sequence": 37,
+      "goal": "使“蛤蟆避开公开失败但保留羞耻秘密。”在当前节拍中成立。",
+      "conflict": "他在大学享受社交却荒废功课。，但“蛤蟆避开公开失败但保留羞耻秘密。”尚未发生。",
+      "observable_action": "学院安排论文替代考试。",
+      "dialogue_block_ids": [],
+      "narration": "他在大学享受社交却荒废功课。学院安排论文替代考试。因此，蛤蟆避开公开失败但保留羞耻秘密。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0036",
+        "source_result": "父子关系中的情感缺失被明确说出。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0037",
+        "source_result": "蛤蟆避开公开失败但保留羞耻秘密。"
+      },
+      "beat_ids": [
+        "BEAT-0037"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0037"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0038",
+      "arc_id": "ARC-005",
+      "sequence": 38,
+      "goal": "使“物质自主并未消除情感困境。”在当前节拍中成立。",
+      "conflict": "蛤蟆离开酿酒厂道路并短暂任教。，但“物质自主并未消除情感困境。”尚未发生。",
+      "observable_action": "父亲骤逝使他成为继承人。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆离开酿酒厂道路并短暂任教。父亲骤逝使他成为继承人。因此，物质自主并未消除情感困境。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0037",
+        "source_result": "蛤蟆避开公开失败但保留羞耻秘密。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0038",
+        "source_result": "物质自主并未消除情感困境。"
+      },
+      "beat_ids": [
+        "BEAT-0038"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0038"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0039",
+      "arc_id": "ARC-005",
+      "sequence": 39,
+      "goal": "使“重复的应对方式由蛤蟆本人概括。”在当前节拍中成立。",
+      "conflict": "悲哀和孤独反复回到蛤蟆生活中。，但“重复的应对方式由蛤蟆本人概括。”尚未发生。",
+      "observable_action": "蛤蟆说自己每次都会寻找擅长的事情以获得赞赏。",
+      "dialogue_block_ids": [],
+      "narration": "悲哀和孤独反复回到蛤蟆生活中。蛤蟆说自己每次都会寻找擅长的事情以获得赞赏。因此，重复的应对方式由蛤蟆本人概括。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0038",
+        "source_result": "物质自主并未消除情感困境。"
+      },
+      "end_state": {
+        "narrative_position": "完整人生叙述结束",
+        "toad_condition": "能够说出情感缺失、羞耻与求赞赏的循环",
+        "consulting_relationship": "蛤蟆主动设定叙述议题并完成讲述",
+        "autonomy": "成人状态与个人责任成为行动框架",
+        "open_threads": [
+          "人生脚本如何形成",
+          "重复机制如何打破"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0039"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0039"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0040",
+      "arc_id": "ARC-006",
+      "sequence": 40,
+      "goal": "使“他获得较客观的自我理解。”在当前节拍中成立。",
+      "conflict": "人生故事已被完整叙述。，但“他获得较客观的自我理解。”尚未发生。",
+      "observable_action": "蛤蟆反思事件之间的因果联系。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0022"
+      ],
+      "narration": "人生故事已被完整叙述。蛤蟆反思事件之间的因果联系。因此，他获得较客观的自我理解。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "完整人生叙述结束",
+        "toad_condition": "能够说出情感缺失、羞耻与求赞赏的循环",
+        "consulting_relationship": "蛤蟆主动设定叙述议题并完成讲述",
+        "autonomy": "成人状态与个人责任成为行动框架",
+        "open_threads": [
+          "人生脚本如何形成",
+          "重复机制如何打破"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0040",
+        "source_result": "他获得较客观的自我理解。"
+      },
+      "beat_ids": [
+        "BEAT-0040"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0040"
+      ],
+      "bridge_atom_ids": [
+        "ATOM-ADP-0005"
+      ],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0041",
+      "arc_id": "ARC-006",
+      "sequence": 41,
+      "goal": "使“人生坐标框架被引入。”在当前节拍中成立。",
+      "conflict": "蛤蟆追问人生剧本从何而来。，但“人生坐标框架被引入。”尚未发生。",
+      "observable_action": "苍鹭列出四种“我好/不好、你也好/不好”的人生坐标。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆追问人生剧本从何而来。苍鹭列出四种“我好/不好、你也好/不好”的人生坐标。因此，人生坐标框架被引入。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0040",
+        "source_result": "他获得较客观的自我理解。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0041",
+        "source_result": "人生坐标框架被引入。"
+      },
+      "beat_ids": [
+        "BEAT-0041"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0041"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0042",
+      "arc_id": "ARC-006",
+      "sequence": 42,
+      "goal": "使“人生剧本获得可观察的重复机制。”在当前节拍中成立。",
+      "conflict": "蛤蟆不理解早年坐标如何影响未来。，但“人生剧本获得可观察的重复机制。”尚未发生。",
+      "observable_action": "双方讨论必然后果与隐藏动机。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0023"
+      ],
+      "narration": "蛤蟆不理解早年坐标如何影响未来。双方讨论必然后果与隐藏动机。因此，人生剧本获得可观察的重复机制。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0041",
+        "source_result": "人生坐标框架被引入。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0042",
+        "source_result": "人生剧本获得可观察的重复机制。"
+      },
+      "beat_ids": [
+        "BEAT-0042"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0042"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0043",
+      "arc_id": "ARC-006",
+      "sequence": 43,
+      "goal": "使“他理解自怜模式的危险。”在当前节拍中成立。",
+      "conflict": "苍鹭逐一解释人生坐标对应的游戏。，但“他理解自怜模式的危险。”尚未发生。",
+      "observable_action": "蛤蟆把PLOM与自身抑郁联系起来。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0024"
+      ],
+      "narration": "苍鹭逐一解释人生坐标对应的游戏。蛤蟆把PLOM与自身抑郁联系起来。因此，他理解自怜模式的危险。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0042",
+        "source_result": "人生剧本获得可观察的重复机制。"
+      },
+      "end_state": {
+        "narrative_position": "人生脚本框架已建立",
+        "toad_condition": "能把PLOM、自怜与抑郁联系起来",
+        "consulting_relationship": "蛤蟆能主动质询咨询解释",
+        "autonomy": "已具备对旧脚本发起挑战的认知条件",
+        "open_threads": [
+          "能否直接表达愤怒",
+          "咨询关系能否转向独立"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0043"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0043"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0044",
+      "arc_id": "ARC-007",
+      "sequence": 44,
+      "goal": "使“他在愤怒中保持控制并说出真实立场。”在当前节拍中成立。",
+      "conflict": "他感觉苍鹭总要他承认失败。，但“他在愤怒中保持控制并说出真实立场。”尚未发生。",
+      "observable_action": "蛤蟆停止顺从并正面对峙。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0025"
+      ],
+      "narration": "他感觉苍鹭总要他承认失败。蛤蟆停止顺从并正面对峙。因此，他在愤怒中保持控制并说出真实立场。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "人生脚本框架已建立",
+        "toad_condition": "能把PLOM、自怜与抑郁联系起来",
+        "consulting_relationship": "蛤蟆能主动质询咨询解释",
+        "autonomy": "已具备对旧脚本发起挑战的认知条件",
+        "open_threads": [
+          "能否直接表达愤怒",
+          "咨询关系能否转向独立"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0044",
+        "source_result": "他在愤怒中保持控制并说出真实立场。"
+      },
+      "beat_ids": [
+        "BEAT-0044"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0044"
+      ],
+      "bridge_atom_ids": [
+        "ATOM-ADP-0006"
+      ],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0045",
+      "arc_id": "ARC-007",
+      "sequence": 45,
+      "goal": "使“咨询以新关系进入收束阶段。”在当前节拍中成立。",
+      "conflict": "对峙改变了双方关系。，但“咨询以新关系进入收束阶段。”尚未发生。",
+      "observable_action": "蛤蟆澄清自己不求谅解。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0026"
+      ],
+      "narration": "对峙改变了双方关系。蛤蟆澄清自己不求谅解。因此，咨询以新关系进入收束阶段。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0044",
+        "source_result": "他在愤怒中保持控制并说出真实立场。"
+      },
+      "end_state": {
+        "narrative_position": "获批高潮后",
+        "toad_condition": "在愤怒中保持控制并坚持真实立场",
+        "consulting_relationship": "对峙后转为不求谅解的新关系",
+        "autonomy": "蛤蟆已宣示个人主权",
+        "open_threads": [
+          "康复指标确认",
+          "咨询如何收束",
+          "未来生活选择"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0045"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0045"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0046",
+      "arc_id": "ARC-008",
+      "sequence": 46,
+      "goal": "使“生活从被动恢复转向未来行动。”在当前节拍中成立。",
+      "conflict": "情绪和活动逐步改善。，但“生活从被动恢复转向未来行动。”尚未发生。",
+      "observable_action": "他会晤熟人和银行家并形成创业计划。",
+      "dialogue_block_ids": [],
+      "narration": "情绪和活动逐步改善。他会晤熟人和银行家并形成创业计划。因此，生活从被动恢复转向未来行动。",
+      "sound": "NONE",
+      "start_state": {
+        "narrative_position": "获批高潮后",
+        "toad_condition": "在愤怒中保持控制并坚持真实立场",
+        "consulting_relationship": "对峙后转为不求谅解的新关系",
+        "autonomy": "蛤蟆已宣示个人主权",
+        "open_threads": [
+          "康复指标确认",
+          "咨询如何收束",
+          "未来生活选择"
+        ]
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0046",
+        "source_result": "生活从被动恢复转向未来行动。"
+      },
+      "beat_ids": [
+        "BEAT-0046"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0046"
+      ],
+      "bridge_atom_ids": [
+        "ATOM-ADP-0007"
+      ],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0047",
+      "arc_id": "ARC-008",
+      "sequence": 47,
+      "goal": "使“本原子只记录当前自杀念头状态。”在当前节拍中成立。",
+      "conflict": "最后一次面谈中，苍鹭询问自杀念头。，但“本原子只记录当前自杀念头状态。”尚未发生。",
+      "observable_action": "蛤蟆明确回答自己完全没有自杀念头。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0027"
+      ],
+      "narration": "最后一次面谈中，苍鹭询问自杀念头。蛤蟆明确回答自己完全没有自杀念头。因此，本原子只记录当前自杀念头状态。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0046",
+        "source_result": "生活从被动恢复转向未来行动。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0047",
+        "source_result": "本原子只记录当前自杀念头状态。"
+      },
+      "beat_ids": [
+        "BEAT-0047"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0047"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0048",
+      "arc_id": "ARC-008",
+      "sequence": 48,
+      "goal": "使“自我接纳与他人接纳成为行动方向。”在当前节拍中成立。",
+      "conflict": "他已能独立评价苍鹭的观点。，但“自我接纳与他人接纳成为行动方向。”尚未发生。",
+      "observable_action": "蛤蟆作出面向终生的态度承诺。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0028"
+      ],
+      "narration": "他已能独立评价苍鹭的观点。蛤蟆作出面向终生的态度承诺。因此，自我接纳与他人接纳成为行动方向。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0047",
+        "source_result": "本原子只记录当前自杀念头状态。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0048",
+        "source_result": "自我接纳与他人接纳成为行动方向。"
+      },
+      "beat_ids": [
+        "BEAT-0048"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0048"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0049",
+      "arc_id": "ARC-008",
+      "sequence": 49,
+      "goal": "使“该解释作为苍鹭的咨询判断被记录。”在当前节拍中成立。",
+      "conflict": "双方回顾上一次对峙。，但“该解释作为苍鹭的咨询判断被记录。”尚未发生。",
+      "observable_action": "苍鹭把蛤蟆对自己的愤怒解释为对父亲情感的移情。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0029"
+      ],
+      "narration": "双方回顾上一次对峙。苍鹭把蛤蟆对自己的愤怒解释为对父亲情感的移情。因此，该解释作为苍鹭的咨询判断被记录。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0048",
+        "source_result": "自我接纳与他人接纳成为行动方向。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0049",
+        "source_result": "该解释作为苍鹭的咨询判断被记录。"
+      },
+      "beat_ids": [
+        "BEAT-0049"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0049"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0050",
+      "arc_id": "ARC-008",
+      "sequence": 50,
+      "goal": "使“睡眠恢复作为独立康复指标被记录。”在当前节拍中成立。",
+      "conflict": "最后一次面谈中，蛤蟆回顾身体状态。，但“睡眠恢复作为独立康复指标被记录。”尚未发生。",
+      "observable_action": "蛤蟆报告睡眠已经恢复正常。",
+      "dialogue_block_ids": [],
+      "narration": "最后一次面谈中，蛤蟆回顾身体状态。蛤蟆报告睡眠已经恢复正常。因此，睡眠恢复作为独立康复指标被记录。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0049",
+        "source_result": "该解释作为苍鹭的咨询判断被记录。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0050",
+        "source_result": "睡眠恢复作为独立康复指标被记录。"
+      },
+      "beat_ids": [
+        "BEAT-0050"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0054"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0051",
+      "arc_id": "ARC-008",
+      "sequence": 51,
+      "goal": "使“食欲恢复作为独立康复指标被记录。”在当前节拍中成立。",
+      "conflict": "最后一次面谈中，蛤蟆回顾身体状态。，但“食欲恢复作为独立康复指标被记录。”尚未发生。",
+      "observable_action": "蛤蟆报告食欲已经恢复。",
+      "dialogue_block_ids": [],
+      "narration": "最后一次面谈中，蛤蟆回顾身体状态。蛤蟆报告食欲已经恢复。因此，食欲恢复作为独立康复指标被记录。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0050",
+        "source_result": "睡眠恢复作为独立康复指标被记录。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0051",
+        "source_result": "食欲恢复作为独立康复指标被记录。"
+      },
+      "beat_ids": [
+        "BEAT-0051"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0055"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0052",
+      "arc_id": "ARC-008",
+      "sequence": 52,
+      "goal": "使“精力恢复作为独立康复指标被记录。”在当前节拍中成立。",
+      "conflict": "蛤蟆比较过去与当前的状态。，但“精力恢复作为独立康复指标被记录。”尚未发生。",
+      "observable_action": "蛤蟆报告自己的体力和心力都更充沛。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆比较过去与当前的状态。蛤蟆报告自己的体力和心力都更充沛。因此，精力恢复作为独立康复指标被记录。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0051",
+        "source_result": "食欲恢复作为独立康复指标被记录。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0052",
+        "source_result": "精力恢复作为独立康复指标被记录。"
+      },
+      "beat_ids": [
+        "BEAT-0052"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0056"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0053",
+      "arc_id": "ARC-008",
+      "sequence": 53,
+      "goal": "使“九分评分作为独立状态指标被记录。”在当前节拍中成立。",
+      "conflict": "苍鹭请蛤蟆再次使用情绪温度计。，但“九分评分作为独立状态指标被记录。”尚未发生。",
+      "observable_action": "蛤蟆把当天情绪评为九分。",
+      "dialogue_block_ids": [],
+      "narration": "苍鹭请蛤蟆再次使用情绪温度计。蛤蟆把当天情绪评为九分。因此，九分评分作为独立状态指标被记录。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0052",
+        "source_result": "精力恢复作为独立康复指标被记录。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0053",
+        "source_result": "九分评分作为独立状态指标被记录。"
+      },
+      "beat_ids": [
+        "BEAT-0053"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0057"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0054",
+      "arc_id": "ARC-008",
+      "sequence": 54,
+      "goal": "使“四人共同进入计划分享场景。”在当前节拍中成立。",
+      "conflict": "康复午宴上，四位朋友谈到未来。，但“四人共同进入计划分享场景。”尚未发生。",
+      "observable_action": "叙述者说明鼹鼠、河鼠、獾和蛤蟆每个人都有计划。",
+      "dialogue_block_ids": [],
+      "narration": "康复午宴上，四位朋友谈到未来。叙述者说明鼹鼠、河鼠、獾和蛤蟆每个人都有计划。因此，四人共同进入计划分享场景。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0053",
+        "source_result": "九分评分作为独立状态指标被记录。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0054",
+        "source_result": "四人共同进入计划分享场景。"
+      },
+      "beat_ids": [
+        "BEAT-0054"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0050"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0055",
+      "arc_id": "ARC-008",
+      "sequence": 55,
+      "goal": "使“蛤蟆的职业计划被朋友们知晓。”在当前节拍中成立。",
+      "conflict": "轮到蛤蟆分享未来计划。，但“蛤蟆的职业计划被朋友们知晓。”尚未发生。",
+      "observable_action": "蛤蟆宣布自己已经开始一份房地产工作。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0030"
+      ],
+      "narration": "轮到蛤蟆分享未来计划。蛤蟆宣布自己已经开始一份房地产工作。因此，蛤蟆的职业计划被朋友们知晓。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0054",
+        "source_result": "四人共同进入计划分享场景。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0055",
+        "source_result": "蛤蟆的职业计划被朋友们知晓。"
+      },
+      "beat_ids": [
+        "BEAT-0055"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0051"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0056",
+      "arc_id": "ARC-008",
+      "sequence": 56,
+      "goal": "使“本原子只记录出售事实，不附加心理解释。”在当前节拍中成立。",
+      "conflict": "朋友们询问蛤蟆是否继续住在庄园。，但“本原子只记录出售事实，不附加心理解释。”尚未发生。",
+      "observable_action": "蛤蟆直接说明自己已卖掉蛤蟆庄园。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0031"
+      ],
+      "narration": "朋友们询问蛤蟆是否继续住在庄园。蛤蟆直接说明自己已卖掉蛤蟆庄园。因此，本原子只记录出售事实，不附加心理解释。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0055",
+        "source_result": "蛤蟆的职业计划被朋友们知晓。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0056",
+        "source_result": "本原子只记录出售事实，不附加心理解释。"
+      },
+      "beat_ids": [
+        "BEAT-0056"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0052"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0057",
+      "arc_id": "ARC-008",
+      "sequence": 57,
+      "goal": "使“表演活动成为其明确的新计划。”在当前节拍中成立。",
+      "conflict": "蛤蟆担心新生活失去刺激。，但“表演活动成为其明确的新计划。”尚未发生。",
+      "observable_action": "蛤蟆宣布加入本地业余戏剧社。",
+      "dialogue_block_ids": [
+        "DIALOGUE-0032"
+      ],
+      "narration": "蛤蟆担心新生活失去刺激。蛤蟆宣布加入本地业余戏剧社。因此，表演活动成为其明确的新计划。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0056",
+        "source_result": "本原子只记录出售事实，不附加心理解释。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0057",
+        "source_result": "表演活动成为其明确的新计划。"
+      },
+      "beat_ids": [
+        "BEAT-0057"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0053"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0058",
+      "arc_id": "ARC-008",
+      "sequence": 58,
+      "goal": "使“该解释与出售事实分离，不把推断伪装成直接叙述。”在当前节拍中成立。",
+      "conflict": "蛤蟆已出售维护成本高昂的庄园，并购买更易管理的新居。，但“该解释与出售事实分离，不把推断伪装成直接叙述。”尚未发生。",
+      "observable_action": "这些并置选择表明蛤蟆主动降低家族庄园对当前生活的支配。",
+      "dialogue_block_ids": [],
+      "narration": "蛤蟆已出售维护成本高昂的庄园，并购买更易管理的新居。这些并置选择表明蛤蟆主动降低家族庄园对当前生活的支配。因此，该解释与出售事实分离，不把推断伪装成直接叙述。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0057",
+        "source_result": "表演活动成为其明确的新计划。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0058",
+        "source_result": "该解释与出售事实分离，不把推断伪装成直接叙述。"
+      },
+      "beat_ids": [
+        "BEAT-0058"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0058"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_inferred"
+    },
+    {
+      "scene_id": "SCENE-0059",
+      "arc_id": "ARC-008",
+      "sequence": 59,
+      "goal": "使“鼹鼠的餐厅计划被朋友们知晓。”在当前节拍中成立。",
+      "conflict": "鼹鼠先分享未来计划。，但“鼹鼠的餐厅计划被朋友们知晓。”尚未发生。",
+      "observable_action": "鼹鼠宣布回老家并把鼹鼠幽居改成餐厅。",
+      "dialogue_block_ids": [],
+      "narration": "鼹鼠先分享未来计划。鼹鼠宣布回老家并把鼹鼠幽居改成餐厅。因此，鼹鼠的餐厅计划被朋友们知晓。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0058",
+        "source_result": "该解释与出售事实分离，不把推断伪装成直接叙述。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0059",
+        "source_result": "鼹鼠的餐厅计划被朋友们知晓。"
+      },
+      "beat_ids": [
+        "BEAT-0059"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0059"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0060",
+      "arc_id": "ARC-008",
+      "sequence": 60,
+      "goal": "使“河鼠的迁居与工作计划被朋友们知晓。”在当前节拍中成立。",
+      "conflict": "轮到河鼠分享未来计划。，但“河鼠的迁居与工作计划被朋友们知晓。”尚未发生。",
+      "observable_action": "河鼠宣布离开河岸，到南部海边小镇管理老朋友的书店。",
+      "dialogue_block_ids": [],
+      "narration": "轮到河鼠分享未来计划。河鼠宣布离开河岸，到南部海边小镇管理老朋友的书店。因此，河鼠的迁居与工作计划被朋友们知晓。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0059",
+        "source_result": "鼹鼠的餐厅计划被朋友们知晓。"
+      },
+      "end_state": {
+        "after_beat_id": "BEAT-0060",
+        "source_result": "河鼠的迁居与工作计划被朋友们知晓。"
+      },
+      "beat_ids": [
+        "BEAT-0060"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0060"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    },
+    {
+      "scene_id": "SCENE-0061",
+      "arc_id": "ARC-008",
+      "sequence": 61,
+      "goal": "使“獾的参选计划被朋友们知晓。”在当前节拍中成立。",
+      "conflict": "轮到獾分享未来计划。，但“獾的参选计划被朋友们知晓。”尚未发生。",
+      "observable_action": "獾宣布自己被推选为下一届选举的议会候选人。",
+      "dialogue_block_ids": [],
+      "narration": "轮到獾分享未来计划。獾宣布自己被推选为下一届选举的议会候选人。因此，獾的参选计划被朋友们知晓。",
+      "sound": "NONE",
+      "start_state": {
+        "after_beat_id": "BEAT-0060",
+        "source_result": "河鼠的迁居与工作计划被朋友们知晓。"
+      },
+      "end_state": {
+        "narrative_position": "全书结尾",
+        "toad_condition": "当下无自杀念头，睡眠、食欲和精力恢复，情绪自评九分",
+        "consulting_relationship": "咨询完成并回认对峙为成长转折",
+        "autonomy": "通过工作、居所与表演计划独立行动",
+        "open_threads": [
+          "未来仍需持续实践；不推断永久治愈"
+        ]
+      },
+      "beat_ids": [
+        "BEAT-0061"
+      ],
+      "source_atom_ids": [
+        "ATOM-SRC-0061"
+      ],
+      "bridge_atom_ids": [],
+      "classification": "source_direct"
+    }
+  ]
+}

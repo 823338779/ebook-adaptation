@@ -1,0 +1,47 @@
+{
+  "arc_id": "ARC-008",
+  "sequence": 8,
+  "status": "candidate_ready",
+  "source_atom_ids": [
+    "ATOM-SRC-0046",
+    "ATOM-SRC-0047",
+    "ATOM-SRC-0048",
+    "ATOM-SRC-0049",
+    "ATOM-SRC-0054",
+    "ATOM-SRC-0055",
+    "ATOM-SRC-0056",
+    "ATOM-SRC-0057",
+    "ATOM-SRC-0050",
+    "ATOM-SRC-0051",
+    "ATOM-SRC-0052",
+    "ATOM-SRC-0053",
+    "ATOM-SRC-0058",
+    "ATOM-SRC-0059",
+    "ATOM-SRC-0060",
+    "ATOM-SRC-0061"
+  ],
+  "chapter_ids": [
+    "CH-0019",
+    "CH-0020"
+  ],
+  "previous_arc_id": "ARC-007",
+  "next_arc_id": null,
+  "story_understanding_approval": {
+    "path": "02-story-understanding/story-understanding-review.md",
+    "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156",
+    "step": 2,
+    "review_item": "story_understanding",
+    "decision_id": "DEC-V3-006"
+  },
+  "artifacts": {
+    "story_foundation_sha256": "2d339a37cd6957b6ada5cb143a628171b62b465d0b459baea5b333ff12302b59",
+    "beats_sha256": "afa286773aa6e8e5e9e6207299fe1beb155b935a51668752027c9725fd9c0a42",
+    "continuity_sha256": "3a6a450b23aca4defa61849a27cc998a3f8c17d9b9d75776f2eb90b7a915087e"
+  },
+  "validation": {
+    "source_order_preserved": true,
+    "source_atom_ownership_unique": true,
+    "bridge_claims_closed": true,
+    "adjacent_state_exact": true
+  }
+}

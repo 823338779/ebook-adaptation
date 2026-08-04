@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import hashlib
 import re
+import struct
+import zlib
 from pathlib import Path
 
 
@@ -23,6 +25,24 @@ def read_json(path: Path) -> object:
 def write_markdown(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+    return path
+
+
+def write_png(path: Path, width: int = 1280, height: int = 720) -> Path:
+    """Write a small valid RGB PNG without external test dependencies."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    def chunk(kind: bytes, payload: bytes) -> bytes:
+        body = kind + payload
+        return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body))
+
+    rows = b"".join(b"\x00" + b"\x80\x80\x80" * width for _ in range(height))
+    path.write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(rows, 1))
+        + chunk(b"IEND", b"")
+    )
     return path
 
 
@@ -586,37 +606,83 @@ def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
     )
     state["steps"]["step_04"]["status"] = "approved"
 
-    if approved:
-        entity_sections = (
-            "## 全局画面风格\n\n写实二维动画；低饱和冷蓝雨夜，暖黄车站灯光作为线索强调。\n\n"
-            "## 候选与取舍\n\n保留主角、车站与无署名信；普通背景人群不建立稳定实体。\n\n"
-            "## 角色\n\n### CHAR-001\n\n- 名称：主角\n- 类型：角色\n- 描述：深色短发，深灰风衣，神情警觉\n- 出现场景：SCENE-0001\n\n"
-            "## 地点\n\n### LOC-001\n\n- 名称：旧车站\n- 类型：地点\n- 描述：雨夜月台，暖黄顶灯，湿润地面\n- 出现场景：SCENE-0001\n\n"
-            "## 道具\n\n### PROP-001\n\n- 名称：无署名信\n- 类型：道具\n- 描述：略微受潮的米白信封，没有署名\n- 出现场景：SCENE-0001\n\n"
-            "## 服装\n\n主角的深灰风衣并入 CHAR-001 的连续性描述，不另建实体。\n\n"
-            "## 来源与推断\n\n信件与车站来自原文；发型、风衣颜色和灯光为可视化推断，依据是雨夜悬疑氛围。\n\n"
-            "## 场景出现\n\nSCENE-0001：CHAR-001、LOC-001、PROP-001 同时出现。\n\n"
-            "## 连续性规则\n\nCHAR-001 的发型与风衣、LOC-001 的灯光、PROP-001 的受潮状态跨节点保持一致。\n"
+    refs = {
+        "character": "CHAR-001" if approved else "PROV-CHAR-001",
+        "location": "LOC-001" if approved else "PROV-LOC-001",
+        "prop": "PROP-001" if approved else "PROV-PROP-001",
+    }
+    role_specs = {
+        "character": ("turnaround", "expressions"),
+        "location": (
+            "master_ultrawide",
+            "reverse_ultrawide",
+            "left_oblique",
+            "right_oblique",
+        ),
+        "prop": ("turnaround",),
+    }
+    reference_images = []
+    paths_by_ref: dict[str, list[str]] = {entity_ref: [] for entity_ref in refs.values()}
+    for kind, roles in role_specs.items():
+        entity_ref = refs[kind]
+        for role in roles:
+            image = write_png(
+                root / f"05-entity-bible/reference-images/{entity_ref}/{role}.png"
+            )
+            relative = image.relative_to(root).as_posix()
+            paths_by_ref[entity_ref].append(relative)
+            reference_images.append(
+                {
+                    "entity_ref": entity_ref,
+                    "kind": kind,
+                    "role": role,
+                    "path": relative,
+                    "sha256": sha256_file(image),
+                    "width": 1280,
+                    "height": 720,
+                }
+            )
+
+    def entity_card(entity_ref: str, name: str, kind: str, description: str) -> str:
+        images = "；".join(paths_by_ref[entity_ref])
+        return (
+            f"### {entity_ref}\n\n"
+            f"- 名称：{name}\n"
+            f"- 类型：{kind}\n"
+            f"- 描述：{description}\n"
+            "- 出现场景：SCENE-0001\n"
+            f"- 参考图提示词：严格依据本卡生成{name}，保持材质、比例、身份和连续性。\n"
+            "- 参考图负面约束：不得新增身份特征、故事事实、文字、水印或遮挡。\n"
+            "- 参考图规格：PNG，横向 1280×720。\n"
+            f"- 参考图版式：{('全身正侧背转面表与 8–12 种表情表' if kind == '角色' else '无遮挡多视角或转面表')}。\n"
+            f"- 参考图：{images}\n"
+            "- 参考图验收标准：身份稳定、结构完整、视角齐全、无遮挡、尺寸正确。\n\n"
         )
-    else:
-        entity_sections = (
-            "## 全局画面风格\n\n建议写实二维动画、低饱和冷蓝雨夜。\n\n"
-            "## 候选与取舍\n\n### PROV-CHAR-001\n\n- 候选：主角\n- 建议：保留\n\n"
-            "## 角色\n\n主角候选卡待审核，不分配稳定 ID。\n\n"
-            "## 地点\n\n旧车站候选卡待审核。\n\n"
-            "## 道具\n\n无署名信候选卡待审核。\n\n"
-            "## 服装\n\n主角风衣候选描述待审核。\n\n"
-            "## 来源与推断\n\n原文细节与可视化推断已分别标记。\n\n"
-            "## 场景出现\n\n候选均来自 SCENE-0001。\n\n"
-            "## 连续性规则\n\n获批后锁定外观与出现关系。\n"
-        )
+
+    entity_sections = (
+        "## 全局画面风格\n\n写实世界比例的羊毛毡纤维动画；低饱和冷蓝雨夜，暖黄车站灯光强调线索。\n\n"
+        "## 候选与取舍\n\n保留主角、旧车站与无署名信；普通背景人群不建立实体。\n\n"
+        "## 角色\n\n"
+        + entity_card(refs["character"], "主角", "角色", "深色短发，深灰风衣，神情警觉")
+        + "## 地点\n\n"
+        + entity_card(refs["location"], "旧车站", "地点", "雨夜月台，暖黄顶灯，湿润地面")
+        + "## 道具\n\n"
+        + entity_card(refs["prop"], "无署名信", "道具", "略微受潮的米白信封，没有署名")
+        + "## 服装\n\n主角风衣并入角色连续性描述，不另建实体。\n\n"
+        + "## 来源与推断\n\n信件与车站来自原文；发型、风衣颜色、材质和灯光是可撤销的可视化推断。\n\n"
+        + "## 场景出现\n\nSCENE-0001：主角、旧车站、无署名信同时出现。\n\n"
+        + "## 连续性规则\n\n三项实体的身份、结构、材质、颜色与磨损状态跨节点保持一致。\n"
+    )
     bible = write_markdown(
         root / "05-entity-bible/entity-bible.md",
         "# 全局实体圣经 ENTITY-v1\n\n" + entity_sections,
     )
+    review_lines = "\n".join(f"- `{item['path']}`" for item in reference_images)
     review = write_markdown(
         root / "reviews/entity-bible-review.md",
-        "# 实体圣经审核\n\n请审核全局画面风格、角色、地点、道具与场景出现关系。\n",
+        "# 实体圣经审核\n\n请同时审核最小视觉卡、提示词和以下 720P 候选参考图：\n\n"
+        + review_lines
+        + "\n",
     )
     index = {
         "screenplay_approval": {
@@ -632,8 +698,9 @@ def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
             "path": review.relative_to(root).as_posix(),
             "sha256": sha256_file(review),
         },
+        "reference_images": reference_images,
         "phase": "approved" if approved else "needs_review",
-        "entity_ids": ["CHAR-001", "LOC-001", "PROP-001"] if approved else [],
+        "entity_ids": list(refs.values()) if approved else [],
     }
     write_json(internal / "indices/step-05.json", index)
     entity_decision = {
@@ -646,19 +713,17 @@ def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
     state["current_step"] = 5
     state["steps"]["step_05"]["status"] = "approved" if approved else "needs_review"
     if approved:
+        approved_items = [
+            index["review"],
+            {"path": index["entity_bible"]["path"], "sha256": index["entity_bible"]["sha256"]},
+            *({"path": item["path"], "sha256": item["sha256"]} for item in reference_images),
+        ]
         state["approved_artifacts"].extend(
-            (
-                {**index["review"], "decision_id": entity_decision["decision_id"]},
-                {
-                    "path": index["entity_bible"]["path"],
-                    "sha256": index["entity_bible"]["sha256"],
-                    "decision_id": entity_decision["decision_id"],
-                },
-            )
+            {**item, "decision_id": entity_decision["decision_id"]}
+            for item in approved_items
         )
-        registry_path = internal / "entity-registry/entities.json"
         write_json(
-            registry_path,
+            internal / "entity-registry/entities.json",
             {
                 "entities": [
                     {
@@ -669,11 +734,7 @@ def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
                         "approved_sha256": sha256_file(bible),
                         "scene_ids": ["SCENE-0001"],
                     }
-                    for entity_id, kind in (
-                        ("CHAR-001", "character"),
-                        ("LOC-001", "location"),
-                        ("PROP-001", "prop"),
-                    )
+                    for kind, entity_id in refs.items()
                 ]
             },
         )
@@ -683,6 +744,10 @@ def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
     manifest["step_outputs"]["step_05"] = [
         {"step": 5, "path": bible.relative_to(root).as_posix(), "sha256": sha256_file(bible)},
         {"step": 5, "path": review.relative_to(root).as_posix(), "sha256": sha256_file(review)},
+        *(
+            {"step": 5, "path": item["path"], "sha256": item["sha256"]}
+            for item in reference_images
+        ),
     ]
     write_json(manifest_path, manifest)
 

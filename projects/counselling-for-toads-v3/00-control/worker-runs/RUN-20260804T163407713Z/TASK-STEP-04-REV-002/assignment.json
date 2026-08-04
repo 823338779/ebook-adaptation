@@ -1,0 +1,111 @@
+{
+  "run_id": "RUN-20260804T163407713Z",
+  "task_id": "TASK-STEP-04-REV-002",
+  "step": 4,
+  "revision": 2,
+  "worker": "ebook-adaptation-write-screenplay",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "revision_authorization": "User rejected DEC-V3-010 and selected maximum compliant revision without changing skill/validator; no screenplay approval exists.",
+  "inputs": [
+    {
+      "path": "project-config.json",
+      "sha256": "6a412bc0ec33d7872fefb45c04b2f11487a9d2f0bee3aa5b6d1a4a3a0fa6df3c"
+    },
+    {
+      "path": "workflow-state.json",
+      "sha256": "f45296ea70d4b9f394732d3585d2efe62ffadaf3ae4b4778c1664a47c4ae85ba"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "5d104c663304dc6a05347136d6d534ec27688dc9b7adbd06fa838e6ffb235df7"
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-010.json",
+      "sha256": "52e428aa164cae4cae0c38c1c15be93816ae61b0869711106a3d91fca72d5425"
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-011.json",
+      "sha256": "3b5eb5296bbf3b4141fde60619c47203e999e877993f9add420dfa168f85a305"
+    },
+    {
+      "path": "03-adaptation-design/data/arc-index.json",
+      "sha256": "50cd1970e0c6fe2dda3f83bf0d5e44d5ffcad3a99adf7c7b128c3568e1828b7e"
+    },
+    {
+      "path": "03-adaptation-design/data/relation-graph.json",
+      "sha256": "e994d6a356315f57d72f809b133ad9b0ae23107df94f80b7dba436f6b2ed191e"
+    },
+    {
+      "path": "04-screenplay/screenplay-review.md",
+      "sha256": "74030e9c874ee29b67b5bc73b7d36c46516013759c7a7f5f256dfd38d03d2efe",
+      "role": "rejected_unapproved_candidate_for_revision_only"
+    }
+  ],
+  "rejected_candidate_snapshot": "00-control/worker-runs/RUN-20260804T163407713Z/TASK-STEP-04-REV-002/rejected-revision-001-snapshot",
+  "upstream_approval_decision_id": "DEC-V3-006",
+  "revision_requirements": [
+    "Group consecutive beats into natural playable scenes when location, time, present characters, and continuous action permit. A scene may cover multiple ordered beat_ids/source_atom_ids.",
+    "Flattening scene beat_ids in scene order must exactly equal all 61 Step 3 beats; every source atom remains uniquely covered once.",
+    "Keep all 97 relation claims exactly once and remap each to an appropriate merged scene.",
+    "Rewrite GOAL/CONFLICT/ACTION field values as concise dramatic objectives, playable conflict, and observable action; remove audit phrases such as 本原子只记录/被记录/因此成立.",
+    "Use narration only for time jumps, scene transitions, or source-anchored internal states that cannot be visualized. Do not repeat visible action or dialogue.",
+    "Where validator requires the SOUND line, use NONE only as structural residue; otherwise include only narratively functional sound. Record this forced residue in review/audit.",
+    "Fix broken line wraps (including 5/6), Chinese/English punctuation, and typography.",
+    "Shorten overlong key dialogue by selecting smaller exact contiguous source excerpts inside the existing anchors; source_direct text must still equal excerpt exactly and preserve meaning. Do not paraphrase as source_direct.",
+    "Keep 8 arcs and exact arc continuity boundaries.",
+    "Do not add natural scene-title lines because current canonical validator would reject them; record this forced limitation as P0 evidence in review."
+  ],
+  "confirmed_configuration": {
+    "language": "zh-CN",
+    "narration_mode": "limited_third_person",
+    "dialogue_policy": "source-close key dialogue with exact shorter excerpts; no new information",
+    "validator_residue_accepted": [
+      "fixed GOAL/CONFLICT/ACTION/DIALOGUE/NARRATION/SOUND labels",
+      "SOUND: NONE where no narrative sound exists"
+    ]
+  },
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-write-screenplay"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\04-screenplay",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T163407713Z\\TASK-STEP-04-REV-002"
+  ],
+  "exclusive_scope": {
+    "revision": 2,
+    "arc_ids": [
+      "ARC-001",
+      "ARC-008"
+    ],
+    "existing_scene_ids": [
+      "SCENE-0001",
+      "SCENE-0061"
+    ],
+    "new_scene_ids": [
+      "SCENE-0062",
+      "SCENE-9999"
+    ],
+    "dialogue_ids": [
+      "DIALOGUE-0001",
+      "DIALOGUE-9999"
+    ],
+    "claim_ids": [
+      "CLAIM-000001",
+      "CLAIM-999999"
+    ]
+  },
+  "stable_id_policy": [
+    "Do not reuse a deleted scene ID for a different scene.",
+    "For retained merged scene semantics, keep the earliest constituent scene ID; retire other old IDs and list them in task audit.",
+    "Allocate any genuinely new scene after previous max SCENE-0061."
+  ],
+  "controller_gate_handshake": {
+    "phase_1": "Create complete revision 2 candidate and report review hash, new scene count, atom/beat/claim coverage, narration count, narrative SOUND count, forced SOUND:NONE count, retired scene IDs, and preflight errors.",
+    "phase_2": "Wait for controller to create unique pending DEC-V3-012 and set step_04=needs_review; then run official validator read-only and write validation/handoff only in task directory."
+  },
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 4",
+  "stop_condition": "Submit one new screenplay review candidate. Never self-approve, modify rejected snapshot, change skill/validator, or enter Step 5."
+}

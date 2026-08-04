@@ -1,0 +1,24 @@
+{
+  "arc_id": "ARC-007",
+  "start_state": {
+    "narrative_position": "人生脚本框架已建立",
+    "toad_condition": "能把PLOM、自怜与抑郁联系起来",
+    "consulting_relationship": "蛤蟆能主动质询咨询解释",
+    "autonomy": "已具备对旧脚本发起挑战的认知条件",
+    "open_threads": [
+      "能否直接表达愤怒",
+      "咨询关系能否转向独立"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "获批高潮后",
+    "toad_condition": "在愤怒中保持控制并坚持真实立场",
+    "consulting_relationship": "对峙后转为不求谅解的新关系",
+    "autonomy": "蛤蟆已宣示个人主权",
+    "open_threads": [
+      "康复指标确认",
+      "咨询如何收束",
+      "未来生活选择"
+    ]
+  }
+}

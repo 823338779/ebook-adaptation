@@ -1,0 +1,12 @@
+{
+  "decision_id": "DEC-V3-002",
+  "field": "source_scope.selected_source",
+  "value": {
+    "path": "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生\\蛤蟆先生去看心理医生 = Counselling for toads_ a psychological -- (英)罗伯特•戴博德.epub",
+    "sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456",
+    "size_bytes": 297031
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T15:40:16.495Z"
+}

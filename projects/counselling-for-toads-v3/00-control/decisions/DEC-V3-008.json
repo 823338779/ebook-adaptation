@@ -1,0 +1,12 @@
+{
+  "decision_id": "DEC-V3-008",
+  "field": "creative_brief.narration_mode",
+  "value": {
+    "mode": "limited_third_person",
+    "allowed_uses": ["场景过渡", "时间流逝", "原文已锚定的内在状态外化"],
+    "presentation_priority": "咨询对话与关键行动尽量由角色呈现"
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:22:18.479Z"
+}

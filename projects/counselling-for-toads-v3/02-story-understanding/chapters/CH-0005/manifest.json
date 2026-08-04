@@ -1,0 +1,41 @@
+{
+  "chapter_id": "CH-0005",
+  "status": "completed",
+  "revision": 3,
+  "source_manifest": {
+    "path": "01-source-preparation/chapters/CH-0005/manifest.json",
+    "sha256": "f3069a3d8e4c0df711d2ff81cd66999d169aa6104a7a5e89f73bdfd6dfd06958"
+  },
+  "source_region_outcomes": [
+    {
+      "segment_id": "SEG-00005",
+      "outcome": "atomized"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "02-story-understanding/chapters/CH-0005/chapter-analysis.md",
+      "sha256": "e4bd3868c4370abc24ee482df7b58ef9d4bf6030c476295244a6ab2b214c7a45"
+    },
+    {
+      "path": "02-story-understanding/chapters/CH-0005/facts.jsonl",
+      "sha256": "4e3b3a619c5286c1430f280ab90cfead1d01c7b1de0912da4e99f129440a0e36"
+    },
+    {
+      "path": "02-story-understanding/chapters/CH-0005/story-atoms.jsonl",
+      "sha256": "ec6f8cdad88f1ab4f7427d2931f936458acaf8bd2f0f44b3f5619ef3d327d2bb"
+    },
+    {
+      "path": "02-story-understanding/chapters/CH-0005/ambiguities.json",
+      "sha256": "6594c3170a4147f26440ca9c90d0d12d602d3b23b1356b714c51d217827ff703"
+    }
+  ],
+  "validation": {
+    "pass_a": "passed",
+    "pass_b": "passed",
+    "source_read_directly": true,
+    "whole_atom_audit": "passed",
+    "existing_atom_ids_preserved": true
+  },
+  "parent_aggregation_status": "included"
+}

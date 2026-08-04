@@ -1,0 +1,284 @@
+{
+  "run_id": "RUN-20260804T161253164Z",
+  "task_id": "TASK-STEP-03",
+  "step": 3,
+  "worker": "ebook-adaptation-design-story",
+  "status": "candidate_ready",
+  "completed_at": "2026-08-04T16:18:08.122340Z",
+  "upstream_approval": {
+    "decision_id": "DEC-V3-006",
+    "review_item": "story_understanding",
+    "revision": 3,
+    "artifact": {
+      "path": "02-story-understanding/story-understanding-review.md",
+      "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"
+    },
+    "freeze_manifest": {
+      "path": "02-story-understanding/data/story-understanding-freeze.json",
+      "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"
+    },
+    "climax_atom_id": "ATOM-SRC-0044"
+  },
+  "actual_inputs": [
+    {
+      "path": "project-config.json",
+      "assigned_sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96",
+      "actual_sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96",
+      "matches_assignment": true,
+      "controller_gate_mutation": false
+    },
+    {
+      "path": "workflow-state.json",
+      "assigned_sha256": "cb8ca8f562a9bde2cf7c1ebd05cc6420972a73b40b857504c2aab67edcd177a1",
+      "actual_sha256": "e0ba42bc59a7b0589b306f9aff194b4e5b644406ba61783c11fb07bc301512b4",
+      "matches_assignment": false,
+      "controller_gate_mutation": true
+    },
+    {
+      "path": "package-manifest.json",
+      "assigned_sha256": "008c88030a32b448b6fb04ba9912843349e897b68bea9a0cedf67af242c454ed",
+      "actual_sha256": "5b9f62084abf98f1699c03617a0af5715ecc43072e425cef14e81627c7d52498",
+      "matches_assignment": false,
+      "controller_gate_mutation": false
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-006.json",
+      "assigned_sha256": "af56a317b14e1db8a33c4b392bcb27fcf728f4cd2026e2f56dc8d731df6c3ae1",
+      "actual_sha256": "af56a317b14e1db8a33c4b392bcb27fcf728f4cd2026e2f56dc8d731df6c3ae1",
+      "matches_assignment": true,
+      "controller_gate_mutation": false
+    },
+    {
+      "path": "02-story-understanding/story-understanding-review.md",
+      "assigned_sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156",
+      "actual_sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156",
+      "matches_assignment": true,
+      "controller_gate_mutation": false
+    },
+    {
+      "path": "02-story-understanding/data/story-understanding-freeze.json",
+      "assigned_sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb",
+      "actual_sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb",
+      "matches_assignment": true,
+      "controller_gate_mutation": false
+    },
+    {
+      "path": "02-story-understanding/data/global-registers.json",
+      "assigned_sha256": "afcf0b312ddcc47faf2e3dfc4bb4a36b1a2314b9a371971552dd8ad60c0db4e7",
+      "actual_sha256": "afcf0b312ddcc47faf2e3dfc4bb4a36b1a2314b9a371971552dd8ad60c0db4e7",
+      "matches_assignment": true,
+      "controller_gate_mutation": false
+    },
+    {
+      "path": "02-story-understanding/data/claim-support-audit.jsonl",
+      "assigned_sha256": "9f4038c45b3ea0d05ebc6d0990da9c4267c4e47610e9fe8418d595fd6a12b58b",
+      "actual_sha256": "9f4038c45b3ea0d05ebc6d0990da9c4267c4e47610e9fe8418d595fd6a12b58b",
+      "matches_assignment": true,
+      "controller_gate_mutation": false
+    }
+  ],
+  "controller_gate_transition": {
+    "field": "workflow-state.json.steps.step_03.status",
+    "assigned_value": "in_progress",
+    "validated_value": "completed",
+    "owner": "controller",
+    "authorized_by": "assignment.controller_gate_handshake.phase_2"
+  },
+  "outputs": [
+    {
+      "path": "03-adaptation-design/adaptation-design-overview.md",
+      "sha256": "9ed16b3b687c59a8b8bc6652c3b9fba10efb0bedc753258e44fbe33c8676a0ce"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-001/beats.jsonl",
+      "sha256": "f8784ea31219cfb30cbd7b0e35775d3829d29e6c603a4545bc11aabd395e1db2"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-001/continuity.json",
+      "sha256": "898b88370a47407393e8b3935f751a91fff906afa5159c38d9cc0668e53c2ab3"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-001/manifest.json",
+      "sha256": "b3a11e99568d6b7dce662b048cf259eeff2a183a89b6038d61ca6ff57b084cee"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-001/story-foundation.md",
+      "sha256": "263770d147547cd8dfa1bc04ea98b3a9f52eeeb01c57c93822f05bf236cf05cd"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-002/beats.jsonl",
+      "sha256": "a4bd3fcc9b7aa044f230ccdd03b22b8ebef670f1abe7b722e0a65176a5bd3d05"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-002/continuity.json",
+      "sha256": "e6be36674a6c641a1eec4b3ff62e97bebb55265c00216cea8fa791cb9090c9b2"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-002/manifest.json",
+      "sha256": "e80d91465c8b4c51a7e2a7647f11d4263f7db16cc6f4e531f3bb401f86ce0d26"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-002/story-foundation.md",
+      "sha256": "3f5899b4cf24e3b6ede29f08f4c5834074089f4511add01a6946e82442398f68"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-003/beats.jsonl",
+      "sha256": "158416995866124defa2430242a80ea9dafb937cfdcc539dd876ef5e8be6e6d3"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-003/continuity.json",
+      "sha256": "b67d015be124bcab9373269e030b38560869ba2d74393e35600551559e2df156"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-003/manifest.json",
+      "sha256": "3403906fd4e28c3a4b65d84a2ee3cfb78e56603cd3938be4b47b3f35af95bfdb"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-003/story-foundation.md",
+      "sha256": "4936f9a033bf1701dd4ec39ce952136cd70be64ae63a4e42a094e235028f4176"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-004/beats.jsonl",
+      "sha256": "997b924ea7def6b9d42c410dda1109c6a043cf1f82a990dbe169a8bbd722f3f2"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-004/continuity.json",
+      "sha256": "8e0fc3632c3bb15126cdbe487b350321b8352297e1ae3f5d5661f97c6389f8db"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-004/manifest.json",
+      "sha256": "8692133465fa1e514c1349d93bd8ffd42f183c1711c7e83cd95de34c498c0968"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-004/story-foundation.md",
+      "sha256": "f04bcec0d4fde238a404720bf5e7c36c89f691b2e9ef5194619416823710ce16"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-005/beats.jsonl",
+      "sha256": "064f20a08f8edc166a365853dd2c98cdb49cfe2cad905a7c6d1d69eb0d3f8ed6"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-005/continuity.json",
+      "sha256": "272af1b9d1a978f34c48c6d2d810f5386b555eec5a528dcfedd566bb37b1ce43"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-005/manifest.json",
+      "sha256": "58977442ac2a4e0bc4d415421138ec04db81b2f338604ad52ffe00260648f1c0"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-005/story-foundation.md",
+      "sha256": "476539dd88e498ce2488affdb96ca4b77382b16f8a0f48fb323571bd8ded390e"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-006/beats.jsonl",
+      "sha256": "5c5aa70d77b74bd38c588cc854cde2d43f2f6cf06f8df932b2933a219c529d49"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-006/continuity.json",
+      "sha256": "95b3389c231ca9782ba36063ba20dda9c2fa8ce1f4447c844d8e0d186a7658dc"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-006/manifest.json",
+      "sha256": "53dd773f13c9040e682cbe9b7a6baf1909c5c6d91fa281072db226512624c691"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-006/story-foundation.md",
+      "sha256": "909a796e6654c718b6a830be01a8a7d481aed42a6019f046c04b27d60be4dc2d"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-007/beats.jsonl",
+      "sha256": "8920ce5258f488f1fe1848def3f61a1de7ea1039dcc569ff5ef57950ea98bcd4"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-007/continuity.json",
+      "sha256": "504197cbdff0602f3f3c8a9a854e38015141e733770bb5e4965a7fcded9645b4"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-007/manifest.json",
+      "sha256": "568a8a0de6d1fc33c7e6205c92a881a7ffc354ccb8a7041c30a11fc63ea7e94f"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-007/story-foundation.md",
+      "sha256": "61b5cf3e1ebb76684f21208739f01b7b6c5b0a96d51a48b4f9c88a7b4ddf66e4"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-008/beats.jsonl",
+      "sha256": "afa286773aa6e8e5e9e6207299fe1beb155b935a51668752027c9725fd9c0a42"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-008/continuity.json",
+      "sha256": "3a6a450b23aca4defa61849a27cc998a3f8c17d9b9d75776f2eb90b7a915087e"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-008/manifest.json",
+      "sha256": "597abda606010f7e9941d2f08a51a63c00f2f887b8107c46e8d8652ea0398b3a"
+    },
+    {
+      "path": "03-adaptation-design/arcs/ARC-008/story-foundation.md",
+      "sha256": "2d339a37cd6957b6ada5cb143a628171b62b465d0b459baea5b333ff12302b59"
+    },
+    {
+      "path": "03-adaptation-design/data/arc-index.json",
+      "sha256": "50cd1970e0c6fe2dda3f83bf0d5e44d5ffcad3a99adf7c7b128c3568e1828b7e"
+    },
+    {
+      "path": "03-adaptation-design/data/atom-dispositions.jsonl",
+      "sha256": "0c7b6f1ab3386e295a9d2f07118fc3bde814c67543bc0b77f5423401a05ed26a"
+    },
+    {
+      "path": "03-adaptation-design/data/bridge-claims.jsonl",
+      "sha256": "e77347d6c4be7d2f2c2dd2f9460246b99255254db1b402bbc7099e2fff7f5858"
+    },
+    {
+      "path": "03-adaptation-design/data/omission-register.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "03-adaptation-design/data/relation-graph.json",
+      "sha256": "e994d6a356315f57d72f809b133ad9b0ae23107df94f80b7dba436f6b2ed191e"
+    },
+    {
+      "path": "03-adaptation-design/data/source-to-beat-map.jsonl",
+      "sha256": "79e4f573f7a18c9c448ac5c3bea967766f5ece54d8874df45f89ac3e0a4910c3"
+    },
+    {
+      "path": "00-control/worker-runs/RUN-20260804T161253164Z/TASK-STEP-03/validation.json",
+      "sha256": "5d0e7c23683ada32cb787746205051edb78057f5517bbb7270d8808bab938e31"
+    }
+  ],
+  "aggregation": {
+    "source_atom_count": 61,
+    "source_atom_coverage": "61/61 unique",
+    "arc_count": 8,
+    "beat_count": 61,
+    "bridge_claim_count": 7,
+    "relation_count": 97,
+    "completed_shards": 8,
+    "failed_shards": 0,
+    "parent_aggregation_status": "completed",
+    "climax_atom_id": "ATOM-SRC-0044",
+    "climax_arc_id": "ARC-007"
+  },
+  "validation": {
+    "path": "00-control/worker-runs/RUN-20260804T161253164Z/TASK-STEP-03/validation.json",
+    "sha256": "5d0e7c23683ada32cb787746205051edb78057f5517bbb7270d8808bab938e31",
+    "command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 3",
+    "exit_code": 0,
+    "errors": [],
+    "warnings": []
+  },
+  "unresolved_issues": [],
+  "assumptions": [
+    "自然故事弧按人物状态与因果转折划分，不按平台时长均分。",
+    "61 个批准来源原子全部直接保留；没有 omitted、deferred 或 reorder。",
+    "七条桥接只连接相邻弧，不改变故事事实。",
+    "结尾只确认当下康复，不推断永久治愈。"
+  ],
+  "only_allowed_next_action": "Controller may verify this handoff and dispatch Step 4; Step 3 requires no user review decision.",
+  "scope_compliance": {
+    "created_step_3_review_decision": false,
+    "entered_step_4": false,
+    "modified_approved_step_2_artifacts": false,
+    "phase_2_modified_step_3_candidate": false
+  }
+}

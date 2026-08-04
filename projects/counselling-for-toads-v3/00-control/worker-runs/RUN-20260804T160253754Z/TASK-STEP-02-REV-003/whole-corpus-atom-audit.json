@@ -1,0 +1,844 @@
+{
+  "revision": 3,
+  "existing_atom_count": 53,
+  "new_atom_count": 8,
+  "total_atom_count": 61,
+  "existing_ids_preserved": true,
+  "new_ids": [
+    "ATOM-SRC-0054",
+    "ATOM-SRC-0055",
+    "ATOM-SRC-0056",
+    "ATOM-SRC-0057",
+    "ATOM-SRC-0058",
+    "ATOM-SRC-0059",
+    "ATOM-SRC-0060",
+    "ATOM-SRC-0061"
+  ],
+  "dimensions": [
+    "minimality",
+    "anchor_sufficiency",
+    "participant_completeness",
+    "classification_consistency"
+  ],
+  "rows": [
+    {
+      "atom_id": "ATOM-SRC-0001",
+      "chapter_id": "CH-0002",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0002",
+      "chapter_id": "CH-0002",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0003",
+      "chapter_id": "CH-0005",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0003"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0004",
+      "chapter_id": "CH-0005",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0005",
+      "chapter_id": "CH-0005",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0006",
+      "chapter_id": "CH-0006",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0007",
+      "chapter_id": "CH-0006",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0002",
+        "ACTOR-0004"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0008",
+      "chapter_id": "CH-0006",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0009",
+      "chapter_id": "CH-0007",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0010",
+      "chapter_id": "CH-0007",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0011",
+      "chapter_id": "CH-0007",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0012",
+      "chapter_id": "CH-0008",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0013",
+      "chapter_id": "CH-0008",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0014",
+      "chapter_id": "CH-0008",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0015",
+      "chapter_id": "CH-0009",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0016",
+      "chapter_id": "CH-0009",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0017",
+      "chapter_id": "CH-0009",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0018",
+      "chapter_id": "CH-0010",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0019",
+      "chapter_id": "CH-0010",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002",
+        "ACTOR-0006",
+        "ACTOR-0007"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0020",
+      "chapter_id": "CH-0010",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0021",
+      "chapter_id": "CH-0011",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0022",
+      "chapter_id": "CH-0011",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0023",
+      "chapter_id": "CH-0011",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0024",
+      "chapter_id": "CH-0012",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0025",
+      "chapter_id": "CH-0012",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0026",
+      "chapter_id": "CH-0012",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0027",
+      "chapter_id": "CH-0013",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0028",
+      "chapter_id": "CH-0013",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002",
+        "ACTOR-0005",
+        "ACTOR-0006"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0029",
+      "chapter_id": "CH-0013",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0030",
+      "chapter_id": "CH-0014",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0031",
+      "chapter_id": "CH-0014",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0032",
+      "chapter_id": "CH-0014",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0033",
+      "chapter_id": "CH-0015",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0034",
+      "chapter_id": "CH-0015",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0035",
+      "chapter_id": "CH-0015",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0036",
+      "chapter_id": "CH-0016",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002",
+        "ACTOR-0006",
+        "ACTOR-0007"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0037",
+      "chapter_id": "CH-0016",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0038",
+      "chapter_id": "CH-0016",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002",
+        "ACTOR-0006"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0039",
+      "chapter_id": "CH-0016",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0040",
+      "chapter_id": "CH-0017",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0041",
+      "chapter_id": "CH-0017",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0042",
+      "chapter_id": "CH-0017",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0043",
+      "chapter_id": "CH-0018",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0044",
+      "chapter_id": "CH-0018",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0045",
+      "chapter_id": "CH-0018",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0046",
+      "chapter_id": "CH-0019",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0047",
+      "chapter_id": "CH-0019",
+      "status": "passed_after_revision",
+      "minimality": "retained old ID for one minimal claim; separable claims allocated after 0053",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0048",
+      "chapter_id": "CH-0019",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0049",
+      "chapter_id": "CH-0019",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002",
+        "ACTOR-0006"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0054",
+      "chapter_id": "CH-0019",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "1 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "explicit narration/dialogue"
+    },
+    {
+      "atom_id": "ATOM-SRC-0055",
+      "chapter_id": "CH-0019",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "1 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "explicit narration/dialogue"
+    },
+    {
+      "atom_id": "ATOM-SRC-0056",
+      "chapter_id": "CH-0019",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "1 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "explicit narration/dialogue"
+    },
+    {
+      "atom_id": "ATOM-SRC-0057",
+      "chapter_id": "CH-0019",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "1 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "explicit narration/dialogue"
+    },
+    {
+      "atom_id": "ATOM-SRC-0050",
+      "chapter_id": "CH-0020",
+      "status": "passed_after_revision",
+      "minimality": "retained old ID for one minimal claim; separable claims allocated after 0053",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0051",
+      "chapter_id": "CH-0020",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0052",
+      "chapter_id": "CH-0020",
+      "status": "passed_after_revision",
+      "minimality": "retained old ID for one minimal claim; separable claims allocated after 0053",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0053",
+      "chapter_id": "CH-0020",
+      "status": "passed_after_revision",
+      "minimality": "single event/state/dialogue claim",
+      "anchor_sufficiency": "expanded to the exact containing source paragraph",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "claim is phrased as an explicit narration or speech event, not as an asserted universal psychological truth"
+    },
+    {
+      "atom_id": "ATOM-SRC-0058",
+      "chapter_id": "CH-0020",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "2 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_inferred",
+      "classification_basis": "limited interpretation separated from direct sale fact and supported by an explicit reasoning chain"
+    },
+    {
+      "atom_id": "ATOM-SRC-0059",
+      "chapter_id": "CH-0020",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "1 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "explicit narration/dialogue"
+    },
+    {
+      "atom_id": "ATOM-SRC-0060",
+      "chapter_id": "CH-0020",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "2 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "explicit narration/dialogue"
+    },
+    {
+      "atom_id": "ATOM-SRC-0061",
+      "chapter_id": "CH-0020",
+      "status": "new_split_or_companion_claim",
+      "minimality": "single event/state/inference",
+      "anchor_sufficiency": "1 exact source anchor(s)",
+      "participant_actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "classification": "source_direct",
+      "classification_basis": "explicit narration/dialogue"
+    }
+  ]
+}

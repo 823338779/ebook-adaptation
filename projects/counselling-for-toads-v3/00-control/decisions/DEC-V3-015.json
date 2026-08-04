@@ -1,0 +1,14 @@
+{
+  "decision_id": "DEC-V3-015",
+  "field": "visual_brief.realism_level",
+  "value": {
+    "level": "moderately_stylized_performance_realism",
+    "anatomy": "可辨识的动物头部与体态",
+    "anthropomorphism": ["拟人服装", "拟人站姿", "拟人手部动作"],
+    "proportion": "不过度 Q 版",
+    "performance": "表情与肢体克制细腻"
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:43:06.074Z"
+}

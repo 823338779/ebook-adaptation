@@ -1,0 +1,10 @@
+{
+  "decision_id": "DEC-V3-022",
+  "review_item": "video_task_package",
+  "status": "pending",
+  "artifact": {"path":"06-video-task-package/video-package-review.md","sha256":"3c08efd27e677f20b6ab70774f5b4c088a072020c439f9ede60a8ea2deab4a87"},
+  "candidate_created_at": "2026-08-04T17:09:37.072Z",
+  "validation_status": "blocked_validation_failure",
+  "validation_evidence": {"path":"00-control/worker-runs/RUN-20260804T170017930Z/TASK-STEP-06/validation.json","sha256":"5926324f2b44a6a82ba759959dbbac1aed49247002548946a91582910577b136","errors":262,"warnings":0},
+  "note": "Pending candidate binding only; not user approval. Do not approve while official validation fails."
+}

@@ -1,0 +1,15 @@
+{
+  "decision_id": "DEC-V3-014",
+  "field": "visual_brief.art_style",
+  "value": {
+    "style": "british_countryside_watercolor_colored_pencil",
+    "surface": "柔和纸张纹理",
+    "linework": "克制彩铅轮廓",
+    "palette": "低饱和自然色",
+    "emotional_color_arc": "低落期偏冷灰，恢复逐步回暖",
+    "constraint": "不用夸张特效代替心理表演"
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:42:36.218Z"
+}

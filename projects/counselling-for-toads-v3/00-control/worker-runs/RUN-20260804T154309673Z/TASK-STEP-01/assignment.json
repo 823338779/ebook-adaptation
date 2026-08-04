@@ -1,0 +1,55 @@
+{
+  "run_id": "RUN-20260804T154309673Z",
+  "task_id": "TASK-STEP-01",
+  "step": 1,
+  "worker": "ebook-adaptation-prepare-source",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "inputs": [
+    {"path": "project-config.json", "sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96"},
+    {"path": "workflow-state.json", "sha256": "069bc6bf772162b3a4e953bfb56e02f2861889752f7e68a7ee151939896600cf"},
+    {"path": "package-manifest.json", "sha256": "eac175fa30ce2e32d3a4fa38b99958aac4ed1d2d1df065c20c23a920a446f0cb"},
+    {"path": "00-control/decisions/DEC-V3-002.json", "sha256": "427ebc413e8d1e28e91b9f771783065ef01cad70862d5262a47bd931817973ae"},
+    {
+      "path": "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生\\蛤蟆先生去看心理医生 = Counselling for toads_ a psychological -- (英)罗伯特•戴博德.epub",
+      "sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456"
+    }
+  ],
+  "upstream_approval_decision_id": null,
+  "confirmed_configuration": {
+    "adaptation_scope": "whole_book",
+    "source_identity": {
+      "path": "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生\\蛤蟆先生去看心理医生 = Counselling for toads_ a psychological -- (英)罗伯特•戴博德.epub",
+      "sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456",
+      "size_bytes": 297031
+    }
+  },
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-prepare-source"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\01-source-preparation",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T154309673Z\\TASK-STEP-01"
+  ],
+  "exclusive_scope": {
+    "source_id_range": ["SRC-001", "SRC-001"],
+    "chapter_id_range": ["CH-0001", "CH-9999"],
+    "segment_id_range": ["SEG-00001", "SEG-99999"]
+  },
+  "expected_artifacts": [
+    "01-source-preparation/cache/SRC-001-utf8.txt",
+    "01-source-preparation/book-index.json",
+    "01-source-preparation/source-preparation-report.md",
+    "01-source-preparation/chapters/CH-*/source.txt",
+    "01-source-preparation/chapters/CH-*/structure.json",
+    "01-source-preparation/chapters/CH-*/segments.jsonl",
+    "01-source-preparation/chapters/CH-*/manifest.json",
+    "00-control/worker-runs/RUN-20260804T154309673Z/TASK-STEP-01/handoff.json",
+    "00-control/worker-runs/RUN-20260804T154309673Z/TASK-STEP-01/validation.json"
+  ],
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 1",
+  "stop_condition": "完成 Step 1 候选产物与可重复验证后返回 candidate_ready；不得开始故事理解、修改根控制文件、写批准记录或自我推进 Step 2。"
+}

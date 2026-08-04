@@ -1,6 +1,6 @@
 # layout v4 产物布局
 
-公开目录只包含供用户阅读、审核或执行的 Markdown/TXT。每个章节主文档必须自包含该阶段全部局部语义。
+公开目录默认只包含供用户阅读、审核或执行的 Markdown/TXT；唯一例外是 Step 5 的 720P PNG 候选实体参考图。每个章节主文档必须自包含该阶段全部局部语义。
 
 ```text
 <adaptation-package>/
@@ -16,13 +16,15 @@
 │   └── chapters/CH-*/chapter-story.md
 ├── 03-foundation/chapters/CH-*/chapter-foundation.md
 ├── 04-screenplay/chapters/CH-*/chapter-screenplay.md
-├── 05-entity-bible/entity-bible.md
+├── 05-entity-bible/
+│   ├── entity-bible.md
+│   └── reference-images/<entity-ref>/*.png
 └── 06-video-package/
     ├── chapters/CH-*/chapter-storyboard.md
     └── nodes/NODE-*/video-node-task.md
 ```
 
-规范公开路径为：`01-source/chapters/CH-*/chapter-source.md`、`02-story/chapters/CH-*/chapter-story.md`、`03-foundation/chapters/CH-*/chapter-foundation.md`、`04-screenplay/chapters/CH-*/chapter-screenplay.md`、`05-entity-bible/entity-bible.md`、`06-video-package/chapters/CH-*/chapter-storyboard.md` 和 `06-video-package/nodes/NODE-*/video-node-task.md`。
+规范公开路径为：`01-source/chapters/CH-*/chapter-source.md`、`02-story/chapters/CH-*/chapter-story.md`、`03-foundation/chapters/CH-*/chapter-foundation.md`、`04-screenplay/chapters/CH-*/chapter-screenplay.md`、`05-entity-bible/entity-bible.md`、`05-entity-bible/reference-images/<entity-ref>/*.png`、`06-video-package/chapters/CH-*/chapter-storyboard.md` 和 `06-video-package/nodes/NODE-*/video-node-task.md`。
 
 `chapter-foundation.md` 把本章故事弧位置、原文事实、故事原子、改编取舍、节拍、连续底稿、风险和前后交接写在一起。`video-node-task.md` 展开执行该节点所需的实体、风格、动作、对白、声音、首尾状态、相邻交接和降级方案。
 

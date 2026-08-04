@@ -1,0 +1,110 @@
+{
+  "run_id": "RUN-20260804T160253754Z",
+  "task_id": "TASK-STEP-02-REV-003",
+  "step": 2,
+  "revision": 3,
+  "worker": "ebook-adaptation-understand-story",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "revision_authorization": "User explicitly rejected DEC-V3-005 and required revision; no story_understanding approval exists.",
+  "inputs": [
+    {
+      "path": "project-config.json",
+      "sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96"
+    },
+    {
+      "path": "workflow-state.json",
+      "sha256": "1051d4b69cd0e6097623181565004973d48ee0da0647735244302da30b43ac34"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "c804aea816ac2f26d68933e7361436c7f326a1b3baae9b6d2eac517bb9ba8fe1"
+    },
+    {
+      "path": "01-source-preparation/book-index.json",
+      "sha256": "4aecb9f2079cd3fb923fcc13cc3dbd7c6cf3564c5ac1c968cfc616864dfdc788"
+    },
+    {
+      "path": "01-source-preparation/cache/SRC-001-utf8.txt",
+      "sha256": "cfbb53ed97bb5a7baa90a2bdeaa6d334dcbc6d7e5f74e9a1d6600cf921d3d60b"
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-005.json",
+      "sha256": "beb2c8656345763196b65201e83f5f4797d1936756bb5df9babcaa79b949c2bf"
+    },
+    {
+      "path": "00-control/worker-runs/RUN-20260804T155854047Z/TASK-STEP-02-REV-002/handoff.json",
+      "sha256": "7386c7628f5f0b074c7524c0e767b5839cf140ce3dba62a6aa036f6f44f526ea"
+    },
+    {
+      "path": "00-control/worker-runs/RUN-20260804T155854047Z/TASK-STEP-02-REV-002/validation.json",
+      "sha256": "8930905ca70b54210a86f190035d86eb6cf3465f83496cad0392fc0b44f9f9a5"
+    }
+  ],
+  "rejected_candidate_snapshot": "00-control/worker-runs/RUN-20260804T160253754Z/TASK-STEP-02-REV-003/rejected-revision-002-snapshot",
+  "user_required_revisions": [
+    {
+      "target": "ATOM-SRC-0047",
+      "requirement": "拆分睡眠、食欲、精力、九分、自杀念头等可独立核验声明，或补足精确多锚点；保持每原子最小因果性。"
+    },
+    {
+      "target": "ATOM-SRC-0050",
+      "requirement": "修正四人依次分享计划场景的 participant_actor_ids，并审计全部 atoms 的参与者完整性。"
+    },
+    {
+      "target": "ATOM-SRC-0052",
+      "requirement": "把直接事实与解释性推断分开，审计全部 facts/atoms 的 source_direct/source_inferred 分类、推理链与锚点。"
+    },
+    {
+      "target": "ALL_STORY_ATOMS",
+      "requirement": "把抽查视为系统性信号，对 revision 2 的 53 个原子逐一做最小性、锚点充分性、参与者完整性、证据分类一致性复核；记录审计结果。"
+    }
+  ],
+  "stable_id_policy": [
+    "Existing IDs must not be renumbered or reused.",
+    "If an atom is split, retain its old ID for one semantically continuous minimal claim and allocate new IDs after the prior maximum ATOM-SRC-0053 for additional claims.",
+    "Update every dependent timeline/thread/climax/audit/manifest reference after splits."
+  ],
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-understand-story"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\02-story-understanding",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T160253754Z\\TASK-STEP-02-REV-003"
+  ],
+  "exclusive_scope": {
+    "revision": 3,
+    "chapter_ids": [
+      "CH-0001",
+      "CH-0021"
+    ],
+    "existing_atom_ids": [
+      "ATOM-SRC-0001",
+      "ATOM-SRC-0053"
+    ],
+    "new_atom_ids": [
+      "ATOM-SRC-0054",
+      "ATOM-SRC-9999"
+    ],
+    "fact_ids": [
+      "FACT-000001",
+      "FACT-999999"
+    ],
+    "relationship_ids": [
+      "REL-000001",
+      "REL-999999"
+    ],
+    "actor_ids": [
+      "ACTOR-0001",
+      "ACTOR-9999"
+    ]
+  },
+  "controller_gate_handshake": {
+    "phase_1": "Create complete revision 3 and freeze it last; after freeze make 02 read-only and report review/freeze hashes, climax_atom_id, atom count, and whole-corpus audit summary.",
+    "phase_2": "Wait for controller to create unique pending DEC-V3-006 and set step_02 needs_review; then run official validator read-only and write validation.json/handoff.json in the task directory."
+  },
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 2",
+  "stop_condition": "Return only a new candidate for story_understanding review. Never approve, modify the rejected snapshot, or enter Step 3."
+}

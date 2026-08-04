@@ -1,0 +1,22 @@
+{
+  "decision_id": "DEC-V3-016",
+  "review_item": "entity_bible",
+  "status": "approved",
+  "artifact": {"path": "05-entity-bible/entity-bible-review.md", "sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d"},
+  "candidate_artifacts": [
+    {"path": "05-entity-bible/entity-bible.md", "sha256": "183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1"},
+    {"path": "05-entity-bible/data/provisional-entity-cards.jsonl", "sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51"}
+  ],
+  "candidate_created_at": "2026-08-04T16:51:50.740Z",
+  "approved_at": "2026-08-04T16:55:06.633Z",
+  "resolution": {
+    "outcome": "approved",
+    "approved_artifacts": [
+      {"step":5,"review_item":"entity_bible","path":"05-entity-bible/entity-bible-review.md","sha256":"06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d","decision_id":"DEC-V3-016"},
+      {"step":5,"review_item":"entity_bible","path":"05-entity-bible/data/provisional-entity-cards.jsonl","sha256":"5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51","decision_id":"DEC-V3-016"},
+      {"step":5,"review_item":"entity_bible","path":"05-entity-bible/entity-bible.md","sha256":"183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1","decision_id":"DEC-V3-016"}
+    ],
+    "review_note": "母亲无需建立独立视觉卡；父亲仅限记忆形象。"
+  },
+  "note": "User approved the exact review, bible, and provisional-card hashes before stable ID assignment."
+}

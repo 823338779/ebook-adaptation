@@ -1,0 +1,168 @@
+{
+  "run_id": "RUN-20260804T164432534Z",
+  "task_id": "TASK-STEP-05",
+  "step": 5,
+  "worker": "ebook-adaptation-build-entity-bible",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "inputs": [
+    {
+      "path": "project-config.json",
+      "sha256": "fb700d48a605beaba961090a3d6181f24a69ab5d20963f1fd3832303fab01d18"
+    },
+    {
+      "path": "workflow-state.json",
+      "sha256": "52ce8ea49ddf4911b23631e61694a3bfa260734e7f4adca72fd6d95e9933f437"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "f36f36b6fc21fa0034787f82d6a596dc18aaf1747f38ca0ff60dd0716a734ab4"
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-012.json",
+      "sha256": "353bbe0bb2c6e48b0831bf399a3d810948a575f2d1920123af9331e58e34f1eb"
+    },
+    {
+      "path": "04-screenplay/screenplay-review.md",
+      "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70"
+    },
+    {
+      "path": "04-screenplay/data/screenplay-review.json",
+      "sha256": "6ea39784b166f85b5fff1bc27eef53a0a8d2ecfd6ccfbd9bda0d2a7d6819974a"
+    },
+    {
+      "path": "04-screenplay/data/scene-index.json",
+      "sha256": "a07b1838f8ef38f25b4e1dedebf3d0057dee1a3ee9767e663ac3649e7d003242"
+    },
+    {
+      "path": "04-screenplay/data/dialogue-blocks.jsonl",
+      "sha256": "d1d413b353e61f9406076b0aad25412cc172525c9a2383bc5698e3fda03d7836"
+    },
+    {
+      "path": "04-screenplay/data/semantic-action-claims.jsonl",
+      "sha256": "830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2"
+    }
+  ],
+  "screenplay_arc_manifests": [
+    {
+      "arc_id": "ARC-001",
+      "path": "04-screenplay/arcs/ARC-001/manifest.json",
+      "sha256": "e676a6802f17a25da3f55fa11ff71a6e3a5336c3ba8d13d186e7ea8b541dfc77"
+    },
+    {
+      "arc_id": "ARC-002",
+      "path": "04-screenplay/arcs/ARC-002/manifest.json",
+      "sha256": "e765bd531a8c46a5848e7c4b02c98251bbc283de9e9e06ec72cfd0a36ac081c7"
+    },
+    {
+      "arc_id": "ARC-003",
+      "path": "04-screenplay/arcs/ARC-003/manifest.json",
+      "sha256": "d5157cd5f4587f4605de2caf4eb64e25d73235bc96bd733cd9f1b5e72b381bda"
+    },
+    {
+      "arc_id": "ARC-004",
+      "path": "04-screenplay/arcs/ARC-004/manifest.json",
+      "sha256": "a5f6ffb5b4c4ebf2b8ce0abc20c0c11eec63dd8dc463f80cb5fbd4a62de14d0d"
+    },
+    {
+      "arc_id": "ARC-005",
+      "path": "04-screenplay/arcs/ARC-005/manifest.json",
+      "sha256": "7fecdf02436b0cbb509fd780f5a8e5387afdfb5f7dc40a8b0940cb41fd8f8e80"
+    },
+    {
+      "arc_id": "ARC-006",
+      "path": "04-screenplay/arcs/ARC-006/manifest.json",
+      "sha256": "910dcce4a1bdcd7f31129f0ad8c0e1b9d8e40810413b7c686686207e8b60a235"
+    },
+    {
+      "arc_id": "ARC-007",
+      "path": "04-screenplay/arcs/ARC-007/manifest.json",
+      "sha256": "23e9c75abb06522d1e79077c629c05fb9dc0362d18d85c6d161dc672785e245c"
+    },
+    {
+      "arc_id": "ARC-008",
+      "path": "04-screenplay/arcs/ARC-008/manifest.json",
+      "sha256": "ec6253ba31a6b3a1fcfc77734144c8b67b51b99fe49b1db1ad8f6adc8185a7aa"
+    }
+  ],
+  "upstream_approval_decision_id": "DEC-V3-012",
+  "confirmed_configuration": {
+    "visual_medium": {
+      "medium": "2d_picture_book_animation",
+      "technique": [
+        "分层插画",
+        "有限角色动画",
+        "镜头内动作"
+      ],
+      "intent": [
+        "保留动物角色寓言感",
+        "表现咨询与内心变化",
+        "优先长线一致性"
+      ]
+    },
+    "art_style": {
+      "style": "british_countryside_watercolor_colored_pencil",
+      "surface": "柔和纸张纹理",
+      "linework": "克制彩铅轮廓",
+      "palette": "低饱和自然色",
+      "emotional_color_arc": "低落期偏冷灰，恢复逐步回暖",
+      "constraint": "不用夸张特效代替心理表演"
+    },
+    "realism_level": {
+      "level": "moderately_stylized_performance_realism",
+      "anatomy": "可辨识的动物头部与体态",
+      "anthropomorphism": [
+        "拟人服装",
+        "拟人站姿",
+        "拟人手部动作"
+      ],
+      "proportion": "不过度 Q 版",
+      "performance": "表情与肢体克制细腻"
+    }
+  },
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-build-entity-bible"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\05-entity-bible",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T164432534Z\\TASK-STEP-05"
+  ],
+  "exclusive_scope": {
+    "scene_ids": "all 23 approved screenplay scenes",
+    "candidate_ids": [
+      "CAND-0001",
+      "CAND-9999"
+    ],
+    "provisional_ids": [
+      "PROV-0001",
+      "PROV-9999"
+    ],
+    "stable_entity_ids": "FORBIDDEN_BEFORE_APPROVAL"
+  },
+  "expected_artifacts": [
+    "05-entity-bible/entity-bible.md",
+    "05-entity-bible/entity-bible-review.md",
+    "05-entity-bible/data/scene-noun-inventory.jsonl",
+    "05-entity-bible/data/entity-candidates.jsonl",
+    "05-entity-bible/data/provisional-entity-cards.jsonl",
+    "05-entity-bible/data/entity-bible-review.json",
+    "00-control/worker-runs/RUN-20260804T164432534Z/TASK-STEP-05/validation.json",
+    "00-control/worker-runs/RUN-20260804T164432534Z/TASK-STEP-05/handoff.json"
+  ],
+  "forbidden_before_approval": [
+    "05-entity-bible/data/entity-registry.json",
+    "05-entity-bible/data/scene-entity-backfill.jsonl",
+    "CHAR-*",
+    "LOC-*",
+    "PROP-*",
+    "COSTUME-*"
+  ],
+  "controller_gate_handshake": {
+    "phase_1": "Create complete candidate inventory, ledger, provisional cards, entity bible and review; report review/bible/cards hashes, candidate/selected counts by kind, inference counts, and confirm no stable registry/backfill.",
+    "phase_2": "After controller creates unique pending DEC-V3-016 and sets step_05=needs_review, run official validator read-only and write task validation/handoff."
+  },
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 5",
+  "stop_condition": "Stop at entity_bible review. Never create stable IDs/registry/backfill, self-approve, or enter Step 6."
+}

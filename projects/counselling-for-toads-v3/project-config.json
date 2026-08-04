@@ -1,0 +1,137 @@
+{
+  "project_id": "counselling-for-toads-v3",
+  "layout_version": 3,
+  "project": {
+    "package_root": {
+      "value": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_00",
+      "question": "改编包保存到哪个目录？",
+      "updated_at": "2026-08-04T15:38:50.942Z"
+    }
+  },
+  "source_scope": {
+    "selected_source": {
+      "value": {
+        "path": "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生\\蛤蟆先生去看心理医生 = Counselling for toads_ a psychological -- (英)罗伯特•戴博德.epub",
+        "sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456",
+        "size_bytes": 297031
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_00",
+      "question": "本次使用哪一个原文版本？",
+      "updated_at": "2026-08-04T15:40:16.495Z"
+    },
+    "adaptation_scope": {
+      "value": {
+        "scope": "whole_book",
+        "coverage": "完整处理全部章节",
+        "aggregation": "按自然故事弧拆成连续短视频节点"
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_00",
+      "question": "本次改编覆盖整本、指定章节，还是指定故事线？",
+      "updated_at": "2026-08-04T15:41:19.478Z"
+    },
+    "adaptation_mode": {
+      "value": {
+        "mode": "source_locked_limited_adaptation",
+        "must_trace": ["事实", "因果", "人物关系", "关键对白与动作", "结局"],
+        "allowed": ["压缩重复叙述", "重排不改变因果的邻近信息", "显式 approved_bridge 的必要过渡"],
+        "forbidden": ["新增诊断", "新增经历", "新增动机", "新增事件结果"]
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_00",
+      "question": "采用严格忠于原著，还是允许经批准的有限改编？",
+      "updated_at": "2026-08-04T15:42:01.615Z"
+    }
+  },
+  "creative_brief": {
+    "language": {
+      "value": {"primary": "zh-CN", "dialogue": "自然简体中文", "narration": "自然简体中文", "on_screen_text": "自然简体中文", "terminology": "心理学术语保持准确"},
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_04",
+      "question": "剧本和成片使用什么语言？",
+      "updated_at": "2026-08-04T16:21:51.306Z"
+    },
+    "narration_mode": {
+      "value": {
+        "mode": "limited_third_person",
+        "allowed_uses": ["场景过渡", "时间流逝", "原文已锚定的内在状态外化"],
+        "presentation_priority": "咨询对话与关键行动尽量由角色呈现"
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_04",
+      "question": "旁白采用第一人称、第三人称，还是无旁白？",
+      "updated_at": "2026-08-04T16:22:18.479Z"
+    },
+    "dialogue_policy": {
+      "value": {
+        "mode": "source_close_key_dialogue_with_conversational_compression",
+        "source_close": ["咨询转折", "关系冲突", "核心心理学表述"],
+        "compression_allowed": ["重复解释", "寒暄"],
+        "constraints": ["保留原意", "关键对白绑定原文锚点", "压缩不得新增信息"]
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_04",
+      "question": "对白偏原著保留、口语化改写，还是尽量少对白？",
+      "updated_at": "2026-08-04T16:23:46.353Z"
+    }
+  },
+  "visual_brief": {
+    "visual_medium": {
+      "value": {
+        "medium": "2d_picture_book_animation",
+        "technique": ["分层插画", "有限角色动画", "镜头内动作"],
+        "intent": ["保留动物角色寓言感", "表现咨询与内心变化", "优先长线一致性"]
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_05",
+      "question": "采用二维动画、三维动画、真人写实、绘本动态或其他视觉媒介？",
+      "updated_at": "2026-08-04T16:41:54.079Z"
+    },
+    "art_style": {
+      "value": {
+        "style": "british_countryside_watercolor_colored_pencil",
+        "surface": "柔和纸张纹理",
+        "linework": "克制彩铅轮廓",
+        "palette": "低饱和自然色",
+        "emotional_color_arc": "低落期偏冷灰，恢复逐步回暖",
+        "constraint": "不用夸张特效代替心理表演"
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_05",
+      "question": "希望采用什么画风？",
+      "updated_at": "2026-08-04T16:42:36.218Z"
+    },
+    "realism_level": {
+      "value": {
+        "level": "moderately_stylized_performance_realism",
+        "anatomy": "可辨识的动物头部与体态",
+        "anthropomorphism": ["拟人服装", "拟人站姿", "拟人手部动作"],
+        "proportion": "不过度 Q 版",
+        "performance": "表情与肢体克制细腻"
+      },
+      "status": "confirmed",
+      "basis": "user_supplied",
+      "required_by": "step_05",
+      "question": "写实与风格化程度如何？",
+      "updated_at": "2026-08-04T16:43:06.074Z"
+    },
+    "aspect_ratio": {"value": "9:16", "status": "confirmed", "basis": "user_supplied", "required_by": "step_06", "question": "视频画幅是什么？", "updated_at": "2026-08-04T16:57:40.909Z", "implementation_note": "优先抖音全屏消费；通过分层构图、景别变化与字幕安全区处理横向空间。"},
+    "resolution": {"value": "1080x1920", "status": "confirmed", "basis": "user_supplied", "required_by": "step_06", "question": "目标分辨率是什么？", "updated_at": "2026-08-04T16:58:11.807Z", "delivery_role": "final_vertical_master"}
+  },
+  "release_brief": {"platforms": {"value": ["抖音"], "status": "confirmed", "basis": "user_supplied", "required_by": "step_06", "question": "主要发布平台是什么？", "updated_at": "2026-08-04T16:57:07.149Z"}},
+  "production_brief": {"generation_method": {"value": "Seedance 2.0 首帧驱动图生视频", "status": "confirmed", "basis": "user_supplied", "required_by": "step_06", "question": "使用哪个 AI 视频平台或生成方式？", "updated_at": "2026-08-04T16:58:39.182Z", "implementation_constraints": ["每节点使用获批实体卡与静态首帧锁定角色和场景", "只生成获批动作范围内的有限表演与镜头运动"]}},
+  "episode_brief": {"duration_preference": {"value": {"target_seconds": 8, "policy": "soft_preference", "hard_maximum": null}, "status": "confirmed", "basis": "user_supplied", "required_by": "step_06", "question": "每个视频节点希望多长？", "updated_at": "2026-08-04T16:59:05.228Z", "constraints": ["只影响相邻镜头分组", "不得删对白", "不得压缩动作", "不得改变场景结果"]}},
+  "intake_history": []
+}

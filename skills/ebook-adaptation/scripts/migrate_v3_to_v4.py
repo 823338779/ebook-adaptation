@@ -1076,6 +1076,7 @@ def _build_entity_bible(
         "screenplay_approval": {**screenplay_index["review"], "decision_id": "DEC-SCREENPLAY"},
         "entity_bible": bible_ref,
         "review": review_ref,
+        "reference_images": [],
         "phase": "approved" if approved else "needs_review",
         "entity_ids": entity_ids,
     }

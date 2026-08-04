@@ -1,0 +1,143 @@
+{
+  "project_id": "counselling-for-toads-v3",
+  "layout_version": 3,
+  "current_step": 6,
+  "steps": {
+    "step_00": {"status": "completed"},
+    "step_01": {"status": "completed", "artifact_manifest": "01-source-preparation/book-index.json"},
+    "step_02": {"status": "approved", "review_item": "story_understanding", "revision": 3, "artifact_manifest": "02-story-understanding/data/story-understanding-freeze.json", "approval_decision_id": "DEC-V3-006"},
+    "step_03": {"status": "completed", "artifact_manifest": "03-adaptation-design/data/arc-index.json"},
+    "step_04": {"status": "approved", "review_item": "screenplay", "revision": 2, "artifact_manifest": "04-screenplay/data/screenplay-review.json", "approval_decision_id": "DEC-V3-012"},
+    "step_05": {"status": "approved", "review_item": "entity_bible", "artifact_manifest": "05-entity-bible/data/entity-bible-review.json", "approval_decision_id": "DEC-V3-016"},
+    "step_06": {"status": "blocked", "review_item": "video_task_package", "worker_run": "00-control/worker-runs/RUN-20260804T170017930Z/TASK-STEP-06/assignment.json", "artifact_manifest": "06-video-task-package/data/video-package-review.json", "validation_evidence": "00-control/worker-runs/RUN-20260804T170017930Z/TASK-STEP-06/validation.json", "handoff": "00-control/worker-runs/RUN-20260804T170017930Z/TASK-STEP-06/handoff.json", "blocker": "official_validator_failed_262_errors"}
+  },
+  "approved_artifacts": [
+    {
+      "review_item": "story_understanding",
+      "decision_id": "DEC-V3-006",
+      "path": "02-story-understanding/story-understanding-review.md",
+      "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156",
+      "freeze_manifest": {
+        "path": "02-story-understanding/data/story-understanding-freeze.json",
+        "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"
+      },
+      "approved_at": "2026-08-04T16:11:54.207Z"
+    },
+    {
+      "step": 4,
+      "review_item": "screenplay",
+      "decision_id": "DEC-V3-012",
+      "path": "04-screenplay/screenplay-review.md",
+      "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70"
+    },
+    {"step":5,"review_item":"entity_bible","path":"05-entity-bible/entity-bible-review.md","sha256":"06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d","decision_id":"DEC-V3-016"},
+    {"step":5,"review_item":"entity_bible","path":"05-entity-bible/data/provisional-entity-cards.jsonl","sha256":"5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51","decision_id":"DEC-V3-016"},
+    {"step":5,"review_item":"entity_bible","path":"05-entity-bible/entity-bible.md","sha256":"183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1","decision_id":"DEC-V3-016"}
+  ],
+  "pending_decisions": [
+    {"decision_id": "DEC-V3-001", "field": "project.package_root", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-001.json"},
+    {"decision_id": "DEC-V3-002", "field": "source_scope.selected_source", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-002.json"},
+    {"decision_id": "DEC-V3-003", "field": "source_scope.adaptation_scope", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-003.json"},
+    {"decision_id": "DEC-V3-004", "field": "source_scope.adaptation_mode", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-004.json"},
+    {
+      "decision_id": "DEC-V3-006",
+      "review_item": "story_understanding",
+      "status": "approved",
+      "artifact": {"path": "02-story-understanding/story-understanding-review.md", "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"},
+      "freeze_manifest": {"path": "02-story-understanding/data/story-understanding-freeze.json", "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"},
+      "record_path": "00-control/decisions/DEC-V3-006.json",
+      "approved_at": "2026-08-04T16:11:54.207Z"
+    },
+    {"decision_id": "DEC-V3-007", "field": "creative_brief.language", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-007.json"},
+    {"decision_id": "DEC-V3-008", "field": "creative_brief.narration_mode", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-008.json"},
+    {"decision_id": "DEC-V3-009", "field": "creative_brief.dialogue_policy", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-009.json"},
+    {"decision_id": "DEC-V3-011", "field": "workflow.screenplay_revision_strategy", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-011.json"},
+    {
+      "decision_id": "DEC-V3-012",
+      "review_item": "screenplay",
+      "status": "approved",
+      "artifact": {"path": "04-screenplay/screenplay-review.md", "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70"},
+      "record_path": "00-control/decisions/DEC-V3-012.json",
+      "approved_at": "2026-08-04T16:41:13.716Z"
+    },
+    {"decision_id": "DEC-V3-013", "field": "visual_brief.visual_medium", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-013.json"},
+    {"decision_id": "DEC-V3-014", "field": "visual_brief.art_style", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-014.json"},
+    {"decision_id": "DEC-V3-015", "field": "visual_brief.realism_level", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-015.json"},
+    {"decision_id": "DEC-V3-017", "field": "release_brief.platforms", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-017.json"},
+    {"decision_id": "DEC-V3-018", "field": "visual_brief.aspect_ratio", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-018.json"},
+    {"decision_id": "DEC-V3-019", "field": "visual_brief.resolution", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-019.json"},
+    {"decision_id": "DEC-V3-020", "field": "production_brief.generation_method", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-020.json"},
+    {"decision_id": "DEC-V3-021", "field": "episode_brief.duration_preference", "status": "resolved", "basis": "user_supplied", "record_path": "00-control/decisions/DEC-V3-021.json"},
+    {"decision_id": "DEC-V3-022", "review_item": "video_task_package", "status": "pending", "artifact": {"path":"06-video-task-package/video-package-review.md","sha256":"3c08efd27e677f20b6ab70774f5b4c088a072020c439f9ede60a8ea2deab4a87"}, "record_path":"00-control/decisions/DEC-V3-022.json"},
+    {
+      "decision_id": "DEC-V3-016",
+      "review_item": "entity_bible",
+      "status": "approved",
+      "artifact": {"path": "05-entity-bible/entity-bible-review.md", "sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d"},
+      "record_path": "00-control/decisions/DEC-V3-016.json",
+      "approved_at": "2026-08-04T16:55:06.633Z",
+      "resolution": {
+        "outcome": "approved",
+        "approved_artifacts": [
+          {"step":5,"review_item":"entity_bible","path":"05-entity-bible/entity-bible-review.md","sha256":"06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d","decision_id":"DEC-V3-016"},
+          {"step":5,"review_item":"entity_bible","path":"05-entity-bible/data/provisional-entity-cards.jsonl","sha256":"5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51","decision_id":"DEC-V3-016"},
+          {"step":5,"review_item":"entity_bible","path":"05-entity-bible/entity-bible.md","sha256":"183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1","decision_id":"DEC-V3-016"}
+        ],
+        "review_note": "母亲无需建立独立视觉卡；父亲仅限记忆形象。"
+      }
+    }
+  ],
+  "review_history": [
+    {
+      "decision_id": "DEC-V3-005",
+      "review_item": "story_understanding",
+      "status": "revision_required",
+      "artifact": {"path": "02-story-understanding/story-understanding-review.md", "sha256": "609888929165da202756c134cb109271b503c4dbb7c448d8651e088219789e03"},
+      "freeze_manifest": {"path": "02-story-understanding/data/story-understanding-freeze.json", "sha256": "4393ef473f10720c832313deb2b59c9c3a1ce44fe6a77ccab4e803fc76ade03b"},
+      "record_path": "00-control/decisions/DEC-V3-005.json",
+      "reviewed_at": "2026-08-04T16:02:53.765Z"
+    },
+    {
+      "decision_id": "DEC-V3-010",
+      "review_item": "screenplay",
+      "status": "revision_required",
+      "artifact": {"path": "04-screenplay/screenplay-review.md", "sha256": "74030e9c874ee29b67b5bc73b7d36c46516013759c7a7f5f256dfd38d03d2efe"},
+      "record_path": "00-control/decisions/DEC-V3-010.json",
+      "reviewed_at": "2026-08-04T16:34:07.723Z"
+    }
+  ],
+  "revision_history": [
+    {
+      "step": 2,
+      "from_revision": 1,
+      "to_revision": 2,
+      "reason": "冻结候选的 freeze manifest 字段与官方 validator 不匹配；按冻结契约启动新修订。",
+      "failed_candidate_snapshot": "00-control/worker-runs/RUN-20260804T155103120Z/TASK-STEP-02/failed-candidate-snapshot",
+      "validation_evidence": "00-control/worker-runs/RUN-20260804T155103120Z/TASK-STEP-02/validation-failure.json",
+      "authorized_at": "2026-08-04T15:58:54.050Z",
+      "authorization": "user_supplied_revision_authorization_not_approval"
+    },
+    {
+      "step": 2,
+      "from_revision": 2,
+      "to_revision": 3,
+      "reason": "用户驳回 story_understanding：要求拆分/补强 ATOM-SRC-0047，修正并全量审计参与者，修正 direct/inferred 分类，并对 53 个原子做系统性一致性复核。",
+      "rejected_candidate_snapshot": "00-control/worker-runs/RUN-20260804T160253754Z/TASK-STEP-02-REV-003/rejected-revision-002-snapshot",
+      "review_decision_id": "DEC-V3-005",
+      "authorized_at": "2026-08-04T16:02:53.765Z",
+      "authorization": "user_supplied_revision_required_not_approval"
+    },
+    {
+      "step": 4,
+      "from_revision": 1,
+      "to_revision": 2,
+      "reason": "用户驳回 screenplay：要求自然场景合并、删除正文审计元语言、收敛旁白/声音、修复文本质量，同时保留 8 弧、61/61 原子与 97/97 声明覆盖。",
+      "rejected_candidate_snapshot": "00-control/worker-runs/RUN-20260804T163407713Z/TASK-STEP-04-REV-002/rejected-revision-001-snapshot",
+      "review_decision_id": "DEC-V3-010",
+      "authorized_at": "2026-08-04T16:34:07.723Z",
+      "authorization": "user_supplied_revision_required_not_approval",
+      "blocking_contract_conflict": "screenplay-contract and validator require fixed GOAL/CONFLICT/ACTION/DIALOGUE/NARRATION/SOUND lines in screenplay.md, conflicting with request to move them to sidecar.",
+      "conflict_resolution_decision_id": "DEC-V3-011"
+    }
+  ]
+}

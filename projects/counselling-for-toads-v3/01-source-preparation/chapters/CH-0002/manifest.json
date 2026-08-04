@@ -1,0 +1,27 @@
+{
+  "chapter_id": "CH-0002",
+  "title": "封面",
+  "start_ordinal": 263,
+  "end_ordinal": 383,
+  "predecessor_chapter_id": "CH-0001",
+  "successor_chapter_id": "CH-0003",
+  "selected_source_path": "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生\\蛤蟆先生去看心理医生 = Counselling for toads_ a psychological -- (英)罗伯特•戴博德.epub",
+  "selected_source_sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456",
+  "source_cache_path": "01-source-preparation/cache/SRC-001-utf8.txt",
+  "source_cache_sha256": "cfbb53ed97bb5a7baa90a2bdeaa6d334dcbc6d7e5f74e9a1d6600cf921d3d60b",
+  "chapter_source_path": "01-source-preparation/chapters/CH-0002/source.txt",
+  "chapter_source_sha256": "9d8c65e323a87c7e83b4611db5ad222e5140673e69c7600981135ef5b61c8e40",
+  "structure_path": "01-source-preparation/chapters/CH-0002/structure.json",
+  "structure_sha256": "012ed164dcff2760a90774fbf40886e4bb03e8769996523d9370935b95926d02",
+  "segments_path": "01-source-preparation/chapters/CH-0002/segments.jsonl",
+  "segments_sha256": "893f34eb7fd5b1244f664c337604a2694f05be4d5315462a56f3bfba3ae74947",
+  "segment_ids": [
+    "SEG-00002"
+  ],
+  "processing_status": "completed",
+  "status": "completed",
+  "validation": {
+    "reversible_to_cache_range": true,
+    "segment_coverage_complete": true
+  }
+}

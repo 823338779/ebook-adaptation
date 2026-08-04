@@ -1,0 +1,99 @@
+{
+  "status": "passed_contract_candidate_verification",
+  "upstream_inputs_hash_match": true,
+  "root_state_unchanged_during_candidate_build": true,
+  "counts": {
+    "claims": 97,
+    "shots": 97,
+    "nodes": 97,
+    "scenes": 23,
+    "arcs": 8,
+    "node_artifact_files": 291,
+    "storyboards": 8,
+    "total_candidate_files": 304,
+    "media_files": 0
+  },
+  "risk_levels": {
+    "low": 23,
+    "medium": 66,
+    "high": 8
+  },
+  "continuity_validator_delta": {
+    "transition_count": 96,
+    "mismatch_count": 67,
+    "same_scene_mismatch_count": 45,
+    "cross_scene_mismatch_count": 22,
+    "first_examples": [
+      {
+        "previous_node_id": "NODE-000002",
+        "node_id": "NODE-000003",
+        "same_scene": true
+      },
+      {
+        "previous_node_id": "NODE-000003",
+        "node_id": "NODE-000004",
+        "same_scene": true
+      },
+      {
+        "previous_node_id": "NODE-000005",
+        "node_id": "NODE-000006",
+        "same_scene": true
+      },
+      {
+        "previous_node_id": "NODE-000007",
+        "node_id": "NODE-000008",
+        "same_scene": true
+      },
+      {
+        "previous_node_id": "NODE-000009",
+        "node_id": "NODE-000010",
+        "same_scene": true
+      },
+      {
+        "previous_node_id": "NODE-000011",
+        "node_id": "NODE-000012",
+        "same_scene": true
+      },
+      {
+        "previous_node_id": "NODE-000012",
+        "node_id": "NODE-000013",
+        "same_scene": true
+      },
+      {
+        "previous_node_id": "NODE-000014",
+        "node_id": "NODE-000015",
+        "same_scene": true
+      }
+    ]
+  },
+  "compiler_adapter_validator_delta": {
+    "tracked_field_runtime_types": {
+      "platforms": "dict",
+      "aspect_ratio": "dict",
+      "resolution": "dict",
+      "generation_method": "dict"
+    },
+    "card_visual_detail_count": 38,
+    "card_visual_text_count": 0,
+    "compiled_task_mismatches_predicted_after_gate": 97,
+    "node_markdown_mismatches_predicted_after_gate": 97,
+    "project_realization_incomplete_error_predicted_after_gate": 1
+  },
+  "official_validator_predicted_after_gate": {
+    "errors": 262,
+    "by_message": {
+      "video package project realization settings incomplete": 1,
+      "adjacent node state mismatch": 67,
+      "compiled node output mismatch": 97,
+      "video node markdown mismatch": 97
+    },
+    "note": "Prediction from the frozen validator source; official command remains gated until needs_review plus one pending decision."
+  },
+  "candidate_hashes": {
+    "video_package_review_md": "3c08efd27e677f20b6ab70774f5b4c088a072020c439f9ede60a8ea2deab4a87",
+    "video_package_review_json": "d2d6f094c341e1a3c3688ce85479cbcd54bd754f7a18653f259f93fe5bf4ece7",
+    "shot_index": "17dd99aee1e57c5d72d5fd7fd150a33025e6c1066ed65ce885d175ee8dca6ba6",
+    "node_index": "56a100b22da95ba208d6c55c173e22885705f61807c56646f8c97866d3bc4ecc",
+    "continuity": "07498ffd97dfdbbdc6f6d85e01e8a3d00a5ced3875a7406a0da653dcb7062980"
+  }
+}

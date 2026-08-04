@@ -1,0 +1,141 @@
+{
+  "source_id": "SRC-001",
+  "selected_source_path": "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生\\蛤蟆先生去看心理医生 = Counselling for toads_ a psychological -- (英)罗伯特•戴博德.epub",
+  "selected_source_sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456",
+  "source_cache_path": "01-source-preparation/cache/SRC-001-utf8.txt",
+  "source_cache_sha256": "cfbb53ed97bb5a7baa90a2bdeaa6d334dcbc6d7e5f74e9a1d6600cf921d3d60b",
+  "extraction_method": "embedded_xhtml_text_via_epub2_spine_and_ncx",
+  "ocr_used": false,
+  "declared_start_ordinal": 0,
+  "declared_end_ordinal": 76453,
+  "chapter_ids": [
+    "CH-0001",
+    "CH-0002",
+    "CH-0003",
+    "CH-0004",
+    "CH-0005",
+    "CH-0006",
+    "CH-0007",
+    "CH-0008",
+    "CH-0009",
+    "CH-0010",
+    "CH-0011",
+    "CH-0012",
+    "CH-0013",
+    "CH-0014",
+    "CH-0015",
+    "CH-0016",
+    "CH-0017",
+    "CH-0018",
+    "CH-0019",
+    "CH-0020",
+    "CH-0021"
+  ],
+  "coverage": [
+    {
+      "chapter_id": "CH-0001",
+      "start_ordinal": 0,
+      "end_ordinal": 263
+    },
+    {
+      "chapter_id": "CH-0002",
+      "start_ordinal": 263,
+      "end_ordinal": 383
+    },
+    {
+      "chapter_id": "CH-0003",
+      "start_ordinal": 383,
+      "end_ordinal": 697
+    },
+    {
+      "chapter_id": "CH-0004",
+      "start_ordinal": 697,
+      "end_ordinal": 888
+    },
+    {
+      "chapter_id": "CH-0005",
+      "start_ordinal": 888,
+      "end_ordinal": 2970
+    },
+    {
+      "chapter_id": "CH-0006",
+      "start_ordinal": 2970,
+      "end_ordinal": 5181
+    },
+    {
+      "chapter_id": "CH-0007",
+      "start_ordinal": 5181,
+      "end_ordinal": 8220
+    },
+    {
+      "chapter_id": "CH-0008",
+      "start_ordinal": 8220,
+      "end_ordinal": 13742
+    },
+    {
+      "chapter_id": "CH-0009",
+      "start_ordinal": 13742,
+      "end_ordinal": 18837
+    },
+    {
+      "chapter_id": "CH-0010",
+      "start_ordinal": 18837,
+      "end_ordinal": 24927
+    },
+    {
+      "chapter_id": "CH-0011",
+      "start_ordinal": 24927,
+      "end_ordinal": 28976
+    },
+    {
+      "chapter_id": "CH-0012",
+      "start_ordinal": 28976,
+      "end_ordinal": 31431
+    },
+    {
+      "chapter_id": "CH-0013",
+      "start_ordinal": 31431,
+      "end_ordinal": 36583
+    },
+    {
+      "chapter_id": "CH-0014",
+      "start_ordinal": 36583,
+      "end_ordinal": 39687
+    },
+    {
+      "chapter_id": "CH-0015",
+      "start_ordinal": 39687,
+      "end_ordinal": 44234
+    },
+    {
+      "chapter_id": "CH-0016",
+      "start_ordinal": 44234,
+      "end_ordinal": 50476
+    },
+    {
+      "chapter_id": "CH-0017",
+      "start_ordinal": 50476,
+      "end_ordinal": 55807
+    },
+    {
+      "chapter_id": "CH-0018",
+      "start_ordinal": 55807,
+      "end_ordinal": 60358
+    },
+    {
+      "chapter_id": "CH-0019",
+      "start_ordinal": 60358,
+      "end_ordinal": 66191
+    },
+    {
+      "chapter_id": "CH-0020",
+      "start_ordinal": 66191,
+      "end_ordinal": 75143
+    },
+    {
+      "chapter_id": "CH-0021",
+      "start_ordinal": 75143,
+      "end_ordinal": 76453
+    }
+  ]
+}

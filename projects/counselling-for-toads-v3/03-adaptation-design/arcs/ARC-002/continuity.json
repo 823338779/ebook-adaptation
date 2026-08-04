@@ -1,0 +1,23 @@
+{
+  "arc_id": "ARC-002",
+  "start_state": {
+    "narrative_position": "改变可能性已被回应",
+    "toad_condition": "仍在危机叙事展开之前",
+    "consulting_relationship": "苍鹭相信每个人具有变好的能力",
+    "autonomy": "改变被确认为可能但尚未落实",
+    "open_threads": [
+      "危机如何发生",
+      "蛤蟆是否主动求助"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "正式咨询合作成立",
+    "toad_condition": "严重低落，愿意寻找痛苦原因",
+    "consulting_relationship": "蛤蟆自愿参与并承担咨询责任",
+    "autonomy": "从取悦朋友转向亲自合作",
+    "open_threads": [
+      "抑郁风险",
+      "旧反应模式"
+    ]
+  }
+}

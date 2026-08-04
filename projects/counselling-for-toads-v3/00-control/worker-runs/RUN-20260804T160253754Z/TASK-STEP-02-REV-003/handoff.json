@@ -1,0 +1,45 @@
+{
+  "run_id": "RUN-20260804T160253754Z",
+  "task_id": "TASK-STEP-02-REV-003",
+  "step": 2,
+  "revision": 3,
+  "worker": "ebook-adaptation-understand-story",
+  "status": "candidate_ready",
+  "requested_controller_status": "needs_review",
+  "review_item": "story_understanding",
+  "pending_decision_id": "DEC-V3-006",
+  "approval_granted": false,
+  "climax_atom_id": "ATOM-SRC-0044",
+  "atom_counts": {
+    "existing_preserved": 53,
+    "new": 8,
+    "total": 61,
+    "source_direct": 60,
+    "source_inferred": 1
+  },
+  "targeted_repairs": {
+    "ATOM-SRC-0047": ["ATOM-SRC-0054", "ATOM-SRC-0055", "ATOM-SRC-0056", "ATOM-SRC-0057"],
+    "ATOM-SRC-0050": ["ATOM-SRC-0059", "ATOM-SRC-0060", "ATOM-SRC-0061"],
+    "ATOM-SRC-0052": ["ATOM-SRC-0058"]
+  },
+  "artifacts": [
+    {"path": "02-story-understanding/chapter-index.json", "sha256": "c6be8b98b004a871f92c08a0f928f88df4581465d7e8bf2f9c284bea75e34d6d"},
+    {"path": "02-story-understanding/data/global-registers.json", "sha256": "afcf0b312ddcc47faf2e3dfc4bb4a36b1a2314b9a371971552dd8ad60c0db4e7"},
+    {"path": "02-story-understanding/data/claim-support-audit.jsonl", "sha256": "9f4038c45b3ea0d05ebc6d0990da9c4267c4e47610e9fe8418d595fd6a12b58b"},
+    {"path": "02-story-understanding/data/story-understanding-review.json", "sha256": "ce416375d12eda39e062d83feaa408743a77cee03a802245511bd4a98a29c527"},
+    {"path": "02-story-understanding/data/story-understanding-freeze.json", "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"},
+    {"path": "02-story-understanding/story-understanding-review.md", "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"}
+  ],
+  "whole_corpus_audit": {
+    "path": "00-control/worker-runs/RUN-20260804T160253754Z/TASK-STEP-02-REV-003/whole-corpus-atom-audit.json",
+    "sha256": "45a91bdb2674a9ee5fc59a9122bfde9d7fa673bf87d0f95a7acd85bb3ed0796c"
+  },
+  "validation": {
+    "path": "00-control/worker-runs/RUN-20260804T160253754Z/TASK-STEP-02-REV-003/validation.json",
+    "status": "passed",
+    "errors": [],
+    "warnings": []
+  },
+  "freeze_read_only": true,
+  "next_action": "Human review of revision 3 bound by DEC-V3-006; do not start Step 3 until explicit approval."
+}

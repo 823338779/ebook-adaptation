@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import struct
 from pathlib import Path
 
 from decision_index import validated_decision_index
@@ -27,7 +28,14 @@ STABLE_PATTERNS = {
     "prop": re.compile(r"^PROP-\d{3}$"),
     "costume": re.compile(r"^COSTUME-\d{3}$"),
 }
-V4_INDEX_KEYS = {"screenplay_approval", "entity_bible", "review", "phase", "entity_ids"}
+V4_INDEX_KEYS = {
+    "screenplay_approval",
+    "entity_bible",
+    "review",
+    "reference_images",
+    "phase",
+    "entity_ids",
+}
 V4_APPROVAL_KEYS = {"path", "sha256", "decision_id"}
 V4_BIBLE_KEYS = {"path", "sha256", "version"}
 V4_REVIEW_KEYS = {"path", "sha256"}
@@ -40,6 +48,41 @@ V4_REGISTRY_KEYS = {
     "scene_ids",
 }
 V4_KIND_LABELS = {"character": "角色", "location": "地点", "prop": "道具", "costume": "服装"}
+V4_LABEL_KINDS = {label: kind for kind, label in V4_KIND_LABELS.items()}
+V4_REFERENCE_IMAGE_KEYS = {
+    "entity_ref",
+    "kind",
+    "role",
+    "path",
+    "sha256",
+    "width",
+    "height",
+}
+V4_REQUIRED_CARD_FIELDS = {
+    "名称",
+    "类型",
+    "描述",
+    "出现场景",
+    "参考图提示词",
+    "参考图负面约束",
+    "参考图规格",
+    "参考图版式",
+    "参考图",
+    "参考图验收标准",
+}
+V4_REQUIRED_IMAGE_ROLES = {
+    "character": {"turnaround", "expressions"},
+    "location": {
+        "master_ultrawide",
+        "reverse_ultrawide",
+        "left_oblique",
+        "right_oblique",
+    },
+    "prop": {"turnaround"},
+    "costume": {"turnaround"},
+}
+V4_REFERENCE_DIMENSIONS = {(1280, 720), (720, 1280)}
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def _json(path: Path, report: ValidationReport) -> object:
@@ -100,6 +143,90 @@ def _v4_exact_keys(value: object, allowed: set[str], report: ValidationReport, l
         report.errors.append(f"invalid step 5 {label} record")
         return False
     return True
+
+
+def _png_dimensions(path: Path) -> tuple[int, int] | None:
+    with path.open("rb") as handle:
+        header = handle.read(24)
+    if len(header) != 24 or header[:8] != PNG_SIGNATURE or header[12:16] != b"IHDR":
+        return None
+    return struct.unpack(">II", header[16:24])
+
+
+def _validate_reference_images(
+    root: Path,
+    records: object,
+    blocks: dict[str, dict[str, str]],
+    review_text: str,
+    report: ValidationReport,
+) -> dict[str, str]:
+    if not isinstance(records, list) or not records:
+        report.errors.append("step 5 reference_images must be a non-empty list")
+        return {}
+
+    expected_outputs: dict[str, str] = {}
+    roles_by_entity: dict[str, set[str]] = {entity_ref: set() for entity_ref in blocks}
+    seen_paths: set[str] = set()
+    for record in records:
+        if not _v4_exact_keys(record, V4_REFERENCE_IMAGE_KEYS, report, "reference image"):
+            continue
+        entity_ref = record.get("entity_ref")
+        kind = record.get("kind")
+        role = record.get("role")
+        relative = record.get("path")
+        if not isinstance(entity_ref, str) or entity_ref not in blocks:
+            report.errors.append(f"reference image has unknown entity {entity_ref}")
+            continue
+        expected_kind = V4_LABEL_KINDS.get(blocks[entity_ref].get("类型"))
+        if kind != expected_kind:
+            report.errors.append(f"reference image kind mismatch {entity_ref}")
+        if role not in V4_REQUIRED_IMAGE_ROLES.get(str(kind), set()):
+            report.errors.append(f"invalid reference image role {entity_ref}:{role}")
+        else:
+            roles_by_entity[entity_ref].add(str(role))
+        if not isinstance(relative, str) or relative in seen_paths:
+            report.errors.append(f"invalid or duplicate reference image path {relative}")
+            continue
+        seen_paths.add(relative)
+        prefix = f"05-entity-bible/reference-images/{entity_ref}/"
+        if not relative.startswith(prefix) or Path(relative).suffix.lower() != ".png":
+            report.errors.append(f"reference image outside entity directory {relative}")
+            continue
+        path = root / relative
+        if not within_root(root / "05-entity-bible/reference-images", path) or not path.is_file():
+            report.errors.append(f"missing reference image {relative}")
+            continue
+        digest = sha256_file(path)
+        if record.get("sha256") != digest:
+            report.errors.append(f"reference image hash mismatch {relative}")
+        dimensions = _png_dimensions(path)
+        declared = (record.get("width"), record.get("height"))
+        if dimensions is None or dimensions != declared or dimensions not in V4_REFERENCE_DIMENSIONS:
+            report.errors.append(f"reference image must be 720P PNG {relative}")
+        if relative not in blocks[entity_ref].get("参考图", ""):
+            report.errors.append(f"reference image missing from entity card {relative}")
+        if relative not in review_text:
+            report.errors.append(f"reference image missing from review Markdown {relative}")
+        expected_outputs[relative] = digest
+
+    for entity_ref, fields in blocks.items():
+        missing_fields = sorted(
+            field for field in V4_REQUIRED_CARD_FIELDS if not fields.get(field, "").strip()
+        )
+        if missing_fields:
+            report.errors.append(
+                f"entity visual card incomplete {entity_ref}: {', '.join(missing_fields)}"
+            )
+        kind = V4_LABEL_KINDS.get(fields.get("类型"))
+        if kind is None:
+            report.errors.append(f"unsupported entity kind in Markdown {entity_ref}")
+            continue
+        missing_roles = V4_REQUIRED_IMAGE_ROLES[kind] - roles_by_entity.get(entity_ref, set())
+        if missing_roles:
+            report.errors.append(
+                f"reference image roles missing {entity_ref}: {', '.join(sorted(missing_roles))}"
+            )
+    return expected_outputs
 
 
 def _v4_outputs(manifest: object) -> dict[str, str]:
@@ -177,6 +304,7 @@ def _validate_v4(root: Path) -> ValidationReport:
         report.errors.append("entity bible review hash mismatch")
     report.extend(validate_self_contained_document(bible_path, "entity_bible"))
     bible_text = bible_path.read_text(encoding="utf-8")
+    review_text = review_path.read_text(encoding="utf-8")
     sections = parse_sections(bible_text)
     blocks = parse_stable_blocks(bible_text)
     stable_blocks = {
@@ -184,6 +312,30 @@ def _validate_v4(root: Path) -> ValidationReport:
         for entity_id, fields in blocks.items()
         if any(pattern.fullmatch(entity_id) for pattern in STABLE_PATTERNS.values())
     }
+    phase = index.get("phase")
+    if phase == "needs_review":
+        entity_blocks = {
+            entity_id: fields
+            for entity_id, fields in blocks.items()
+            if entity_id.startswith("PROV-") and fields.get("类型") in V4_LABEL_KINDS
+        }
+    else:
+        entity_blocks = stable_blocks
+    legacy_migration_without_images = (
+        bible_ref.get("version") == "ENTITY-MIG-v1"
+        and index.get("reference_images") == []
+    )
+    reference_outputs = (
+        {}
+        if legacy_migration_without_images
+        else _validate_reference_images(
+            root,
+            index.get("reference_images"),
+            entity_blocks,
+            review_text,
+            report,
+        )
+    )
     scene_ids = {
         scene.get("id")
         for chapter in screenplay_index.get("chapters", [])
@@ -191,7 +343,6 @@ def _validate_v4(root: Path) -> ValidationReport:
         for scene in chapter.get("scenes", [])
         if isinstance(scene, dict) and isinstance(scene.get("id"), str)
     }
-    phase = index.get("phase")
     registry_path = internal / "entity-registry/entities.json"
     entity_matches = [item for item in decisions.values() if item.get("review_item") == "entity_bible"]
     if len(entity_matches) != 1:
@@ -262,7 +413,15 @@ def _validate_v4(root: Path) -> ValidationReport:
             report.errors.append("stable entity registry coverage mismatch")
         if isinstance(state, dict):
             approved = state.get("approved_artifacts", [])
-            for artifact in (review_ref, {"path": bible_ref["path"], "sha256": bible_ref["sha256"]}):
+            approved_entity_artifacts = [
+                review_ref,
+                {"path": bible_ref["path"], "sha256": bible_ref["sha256"]},
+                *(
+                    {"path": path, "sha256": digest}
+                    for path, digest in reference_outputs.items()
+                ),
+            ]
+            for artifact in approved_entity_artifacts:
                 if not any(
                     isinstance(item, dict)
                     and item.get("path") == artifact.get("path")
@@ -277,6 +436,7 @@ def _validate_v4(root: Path) -> ValidationReport:
     expected_outputs = {
         bible_ref["path"]: bible_digest,
         review_ref["path"]: review_digest,
+        **reference_outputs,
     }
     if _v4_outputs(manifest) != expected_outputs:
         report.errors.append("step 5 package manifest mismatch")

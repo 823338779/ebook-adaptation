@@ -1,0 +1,959 @@
+{
+  "register_version": 1,
+  "chapter_manifests": [
+    {
+      "chapter_id": "CH-0001",
+      "path": "01-source-preparation/chapters/CH-0001/manifest.json",
+      "sha256": "d9ac015ed3343fa583071fe012e385d6c1b1d5ebef50d5d73c926fe201e5f52e"
+    },
+    {
+      "chapter_id": "CH-0002",
+      "path": "01-source-preparation/chapters/CH-0002/manifest.json",
+      "sha256": "7ad4c131d53c5f66942b05d4971259f98ca93dca259b7e3a60300e4754c564e7"
+    },
+    {
+      "chapter_id": "CH-0003",
+      "path": "01-source-preparation/chapters/CH-0003/manifest.json",
+      "sha256": "e9387dd06a664db598e98000ac57e8737f45e38342cbec493450685377605a1f"
+    },
+    {
+      "chapter_id": "CH-0004",
+      "path": "01-source-preparation/chapters/CH-0004/manifest.json",
+      "sha256": "c9833cab2b87784286ccefc6083c96e9e6515da59eb809a417b973a18ed24e9d"
+    },
+    {
+      "chapter_id": "CH-0005",
+      "path": "01-source-preparation/chapters/CH-0005/manifest.json",
+      "sha256": "f3069a3d8e4c0df711d2ff81cd66999d169aa6104a7a5e89f73bdfd6dfd06958"
+    },
+    {
+      "chapter_id": "CH-0006",
+      "path": "01-source-preparation/chapters/CH-0006/manifest.json",
+      "sha256": "a56c3801d370b7895e0bc16db7c0bce3784d634bd98c4af37ddc47a848cc94c8"
+    },
+    {
+      "chapter_id": "CH-0007",
+      "path": "01-source-preparation/chapters/CH-0007/manifest.json",
+      "sha256": "cc836e9a04ddaeef4c2c8b40bc6c478754020b0a5b7b4ddd34608ef02154e76e"
+    },
+    {
+      "chapter_id": "CH-0008",
+      "path": "01-source-preparation/chapters/CH-0008/manifest.json",
+      "sha256": "eb41663f397ad9c32b2388f1813940e00292c2b75b5e14f05c6925cb11e05c62"
+    },
+    {
+      "chapter_id": "CH-0009",
+      "path": "01-source-preparation/chapters/CH-0009/manifest.json",
+      "sha256": "202aa84fe09d6d420d37030d202cabbd3fda53a51a1d3af4cb7b91948db73a9c"
+    },
+    {
+      "chapter_id": "CH-0010",
+      "path": "01-source-preparation/chapters/CH-0010/manifest.json",
+      "sha256": "fd52037c861ba09cef36fca851d9d7e64f8f9ed24235ea11f4eed9059b82692d"
+    },
+    {
+      "chapter_id": "CH-0011",
+      "path": "01-source-preparation/chapters/CH-0011/manifest.json",
+      "sha256": "402cbbb8a9e72e6216d7aa1995e9a77d20478e4b465dd05e91b1ceafe1142100"
+    },
+    {
+      "chapter_id": "CH-0012",
+      "path": "01-source-preparation/chapters/CH-0012/manifest.json",
+      "sha256": "74500cc10665722a425da7b38576910363122de45ab9dffc163ecbb6a5775c87"
+    },
+    {
+      "chapter_id": "CH-0013",
+      "path": "01-source-preparation/chapters/CH-0013/manifest.json",
+      "sha256": "118c8d0674f1b5a273c3dcdf4b81d5aeb678ab61bb58e780ec27c68f91006e26"
+    },
+    {
+      "chapter_id": "CH-0014",
+      "path": "01-source-preparation/chapters/CH-0014/manifest.json",
+      "sha256": "9dfadc003a28c19b106cf888ad1daaaf40f76a65b85c7834b2f428f103cf5e85"
+    },
+    {
+      "chapter_id": "CH-0015",
+      "path": "01-source-preparation/chapters/CH-0015/manifest.json",
+      "sha256": "02adaf0ea13d4cb6bb8d5f0d735dbc151ca61dcc2dc3e22ebbaf7a1072496774"
+    },
+    {
+      "chapter_id": "CH-0016",
+      "path": "01-source-preparation/chapters/CH-0016/manifest.json",
+      "sha256": "58b22da9f084644f788e94c443dcc76e72dd63a592a8aecc189ff678159609ad"
+    },
+    {
+      "chapter_id": "CH-0017",
+      "path": "01-source-preparation/chapters/CH-0017/manifest.json",
+      "sha256": "a13edd8ed47e9c08dca80bab26329b38750f11d97214b996951c337737d0aa3f"
+    },
+    {
+      "chapter_id": "CH-0018",
+      "path": "01-source-preparation/chapters/CH-0018/manifest.json",
+      "sha256": "08c38dbc0144a2051eab7f1adb6e63539c8d48d738bab9196c680ba2dde94f40"
+    },
+    {
+      "chapter_id": "CH-0019",
+      "path": "01-source-preparation/chapters/CH-0019/manifest.json",
+      "sha256": "e7755c3b5647eb8e7c5e81514d87c7dbe35b531bc5de5f52b29824be24db7deb"
+    },
+    {
+      "chapter_id": "CH-0020",
+      "path": "01-source-preparation/chapters/CH-0020/manifest.json",
+      "sha256": "b591e1498a596986f07fc587683d53c5316c786d69e5cc0b1a7adb71e4584038"
+    },
+    {
+      "chapter_id": "CH-0021",
+      "path": "01-source-preparation/chapters/CH-0021/manifest.json",
+      "sha256": "6d9e29beee7844d6d55226bbecdfb1c1fbe422d32b154f5b27ec9f1efeed37b6"
+    }
+  ],
+  "actors": [
+    {
+      "actor_id": "ACTOR-0001",
+      "canonical_name": "蛤蟆先生",
+      "aliases": [
+        {
+          "alias": "蛤蟆",
+          "chapter_ids": [
+            "CH-0002",
+            "CH-0005",
+            "CH-0006",
+            "CH-0007",
+            "CH-0008",
+            "CH-0009",
+            "CH-0010",
+            "CH-0011",
+            "CH-0012",
+            "CH-0013",
+            "CH-0014",
+            "CH-0015",
+            "CH-0016",
+            "CH-0017",
+            "CH-0018",
+            "CH-0019",
+            "CH-0020"
+          ],
+          "raw_anchors": [
+            {
+              "chapter_id": "CH-0002",
+              "path": "01-source-preparation/chapters/CH-0002/source.txt",
+              "sha256": "9d8c65e323a87c7e83b4611db5ad222e5140673e69c7600981135ef5b61c8e40",
+              "start_offset": 11,
+              "end_offset": 13,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0005",
+              "path": "01-source-preparation/chapters/CH-0005/source.txt",
+              "sha256": "a373ab3bc12482d0d806641542f00a45dd19213391e85b969120ab757e8514da",
+              "start_offset": 916,
+              "end_offset": 918,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0006",
+              "path": "01-source-preparation/chapters/CH-0006/source.txt",
+              "sha256": "fd2fe64b616f1cb239b57a23379b460d01a7da695bbcbf1bb895620d1ca8d31f",
+              "start_offset": 12,
+              "end_offset": 14,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0007",
+              "path": "01-source-preparation/chapters/CH-0007/source.txt",
+              "sha256": "117682e49268ebd5739a8d47b0c6a3ed7decea5a2ec4c22f6fa40e2cffb4375a",
+              "start_offset": 38,
+              "end_offset": 40,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0008",
+              "path": "01-source-preparation/chapters/CH-0008/source.txt",
+              "sha256": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35",
+              "start_offset": 16,
+              "end_offset": 18,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0009",
+              "path": "01-source-preparation/chapters/CH-0009/source.txt",
+              "sha256": "5dd40ca68efbe4e050aaeea017069fd82e7c6da982cdc3d8f65a3d033179b453",
+              "start_offset": 15,
+              "end_offset": 17,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0010",
+              "path": "01-source-preparation/chapters/CH-0010/source.txt",
+              "sha256": "6c40e1d63d433207ed991ee126ea4124e558df1fbfc26fcd8d2b220ba9dcf754",
+              "start_offset": 18,
+              "end_offset": 20,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0011",
+              "path": "01-source-preparation/chapters/CH-0011/source.txt",
+              "sha256": "9a365f333590e313050dbd9cd0ec950dd53bcd80f20c51ab51cf42da8a5444cf",
+              "start_offset": 23,
+              "end_offset": 25,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0012",
+              "path": "01-source-preparation/chapters/CH-0012/source.txt",
+              "sha256": "f8f0b2f515dfc42b424b0b5c43984ee4bec48289f75127bd91eb46e21e23f6d4",
+              "start_offset": 17,
+              "end_offset": 19,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0013",
+              "path": "01-source-preparation/chapters/CH-0013/source.txt",
+              "sha256": "b473efa90f380476227e5b1e9a3466e98eff83de522bdac23dbdbe5ccc3c49d9",
+              "start_offset": 18,
+              "end_offset": 20,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0014",
+              "path": "01-source-preparation/chapters/CH-0014/source.txt",
+              "sha256": "456f7e6fedea98041932c3b426909afed77b451b13fecc226621dddb72409e8a",
+              "start_offset": 19,
+              "end_offset": 21,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0015",
+              "path": "01-source-preparation/chapters/CH-0015/source.txt",
+              "sha256": "6a7891fe854d9df94511ece204456d4dd14e56b6355464db98bb3d59e89bbfb6",
+              "start_offset": 5,
+              "end_offset": 7,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0016",
+              "path": "01-source-preparation/chapters/CH-0016/source.txt",
+              "sha256": "5eac2c09d47bfd7ade2d501703446690bd2c24bbfe3baf16058081b35c3648f5",
+              "start_offset": 16,
+              "end_offset": 18,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0017",
+              "path": "01-source-preparation/chapters/CH-0017/source.txt",
+              "sha256": "10a3d0f615914026cfa5ba6600c66d2b3ffc295e3290d20b1d1639d6b96f999f",
+              "start_offset": 34,
+              "end_offset": 36,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0018",
+              "path": "01-source-preparation/chapters/CH-0018/source.txt",
+              "sha256": "92ae0294a5892c0fda663609268cdcc6eb14b4c03ea85c29753c119f5c03fbd8",
+              "start_offset": 73,
+              "end_offset": 75,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0019",
+              "path": "01-source-preparation/chapters/CH-0019/source.txt",
+              "sha256": "b4d44914a442890c2cd57dd31e8006654ce25382d9552b5ef81706c69f9fd667",
+              "start_offset": 12,
+              "end_offset": 14,
+              "excerpt": "蛤蟆"
+            },
+            {
+              "chapter_id": "CH-0020",
+              "path": "01-source-preparation/chapters/CH-0020/source.txt",
+              "sha256": "cf5627cd8b894b6c2a9634afaa5af188a705aed80df0076847de27aa92b11036",
+              "start_offset": 24,
+              "end_offset": 26,
+              "excerpt": "蛤蟆"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actor_id": "ACTOR-0002",
+      "canonical_name": "苍鹭",
+      "aliases": [
+        {
+          "alias": "苍鹭",
+          "chapter_ids": [
+            "CH-0007",
+            "CH-0008",
+            "CH-0009",
+            "CH-0010",
+            "CH-0011",
+            "CH-0012",
+            "CH-0013",
+            "CH-0014",
+            "CH-0015",
+            "CH-0016",
+            "CH-0017",
+            "CH-0018",
+            "CH-0019"
+          ],
+          "raw_anchors": [
+            {
+              "chapter_id": "CH-0007",
+              "path": "01-source-preparation/chapters/CH-0007/source.txt",
+              "sha256": "117682e49268ebd5739a8d47b0c6a3ed7decea5a2ec4c22f6fa40e2cffb4375a",
+              "start_offset": 794,
+              "end_offset": 796,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0008",
+              "path": "01-source-preparation/chapters/CH-0008/source.txt",
+              "sha256": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35",
+              "start_offset": 415,
+              "end_offset": 417,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0009",
+              "path": "01-source-preparation/chapters/CH-0009/source.txt",
+              "sha256": "5dd40ca68efbe4e050aaeea017069fd82e7c6da982cdc3d8f65a3d033179b453",
+              "start_offset": 131,
+              "end_offset": 133,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0010",
+              "path": "01-source-preparation/chapters/CH-0010/source.txt",
+              "sha256": "6c40e1d63d433207ed991ee126ea4124e558df1fbfc26fcd8d2b220ba9dcf754",
+              "start_offset": 1046,
+              "end_offset": 1048,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0011",
+              "path": "01-source-preparation/chapters/CH-0011/source.txt",
+              "sha256": "9a365f333590e313050dbd9cd0ec950dd53bcd80f20c51ab51cf42da8a5444cf",
+              "start_offset": 676,
+              "end_offset": 678,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0012",
+              "path": "01-source-preparation/chapters/CH-0012/source.txt",
+              "sha256": "f8f0b2f515dfc42b424b0b5c43984ee4bec48289f75127bd91eb46e21e23f6d4",
+              "start_offset": 2262,
+              "end_offset": 2264,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0013",
+              "path": "01-source-preparation/chapters/CH-0013/source.txt",
+              "sha256": "b473efa90f380476227e5b1e9a3466e98eff83de522bdac23dbdbe5ccc3c49d9",
+              "start_offset": 71,
+              "end_offset": 73,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0014",
+              "path": "01-source-preparation/chapters/CH-0014/source.txt",
+              "sha256": "456f7e6fedea98041932c3b426909afed77b451b13fecc226621dddb72409e8a",
+              "start_offset": 13,
+              "end_offset": 15,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0015",
+              "path": "01-source-preparation/chapters/CH-0015/source.txt",
+              "sha256": "6a7891fe854d9df94511ece204456d4dd14e56b6355464db98bb3d59e89bbfb6",
+              "start_offset": 25,
+              "end_offset": 27,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0016",
+              "path": "01-source-preparation/chapters/CH-0016/source.txt",
+              "sha256": "5eac2c09d47bfd7ade2d501703446690bd2c24bbfe3baf16058081b35c3648f5",
+              "start_offset": 20,
+              "end_offset": 22,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0017",
+              "path": "01-source-preparation/chapters/CH-0017/source.txt",
+              "sha256": "10a3d0f615914026cfa5ba6600c66d2b3ffc295e3290d20b1d1639d6b96f999f",
+              "start_offset": 23,
+              "end_offset": 25,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0018",
+              "path": "01-source-preparation/chapters/CH-0018/source.txt",
+              "sha256": "92ae0294a5892c0fda663609268cdcc6eb14b4c03ea85c29753c119f5c03fbd8",
+              "start_offset": 23,
+              "end_offset": 25,
+              "excerpt": "苍鹭"
+            },
+            {
+              "chapter_id": "CH-0019",
+              "path": "01-source-preparation/chapters/CH-0019/source.txt",
+              "sha256": "b4d44914a442890c2cd57dd31e8006654ce25382d9552b5ef81706c69f9fd667",
+              "start_offset": 44,
+              "end_offset": 46,
+              "excerpt": "苍鹭"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actor_id": "ACTOR-0003",
+      "canonical_name": "鼹鼠",
+      "aliases": [
+        {
+          "alias": "鼹鼠",
+          "chapter_ids": [
+            "CH-0005",
+            "CH-0006",
+            "CH-0007",
+            "CH-0008",
+            "CH-0014",
+            "CH-0020"
+          ],
+          "raw_anchors": [
+            {
+              "chapter_id": "CH-0005",
+              "path": "01-source-preparation/chapters/CH-0005/source.txt",
+              "sha256": "a373ab3bc12482d0d806641542f00a45dd19213391e85b969120ab757e8514da",
+              "start_offset": 257,
+              "end_offset": 259,
+              "excerpt": "鼹鼠"
+            },
+            {
+              "chapter_id": "CH-0006",
+              "path": "01-source-preparation/chapters/CH-0006/source.txt",
+              "sha256": "fd2fe64b616f1cb239b57a23379b460d01a7da695bbcbf1bb895620d1ca8d31f",
+              "start_offset": 23,
+              "end_offset": 25,
+              "excerpt": "鼹鼠"
+            },
+            {
+              "chapter_id": "CH-0007",
+              "path": "01-source-preparation/chapters/CH-0007/source.txt",
+              "sha256": "117682e49268ebd5739a8d47b0c6a3ed7decea5a2ec4c22f6fa40e2cffb4375a",
+              "start_offset": 313,
+              "end_offset": 315,
+              "excerpt": "鼹鼠"
+            },
+            {
+              "chapter_id": "CH-0008",
+              "path": "01-source-preparation/chapters/CH-0008/source.txt",
+              "sha256": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35",
+              "start_offset": 186,
+              "end_offset": 188,
+              "excerpt": "鼹鼠"
+            },
+            {
+              "chapter_id": "CH-0014",
+              "path": "01-source-preparation/chapters/CH-0014/source.txt",
+              "sha256": "456f7e6fedea98041932c3b426909afed77b451b13fecc226621dddb72409e8a",
+              "start_offset": 671,
+              "end_offset": 673,
+              "excerpt": "鼹鼠"
+            },
+            {
+              "chapter_id": "CH-0020",
+              "path": "01-source-preparation/chapters/CH-0020/source.txt",
+              "sha256": "cf5627cd8b894b6c2a9634afaa5af188a705aed80df0076847de27aa92b11036",
+              "start_offset": 934,
+              "end_offset": 936,
+              "excerpt": "鼹鼠"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actor_id": "ACTOR-0004",
+      "canonical_name": "河鼠",
+      "aliases": [
+        {
+          "alias": "河鼠",
+          "chapter_ids": [
+            "CH-0005",
+            "CH-0006",
+            "CH-0007",
+            "CH-0008",
+            "CH-0014",
+            "CH-0020"
+          ],
+          "raw_anchors": [
+            {
+              "chapter_id": "CH-0005",
+              "path": "01-source-preparation/chapters/CH-0005/source.txt",
+              "sha256": "a373ab3bc12482d0d806641542f00a45dd19213391e85b969120ab757e8514da",
+              "start_offset": 272,
+              "end_offset": 274,
+              "excerpt": "河鼠"
+            },
+            {
+              "chapter_id": "CH-0006",
+              "path": "01-source-preparation/chapters/CH-0006/source.txt",
+              "sha256": "fd2fe64b616f1cb239b57a23379b460d01a7da695bbcbf1bb895620d1ca8d31f",
+              "start_offset": 596,
+              "end_offset": 598,
+              "excerpt": "河鼠"
+            },
+            {
+              "chapter_id": "CH-0007",
+              "path": "01-source-preparation/chapters/CH-0007/source.txt",
+              "sha256": "117682e49268ebd5739a8d47b0c6a3ed7decea5a2ec4c22f6fa40e2cffb4375a",
+              "start_offset": 431,
+              "end_offset": 433,
+              "excerpt": "河鼠"
+            },
+            {
+              "chapter_id": "CH-0008",
+              "path": "01-source-preparation/chapters/CH-0008/source.txt",
+              "sha256": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35",
+              "start_offset": 166,
+              "end_offset": 168,
+              "excerpt": "河鼠"
+            },
+            {
+              "chapter_id": "CH-0014",
+              "path": "01-source-preparation/chapters/CH-0014/source.txt",
+              "sha256": "456f7e6fedea98041932c3b426909afed77b451b13fecc226621dddb72409e8a",
+              "start_offset": 668,
+              "end_offset": 670,
+              "excerpt": "河鼠"
+            },
+            {
+              "chapter_id": "CH-0020",
+              "path": "01-source-preparation/chapters/CH-0020/source.txt",
+              "sha256": "cf5627cd8b894b6c2a9634afaa5af188a705aed80df0076847de27aa92b11036",
+              "start_offset": 11,
+              "end_offset": 13,
+              "excerpt": "河鼠"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actor_id": "ACTOR-0005",
+      "canonical_name": "獾",
+      "aliases": [
+        {
+          "alias": "獾",
+          "chapter_ids": [
+            "CH-0006",
+            "CH-0007",
+            "CH-0008",
+            "CH-0011",
+            "CH-0012",
+            "CH-0013",
+            "CH-0014",
+            "CH-0020"
+          ],
+          "raw_anchors": [
+            {
+              "chapter_id": "CH-0006",
+              "path": "01-source-preparation/chapters/CH-0006/source.txt",
+              "sha256": "fd2fe64b616f1cb239b57a23379b460d01a7da695bbcbf1bb895620d1ca8d31f",
+              "start_offset": 215,
+              "end_offset": 216,
+              "excerpt": "獾"
+            },
+            {
+              "chapter_id": "CH-0007",
+              "path": "01-source-preparation/chapters/CH-0007/source.txt",
+              "sha256": "117682e49268ebd5739a8d47b0c6a3ed7decea5a2ec4c22f6fa40e2cffb4375a",
+              "start_offset": 103,
+              "end_offset": 104,
+              "excerpt": "獾"
+            },
+            {
+              "chapter_id": "CH-0008",
+              "path": "01-source-preparation/chapters/CH-0008/source.txt",
+              "sha256": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35",
+              "start_offset": 227,
+              "end_offset": 228,
+              "excerpt": "獾"
+            },
+            {
+              "chapter_id": "CH-0011",
+              "path": "01-source-preparation/chapters/CH-0011/source.txt",
+              "sha256": "9a365f333590e313050dbd9cd0ec950dd53bcd80f20c51ab51cf42da8a5444cf",
+              "start_offset": 80,
+              "end_offset": 81,
+              "excerpt": "獾"
+            },
+            {
+              "chapter_id": "CH-0012",
+              "path": "01-source-preparation/chapters/CH-0012/source.txt",
+              "sha256": "f8f0b2f515dfc42b424b0b5c43984ee4bec48289f75127bd91eb46e21e23f6d4",
+              "start_offset": 251,
+              "end_offset": 252,
+              "excerpt": "獾"
+            },
+            {
+              "chapter_id": "CH-0013",
+              "path": "01-source-preparation/chapters/CH-0013/source.txt",
+              "sha256": "b473efa90f380476227e5b1e9a3466e98eff83de522bdac23dbdbe5ccc3c49d9",
+              "start_offset": 114,
+              "end_offset": 115,
+              "excerpt": "獾"
+            },
+            {
+              "chapter_id": "CH-0014",
+              "path": "01-source-preparation/chapters/CH-0014/source.txt",
+              "sha256": "456f7e6fedea98041932c3b426909afed77b451b13fecc226621dddb72409e8a",
+              "start_offset": 1891,
+              "end_offset": 1892,
+              "excerpt": "獾"
+            },
+            {
+              "chapter_id": "CH-0020",
+              "path": "01-source-preparation/chapters/CH-0020/source.txt",
+              "sha256": "cf5627cd8b894b6c2a9634afaa5af188a705aed80df0076847de27aa92b11036",
+              "start_offset": 938,
+              "end_offset": 939,
+              "excerpt": "獾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actor_id": "ACTOR-0006",
+      "canonical_name": "蛤蟆的父亲",
+      "aliases": [
+        {
+          "alias": "父亲",
+          "chapter_ids": [
+            "CH-0008",
+            "CH-0010",
+            "CH-0011",
+            "CH-0013",
+            "CH-0016",
+            "CH-0018"
+          ],
+          "raw_anchors": [
+            {
+              "chapter_id": "CH-0008",
+              "path": "01-source-preparation/chapters/CH-0008/source.txt",
+              "sha256": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35",
+              "start_offset": 277,
+              "end_offset": 279,
+              "excerpt": "父亲"
+            },
+            {
+              "chapter_id": "CH-0010",
+              "path": "01-source-preparation/chapters/CH-0010/source.txt",
+              "sha256": "6c40e1d63d433207ed991ee126ea4124e558df1fbfc26fcd8d2b220ba9dcf754",
+              "start_offset": 158,
+              "end_offset": 160,
+              "excerpt": "父亲"
+            },
+            {
+              "chapter_id": "CH-0011",
+              "path": "01-source-preparation/chapters/CH-0011/source.txt",
+              "sha256": "9a365f333590e313050dbd9cd0ec950dd53bcd80f20c51ab51cf42da8a5444cf",
+              "start_offset": 75,
+              "end_offset": 77,
+              "excerpt": "父亲"
+            },
+            {
+              "chapter_id": "CH-0013",
+              "path": "01-source-preparation/chapters/CH-0013/source.txt",
+              "sha256": "b473efa90f380476227e5b1e9a3466e98eff83de522bdac23dbdbe5ccc3c49d9",
+              "start_offset": 2089,
+              "end_offset": 2091,
+              "excerpt": "父亲"
+            },
+            {
+              "chapter_id": "CH-0016",
+              "path": "01-source-preparation/chapters/CH-0016/source.txt",
+              "sha256": "5eac2c09d47bfd7ade2d501703446690bd2c24bbfe3baf16058081b35c3648f5",
+              "start_offset": 198,
+              "end_offset": 200,
+              "excerpt": "父亲"
+            },
+            {
+              "chapter_id": "CH-0018",
+              "path": "01-source-preparation/chapters/CH-0018/source.txt",
+              "sha256": "92ae0294a5892c0fda663609268cdcc6eb14b4c03ea85c29753c119f5c03fbd8",
+              "start_offset": 2152,
+              "end_offset": 2154,
+              "excerpt": "父亲"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actor_id": "ACTOR-0007",
+      "canonical_name": "蛤蟆的母亲",
+      "aliases": [
+        {
+          "alias": "母亲",
+          "chapter_ids": [
+            "CH-0010",
+            "CH-0016"
+          ],
+          "raw_anchors": [
+            {
+              "chapter_id": "CH-0010",
+              "path": "01-source-preparation/chapters/CH-0010/source.txt",
+              "sha256": "6c40e1d63d433207ed991ee126ea4124e558df1fbfc26fcd8d2b220ba9dcf754",
+              "start_offset": 332,
+              "end_offset": 334,
+              "excerpt": "母亲"
+            },
+            {
+              "chapter_id": "CH-0016",
+              "path": "01-source-preparation/chapters/CH-0016/source.txt",
+              "sha256": "5eac2c09d47bfd7ade2d501703446690bd2c24bbfe3baf16058081b35c3648f5",
+              "start_offset": 223,
+              "end_offset": 225,
+              "excerpt": "母亲"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-000001",
+      "actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0002"
+      ],
+      "type": "来访者与咨询师",
+      "evidence_atom_ids": [
+        "ATOM-SRC-0010",
+        "ATOM-SRC-0044",
+        "ATOM-SRC-0049"
+      ]
+    },
+    {
+      "relationship_id": "REL-000002",
+      "actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0003",
+        "ACTOR-0004",
+        "ACTOR-0005"
+      ],
+      "type": "朋友与援助网络",
+      "evidence_atom_ids": [
+        "ATOM-SRC-0008",
+        "ATOM-SRC-0032",
+        "ATOM-SRC-0050"
+      ]
+    },
+    {
+      "relationship_id": "REL-000003",
+      "actor_ids": [
+        "ACTOR-0001",
+        "ACTOR-0006",
+        "ACTOR-0007"
+      ],
+      "type": "亲子与内化影响",
+      "evidence_atom_ids": [
+        "ATOM-SRC-0019",
+        "ATOM-SRC-0036"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "sequence": 1,
+      "label": "危机被发现",
+      "atom_ids": [
+        "ATOM-SRC-0003",
+        "ATOM-SRC-0004",
+        "ATOM-SRC-0005",
+        "ATOM-SRC-0006",
+        "ATOM-SRC-0007",
+        "ATOM-SRC-0008"
+      ]
+    },
+    {
+      "sequence": 2,
+      "label": "建立自愿咨询",
+      "atom_ids": [
+        "ATOM-SRC-0009",
+        "ATOM-SRC-0010",
+        "ATOM-SRC-0011"
+      ]
+    },
+    {
+      "sequence": 3,
+      "label": "识别抑郁与儿童状态",
+      "atom_ids": [
+        "ATOM-SRC-0012",
+        "ATOM-SRC-0013",
+        "ATOM-SRC-0014",
+        "ATOM-SRC-0015",
+        "ATOM-SRC-0016",
+        "ATOM-SRC-0017"
+      ]
+    },
+    {
+      "sequence": 4,
+      "label": "追溯童年与防御",
+      "atom_ids": [
+        "ATOM-SRC-0018",
+        "ATOM-SRC-0019",
+        "ATOM-SRC-0020",
+        "ATOM-SRC-0021",
+        "ATOM-SRC-0022",
+        "ATOM-SRC-0023"
+      ]
+    },
+    {
+      "sequence": 5,
+      "label": "现实冲突检验自主",
+      "atom_ids": [
+        "ATOM-SRC-0024",
+        "ATOM-SRC-0025",
+        "ATOM-SRC-0026",
+        "ATOM-SRC-0027",
+        "ATOM-SRC-0028",
+        "ATOM-SRC-0029",
+        "ATOM-SRC-0030",
+        "ATOM-SRC-0031",
+        "ATOM-SRC-0032"
+      ]
+    },
+    {
+      "sequence": 6,
+      "label": "承担责任并整合人生",
+      "atom_ids": [
+        "ATOM-SRC-0033",
+        "ATOM-SRC-0034",
+        "ATOM-SRC-0035",
+        "ATOM-SRC-0036",
+        "ATOM-SRC-0037",
+        "ATOM-SRC-0038",
+        "ATOM-SRC-0039",
+        "ATOM-SRC-0040",
+        "ATOM-SRC-0041",
+        "ATOM-SRC-0042"
+      ]
+    },
+    {
+      "sequence": 7,
+      "label": "情感对峙与独立",
+      "atom_ids": [
+        "ATOM-SRC-0043",
+        "ATOM-SRC-0044",
+        "ATOM-SRC-0045"
+      ]
+    },
+    {
+      "sequence": 8,
+      "label": "康复确认与新生",
+      "atom_ids": [
+        "ATOM-SRC-0046",
+        "ATOM-SRC-0047",
+        "ATOM-SRC-0048",
+        "ATOM-SRC-0049",
+        "ATOM-SRC-0054",
+        "ATOM-SRC-0055",
+        "ATOM-SRC-0056",
+        "ATOM-SRC-0057",
+        "ATOM-SRC-0050",
+        "ATOM-SRC-0051",
+        "ATOM-SRC-0052",
+        "ATOM-SRC-0053",
+        "ATOM-SRC-0058",
+        "ATOM-SRC-0059",
+        "ATOM-SRC-0060",
+        "ATOM-SRC-0061"
+      ]
+    }
+  ],
+  "plot_threads": [
+    {
+      "thread_id": "THREAD-001",
+      "label": "从抑郁危机到恢复",
+      "status": "resolved",
+      "atom_ids": [
+        "ATOM-SRC-0005",
+        "ATOM-SRC-0013",
+        "ATOM-SRC-0047",
+        "ATOM-SRC-0054",
+        "ATOM-SRC-0055",
+        "ATOM-SRC-0056",
+        "ATOM-SRC-0057"
+      ]
+    },
+    {
+      "thread_id": "THREAD-002",
+      "label": "从顺从依赖到自主负责",
+      "status": "resolved",
+      "atom_ids": [
+        "ATOM-SRC-0010",
+        "ATOM-SRC-0026",
+        "ATOM-SRC-0034",
+        "ATOM-SRC-0044"
+      ]
+    },
+    {
+      "thread_id": "THREAD-003",
+      "label": "家庭内化与自我审判",
+      "status": "integrated_not_erased",
+      "atom_ids": [
+        "ATOM-SRC-0019",
+        "ATOM-SRC-0029",
+        "ATOM-SRC-0049"
+      ]
+    },
+    {
+      "thread_id": "THREAD-004",
+      "label": "活力与表演欲的重新安置",
+      "status": "resolved",
+      "atom_ids": [
+        "ATOM-SRC-0039",
+        "ATOM-SRC-0053",
+        "ATOM-SRC-0058"
+      ]
+    }
+  ],
+  "unresolved_ambiguities": [
+    {
+      "ambiguity_id": "AMB-GLOBAL-001",
+      "description": "结尾显示显著康复，但文本没有承诺未来永不复发；只能确认当下面谈终止时的状态。",
+      "chapter_ids": [
+        "CH-0019",
+        "CH-0020"
+      ]
+    }
+  ],
+  "climax_atom_id": "ATOM-SRC-0044",
+  "climax_rationale": "蛤蟆首次把长期压抑的愤怒直接表达给苍鹭，同时保持自控、拒绝撤回立场；该行动使咨询关系从依赖转向独立，并在最终面谈中被明确回认作成长转折。",
+  "revision": 3,
+  "revision_3_audit": {
+    "existing_atoms_reviewed": 53,
+    "new_atoms_added": 8,
+    "total_atoms": 61,
+    "targeted_repairs": {
+      "ATOM-SRC-0047": [
+        "ATOM-SRC-0054",
+        "ATOM-SRC-0055",
+        "ATOM-SRC-0056",
+        "ATOM-SRC-0057"
+      ],
+      "ATOM-SRC-0050": [
+        "ATOM-SRC-0059",
+        "ATOM-SRC-0060",
+        "ATOM-SRC-0061"
+      ],
+      "ATOM-SRC-0052": [
+        "ATOM-SRC-0058"
+      ]
+    },
+    "audit_record": "00-control/worker-runs/RUN-20260804T160253754Z/TASK-STEP-02-REV-003/whole-corpus-atom-audit.json"
+  }
+}

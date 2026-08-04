@@ -1,0 +1,27 @@
+{
+  "approved_cards_sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51",
+  "entities": [
+    {"entity_id":"CHAR-001","provisional_id":"PROV-0001","candidate_id":"CAND-0001","kind":"character","label":"蛤蟆","scene_ids":["SCENE-0001","SCENE-0003","SCENE-0008","SCENE-0010","SCENE-0012","SCENE-0015","SCENE-0018","SCENE-0019","SCENE-0021","SCENE-0024","SCENE-0027","SCENE-0030","SCENE-0031","SCENE-0032","SCENE-0033","SCENE-0036","SCENE-0040","SCENE-0043","SCENE-0044","SCENE-0046","SCENE-0047","SCENE-0054"]},
+    {"entity_id":"CHAR-002","provisional_id":"PROV-0002","candidate_id":"CAND-0002","kind":"character","label":"苍鹭","scene_ids":["SCENE-0001","SCENE-0010","SCENE-0012","SCENE-0015","SCENE-0019","SCENE-0021","SCENE-0027","SCENE-0033","SCENE-0036","SCENE-0040","SCENE-0043","SCENE-0044","SCENE-0047"]},
+    {"entity_id":"CHAR-003","provisional_id":"PROV-0003","candidate_id":"CAND-0003","kind":"character","label":"鼹鼠","scene_ids":["SCENE-0003","SCENE-0006","SCENE-0008","SCENE-0032","SCENE-0054"]},
+    {"entity_id":"CHAR-004","provisional_id":"PROV-0004","candidate_id":"CAND-0004","kind":"character","label":"河鼠","scene_ids":["SCENE-0006","SCENE-0008","SCENE-0032","SCENE-0054"]},
+    {"entity_id":"CHAR-005","provisional_id":"PROV-0005","candidate_id":"CAND-0005","kind":"character","label":"獾","scene_ids":["SCENE-0008","SCENE-0024","SCENE-0032","SCENE-0054"]},
+    {"entity_id":"CHAR-006","provisional_id":"PROV-0006","candidate_id":"CAND-0006","kind":"character","label":"蛤蟆父亲（记忆形象）","scene_ids":["SCENE-0019","SCENE-0036"]},
+    {"entity_id":"LOC-001","provisional_id":"PROV-0007","candidate_id":"CAND-0009","kind":"location","label":"苍鹭小筑咨询室","scene_ids":["SCENE-0001","SCENE-0010","SCENE-0012","SCENE-0015","SCENE-0019","SCENE-0021","SCENE-0027","SCENE-0033","SCENE-0036","SCENE-0040","SCENE-0043","SCENE-0044","SCENE-0047"]},
+    {"entity_id":"LOC-002","provisional_id":"PROV-0008","candidate_id":"CAND-0010","kind":"location","label":"蛤蟆庄园","scene_ids":["SCENE-0003","SCENE-0008","SCENE-0018","SCENE-0024"]},
+    {"entity_id":"LOC-003","provisional_id":"PROV-0009","candidate_id":"CAND-0011","kind":"location","label":"河鼠河岸居所","scene_ids":["SCENE-0006","SCENE-0032"]},
+    {"entity_id":"PROP-001","provisional_id":"PROV-0010","candidate_id":"CAND-0015","kind":"prop","label":"刊有咨询广告的本地周报","scene_ids":["SCENE-0006"]},
+    {"entity_id":"PROP-002","provisional_id":"PROV-0011","candidate_id":"CAND-0016","kind":"prop","label":"咨询挂纸板与蜡笔（含情绪温度计/顺从列表）","scene_ids":["SCENE-0012","SCENE-0019","SCENE-0021","SCENE-0040","SCENE-0047"]},
+    {"entity_id":"PROP-003","provisional_id":"PROV-0012","candidate_id":"CAND-0017","kind":"prop","label":"泛黄家庭相册","scene_ids":["SCENE-0018"]},
+    {"entity_id":"PROP-004","provisional_id":"PROV-0013","candidate_id":"CAND-0018","kind":"prop","label":"旧单人赛艇与船桨","scene_ids":["SCENE-0030"]},
+    {"entity_id":"PROP-005","provisional_id":"PROV-0014","candidate_id":"CAND-0019","kind":"prop","label":"写给獾的拒绝辞职便条","scene_ids":["SCENE-0031"]},
+    {"entity_id":"PROP-006","provisional_id":"PROV-0015","candidate_id":"CAND-0020","kind":"prop","label":"庄园与附带地产账目","scene_ids":["SCENE-0046"]},
+    {"entity_id":"COSTUME-001","provisional_id":"PROV-0016","candidate_id":"CAND-0025","kind":"costume","label":"蛤蟆低谷旧毛衣","scene_ids":["SCENE-0003","SCENE-0008"]},
+    {"entity_id":"COSTUME-002","provisional_id":"PROV-0017","candidate_id":"CAND-0026","kind":"costume","label":"蛤蟆恢复期花呢常服","scene_ids":["SCENE-0001","SCENE-0010","SCENE-0012","SCENE-0015","SCENE-0018","SCENE-0019","SCENE-0021","SCENE-0024","SCENE-0027","SCENE-0030","SCENE-0031","SCENE-0032","SCENE-0033","SCENE-0036","SCENE-0040","SCENE-0043","SCENE-0044","SCENE-0046","SCENE-0047","SCENE-0054"]},
+    {"entity_id":"COSTUME-003","provisional_id":"PROV-0018","candidate_id":"CAND-0027","kind":"costume","label":"苍鹭咨询师常服","scene_ids":["SCENE-0001","SCENE-0010","SCENE-0012","SCENE-0015","SCENE-0019","SCENE-0021","SCENE-0027","SCENE-0033","SCENE-0036","SCENE-0040","SCENE-0043","SCENE-0044","SCENE-0047"]},
+    {"entity_id":"COSTUME-004","provisional_id":"PROV-0019","candidate_id":"CAND-0028","kind":"costume","label":"鼹鼠黑色吸烟服","scene_ids":["SCENE-0003","SCENE-0006","SCENE-0008","SCENE-0032","SCENE-0054"]},
+    {"entity_id":"COSTUME-005","provisional_id":"PROV-0020","candidate_id":"CAND-0029","kind":"costume","label":"河鼠河岸常服","scene_ids":["SCENE-0006","SCENE-0008","SCENE-0032","SCENE-0054"]},
+    {"entity_id":"COSTUME-006","provisional_id":"PROV-0021","candidate_id":"CAND-0030","kind":"costume","label":"獾乡绅常服","scene_ids":["SCENE-0008","SCENE-0024","SCENE-0032","SCENE-0054"]},
+    {"entity_id":"COSTUME-007","provisional_id":"PROV-0022","candidate_id":"CAND-0031","kind":"costume","label":"蛤蟆父亲正式服装","scene_ids":["SCENE-0019","SCENE-0036"]}
+  ]
+}

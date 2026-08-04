@@ -1,0 +1,108 @@
+{
+  "run_id": "RUN-20260804T161253164Z",
+  "task_id": "TASK-STEP-03",
+  "step": 3,
+  "worker": "ebook-adaptation-design-story",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "inputs": [
+    {
+      "path": "project-config.json",
+      "sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96"
+    },
+    {
+      "path": "workflow-state.json",
+      "sha256": "cb8ca8f562a9bde2cf7c1ebd05cc6420972a73b40b857504c2aab67edcd177a1"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "008c88030a32b448b6fb04ba9912843349e897b68bea9a0cedf67af242c454ed"
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-006.json",
+      "sha256": "af56a317b14e1db8a33c4b392bcb27fcf728f4cd2026e2f56dc8d731df6c3ae1"
+    },
+    {
+      "path": "02-story-understanding/story-understanding-review.md",
+      "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"
+    },
+    {
+      "path": "02-story-understanding/data/story-understanding-freeze.json",
+      "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"
+    },
+    {
+      "path": "02-story-understanding/data/global-registers.json",
+      "sha256": "afcf0b312ddcc47faf2e3dfc4bb4a36b1a2314b9a371971552dd8ad60c0db4e7"
+    },
+    {
+      "path": "02-story-understanding/data/claim-support-audit.jsonl",
+      "sha256": "9f4038c45b3ea0d05ebc6d0990da9c4267c4e47610e9fe8418d595fd6a12b58b"
+    }
+  ],
+  "upstream_approval_decision_id": "DEC-V3-006",
+  "upstream_approval": {
+    "review_item": "story_understanding",
+    "artifact": {
+      "path": "02-story-understanding/story-understanding-review.md",
+      "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"
+    },
+    "freeze_manifest": {
+      "path": "02-story-understanding/data/story-understanding-freeze.json",
+      "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"
+    },
+    "climax_atom_id": "ATOM-SRC-0044"
+  },
+  "confirmed_configuration": {
+    "adaptation_scope": "whole_book",
+    "adaptation_mode": "source_locked_limited_adaptation"
+  },
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-design-story"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\03-adaptation-design",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T161253164Z\\TASK-STEP-03"
+  ],
+  "exclusive_scope": {
+    "source_atom_ids": [
+      "ATOM-SRC-0001",
+      "ATOM-SRC-0061"
+    ],
+    "arc_ids": [
+      "ARC-001",
+      "ARC-999"
+    ],
+    "beat_ids": [
+      "BEAT-0001",
+      "BEAT-9999"
+    ],
+    "bridge_ids": [
+      "ATOM-ADP-0001",
+      "ATOM-ADP-9999"
+    ]
+  },
+  "expected_artifacts": [
+    "03-adaptation-design/adaptation-design-overview.md",
+    "03-adaptation-design/data/relation-graph.json",
+    "03-adaptation-design/data/arc-index.json",
+    "03-adaptation-design/data/atom-dispositions.jsonl",
+    "03-adaptation-design/data/source-to-beat-map.jsonl",
+    "03-adaptation-design/data/omission-register.jsonl",
+    "03-adaptation-design/data/bridge-claims.jsonl",
+    "03-adaptation-design/arcs/ARC-*/story-foundation.md",
+    "03-adaptation-design/arcs/ARC-*/beats.jsonl",
+    "03-adaptation-design/arcs/ARC-*/continuity.json",
+    "03-adaptation-design/arcs/ARC-*/manifest.json",
+    "00-control/worker-runs/RUN-20260804T161253164Z/TASK-STEP-03/validation.json",
+    "00-control/worker-runs/RUN-20260804T161253164Z/TASK-STEP-03/handoff.json"
+  ],
+  "controller_gate_handshake": {
+    "reason": "Official Step 3 validator requires controller-owned step_03=completed before it can pass, while the worker contract asks validation before requesting completion.",
+    "phase_1": "Create all Step 3 candidate artifacts and run a read-only preflight. If the only remaining error is 'step 3 must auto-complete', report candidate paths/hashes and wait.",
+    "phase_2": "After controller sets step_03=completed, run official validator read-only and write validation/handoff in task directory."
+  },
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 3",
+  "stop_condition": "After content candidate is ready, wait for controller gate. Return candidate_ready only after official validator passes. Do not create a review decision, ask user to approve Step 3, or enter Step 4."
+}

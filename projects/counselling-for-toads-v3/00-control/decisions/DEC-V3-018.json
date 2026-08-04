@@ -1,0 +1,9 @@
+{
+  "decision_id": "DEC-V3-018",
+  "field": "visual_brief.aspect_ratio",
+  "value": "9:16",
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:57:40.909Z",
+  "implementation_note": "优先抖音全屏消费；通过分层构图、景别变化与字幕安全区处理横向空间。"
+}

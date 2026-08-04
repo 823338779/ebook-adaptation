@@ -1,0 +1,572 @@
+{
+  "review_item": "video_task_package",
+  "screenplay_approval": {
+    "step": 4,
+    "review_item": "screenplay",
+    "path": "04-screenplay/screenplay-review.md",
+    "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70",
+    "decision_id": "DEC-V3-012"
+  },
+  "entity_approval_artifacts": [
+    {
+      "step": 5,
+      "review_item": "entity_bible",
+      "path": "05-entity-bible/entity-bible-review.md",
+      "sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d",
+      "decision_id": "DEC-V3-016"
+    },
+    {
+      "step": 5,
+      "review_item": "entity_bible",
+      "path": "05-entity-bible/data/provisional-entity-cards.jsonl",
+      "sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51",
+      "decision_id": "DEC-V3-016"
+    },
+    {
+      "step": 5,
+      "review_item": "entity_bible",
+      "path": "05-entity-bible/entity-bible.md",
+      "sha256": "183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1",
+      "decision_id": "DEC-V3-016"
+    }
+  ],
+  "semantic_action_claims_sha256": "830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2",
+  "entity_registry_sha256": "5687169782d2207afe5b817ff7d5a963cf7db25a9afa28c0ecd615f9e26cf6df",
+  "entity_cards_sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51",
+  "scene_backfill_sha256": "fdab590dc7162d160f9730c65f21f861b8fe077615b57e546ed9e91b295bb821",
+  "shot_index_sha256": "17dd99aee1e57c5d72d5fd7fd150a33025e6c1066ed65ce885d175ee8dca6ba6",
+  "node_index_sha256": "56a100b22da95ba208d6c55c173e22885705f61807c56646f8c97866d3bc4ecc",
+  "node_manifests": [
+    {
+      "node_id": "NODE-000001",
+      "path": "06-video-task-package/nodes/NODE-000001/manifest.json",
+      "sha256": "d2ffcac94ac37b875d7b368090747e530cb4d5cc10753e9e489f2cf96dc92bd8"
+    },
+    {
+      "node_id": "NODE-000002",
+      "path": "06-video-task-package/nodes/NODE-000002/manifest.json",
+      "sha256": "6789ee8fc2e480d256c8b1ae32addb2270142a1dc70a1c158f4b19c01e0e2757"
+    },
+    {
+      "node_id": "NODE-000003",
+      "path": "06-video-task-package/nodes/NODE-000003/manifest.json",
+      "sha256": "91031bb970ae268a3b4e9163c37b7df8fbab0b10209a3ef178bb6ceb489bc3fe"
+    },
+    {
+      "node_id": "NODE-000004",
+      "path": "06-video-task-package/nodes/NODE-000004/manifest.json",
+      "sha256": "cfbe716f924f4cb4f6c19220d37986ffa034ab64ded943eaeb0e6d94578ebf58"
+    },
+    {
+      "node_id": "NODE-000005",
+      "path": "06-video-task-package/nodes/NODE-000005/manifest.json",
+      "sha256": "e2502a9c580b8efb5e22100981c10a640e8d0d67078989222e6ed1cd8d846664"
+    },
+    {
+      "node_id": "NODE-000006",
+      "path": "06-video-task-package/nodes/NODE-000006/manifest.json",
+      "sha256": "f790f2bf9d104991cff458fc997c18509dcf0dc4351cea3419e89adfcdf34f98"
+    },
+    {
+      "node_id": "NODE-000007",
+      "path": "06-video-task-package/nodes/NODE-000007/manifest.json",
+      "sha256": "4e99d7619161a77003eca1930943a431b59a2b5f212607dc5fc4d2e68cd0c75e"
+    },
+    {
+      "node_id": "NODE-000008",
+      "path": "06-video-task-package/nodes/NODE-000008/manifest.json",
+      "sha256": "abf87da353e543f9a9fb01dc358d50c9678ddaa0f94800dd69d7ceac2917360d"
+    },
+    {
+      "node_id": "NODE-000009",
+      "path": "06-video-task-package/nodes/NODE-000009/manifest.json",
+      "sha256": "d535549bf490df3cb531dab57132bcd2af4e21bc17af9d54ea22bd6c2d63d0b3"
+    },
+    {
+      "node_id": "NODE-000010",
+      "path": "06-video-task-package/nodes/NODE-000010/manifest.json",
+      "sha256": "e3d2663f10ad5749c9e53460dd53d0f99085c8b80141398e9281518b874d0c99"
+    },
+    {
+      "node_id": "NODE-000011",
+      "path": "06-video-task-package/nodes/NODE-000011/manifest.json",
+      "sha256": "4ba0b6f7a25ecaae3001b421741b8ae040051ccbe87de2d1538a154e1990138d"
+    },
+    {
+      "node_id": "NODE-000012",
+      "path": "06-video-task-package/nodes/NODE-000012/manifest.json",
+      "sha256": "80edf6c1945c70b88fe6a3db70238d931aefc0f9784fbd3df48922a93830e7c2"
+    },
+    {
+      "node_id": "NODE-000013",
+      "path": "06-video-task-package/nodes/NODE-000013/manifest.json",
+      "sha256": "bc80bceac5d9bd4f9b214a3ee366f58c0c85596eeffe801dc50ac86b45d1e942"
+    },
+    {
+      "node_id": "NODE-000014",
+      "path": "06-video-task-package/nodes/NODE-000014/manifest.json",
+      "sha256": "d710cd7c9a013e135b43fe6511f41865dd8e2a106dca626935e5ff7ea282399b"
+    },
+    {
+      "node_id": "NODE-000015",
+      "path": "06-video-task-package/nodes/NODE-000015/manifest.json",
+      "sha256": "91d73d8cee66a6f780f7d2f3d61a4b1cfbbd8b0e893a5af81776390b6bebb90b"
+    },
+    {
+      "node_id": "NODE-000016",
+      "path": "06-video-task-package/nodes/NODE-000016/manifest.json",
+      "sha256": "298f356dda707cf9d62b5ac17ffa73b60648fd1cdc4db7800b1b8f7d523fdafa"
+    },
+    {
+      "node_id": "NODE-000017",
+      "path": "06-video-task-package/nodes/NODE-000017/manifest.json",
+      "sha256": "4bcdc0b94188f4ba8305dbf0d4d5a319de68e7afdc4dff6386fd9410fe6528ad"
+    },
+    {
+      "node_id": "NODE-000018",
+      "path": "06-video-task-package/nodes/NODE-000018/manifest.json",
+      "sha256": "e553929f6c62b104f9aabc4db2a1976355cc3d7b78f1174ae6576ccecf6efd9f"
+    },
+    {
+      "node_id": "NODE-000019",
+      "path": "06-video-task-package/nodes/NODE-000019/manifest.json",
+      "sha256": "bc8c8d751806d04be083983aa95340d293a9de33b67215601a1dab1b7f7f9ba1"
+    },
+    {
+      "node_id": "NODE-000020",
+      "path": "06-video-task-package/nodes/NODE-000020/manifest.json",
+      "sha256": "35ce36e3fb905f9032d883eb6e15758e7f04b9272e58e1fe95b9e45f27174e63"
+    },
+    {
+      "node_id": "NODE-000021",
+      "path": "06-video-task-package/nodes/NODE-000021/manifest.json",
+      "sha256": "c3765598adc3b635b087a902c9842d345a6fc175b26c4fd70a2c4db6d5488cb1"
+    },
+    {
+      "node_id": "NODE-000022",
+      "path": "06-video-task-package/nodes/NODE-000022/manifest.json",
+      "sha256": "a70d13c5607dee6bf690c89b5b1d3aaf5bf668282595eec168c8117b2696e30d"
+    },
+    {
+      "node_id": "NODE-000023",
+      "path": "06-video-task-package/nodes/NODE-000023/manifest.json",
+      "sha256": "03351869535fcceef522982d8a13245a0d9afa32910db294e9728b7208cba2df"
+    },
+    {
+      "node_id": "NODE-000024",
+      "path": "06-video-task-package/nodes/NODE-000024/manifest.json",
+      "sha256": "cfee60c9d1853e46406a15a80af11cf9d8f15352dde36daa5c73228c111fc497"
+    },
+    {
+      "node_id": "NODE-000025",
+      "path": "06-video-task-package/nodes/NODE-000025/manifest.json",
+      "sha256": "b99ce3f02699241077e8066f59735668b4f6fad2686b82decef6fe892f234c3d"
+    },
+    {
+      "node_id": "NODE-000026",
+      "path": "06-video-task-package/nodes/NODE-000026/manifest.json",
+      "sha256": "c6672c4e65ea5ada49bbd390ac55473a69112bbf6e434c8b8cb75fab5f284201"
+    },
+    {
+      "node_id": "NODE-000027",
+      "path": "06-video-task-package/nodes/NODE-000027/manifest.json",
+      "sha256": "bb04e75a8197a2cb388350de1a20a8ec79f9596d789ca452ca2e74dff832577b"
+    },
+    {
+      "node_id": "NODE-000028",
+      "path": "06-video-task-package/nodes/NODE-000028/manifest.json",
+      "sha256": "a8884b8aa27228d8bc82d98fbb44565cdd63c1df9b3fd508c0a33421cac23948"
+    },
+    {
+      "node_id": "NODE-000029",
+      "path": "06-video-task-package/nodes/NODE-000029/manifest.json",
+      "sha256": "609c522640346ea5c46995c7a7c22ae99a9a6cdaab2361173acd7380716e1eec"
+    },
+    {
+      "node_id": "NODE-000030",
+      "path": "06-video-task-package/nodes/NODE-000030/manifest.json",
+      "sha256": "2bdc60d5d4b621cd50f84ebf7cedab1d79d4d90d7cd83181f28b16fcfdcd0c25"
+    },
+    {
+      "node_id": "NODE-000031",
+      "path": "06-video-task-package/nodes/NODE-000031/manifest.json",
+      "sha256": "99f3ef3eb22edb04342326adbbdef1a24446644ec64027c27c69d4841ad462fe"
+    },
+    {
+      "node_id": "NODE-000032",
+      "path": "06-video-task-package/nodes/NODE-000032/manifest.json",
+      "sha256": "583be272499594e6b9a27dc2d32b79883ce015f7ec081c11c3d872c00fb09d94"
+    },
+    {
+      "node_id": "NODE-000033",
+      "path": "06-video-task-package/nodes/NODE-000033/manifest.json",
+      "sha256": "905780f447db5934ee91049665224bad2c9f21e59c6fb48659e4d174e9e2d229"
+    },
+    {
+      "node_id": "NODE-000034",
+      "path": "06-video-task-package/nodes/NODE-000034/manifest.json",
+      "sha256": "a73763df9b63e732406385021d23e7deb41546df1fdefa4ce5232adea6b99b52"
+    },
+    {
+      "node_id": "NODE-000035",
+      "path": "06-video-task-package/nodes/NODE-000035/manifest.json",
+      "sha256": "e696793d490fa55f4c1c8d63797081abfec186c9d22670643f14610fab013966"
+    },
+    {
+      "node_id": "NODE-000036",
+      "path": "06-video-task-package/nodes/NODE-000036/manifest.json",
+      "sha256": "30a34afde3bbae29783275f7f32ce5f79ed301b4b7dd98e8933e53b79a38ef7d"
+    },
+    {
+      "node_id": "NODE-000037",
+      "path": "06-video-task-package/nodes/NODE-000037/manifest.json",
+      "sha256": "5639b605a518185214053cf95a269cbcb212b9a7e5356d658b15a39975717d66"
+    },
+    {
+      "node_id": "NODE-000038",
+      "path": "06-video-task-package/nodes/NODE-000038/manifest.json",
+      "sha256": "1a15aaa7b8432edf3a0d5ee51fbbaa48deb97fa4ad4d7f665e7eafff3da407b0"
+    },
+    {
+      "node_id": "NODE-000039",
+      "path": "06-video-task-package/nodes/NODE-000039/manifest.json",
+      "sha256": "7790fcd253cb76418b2bc11dca3d6c9f6a8cfdfb0b550bf4b800001f6c9b1c4a"
+    },
+    {
+      "node_id": "NODE-000040",
+      "path": "06-video-task-package/nodes/NODE-000040/manifest.json",
+      "sha256": "e9fdadcff6f04f110e828ca9b8b3cfa9fc143b8a9565e0a5321fe18d29c717b5"
+    },
+    {
+      "node_id": "NODE-000041",
+      "path": "06-video-task-package/nodes/NODE-000041/manifest.json",
+      "sha256": "50fd2932138f0696a2a188ea22390807c6433837b17b76fc556035b9089f50e9"
+    },
+    {
+      "node_id": "NODE-000042",
+      "path": "06-video-task-package/nodes/NODE-000042/manifest.json",
+      "sha256": "3641c9174a169f79fecc9525ac2d1f26a0616949d2906a8cee8910466b89cb6b"
+    },
+    {
+      "node_id": "NODE-000043",
+      "path": "06-video-task-package/nodes/NODE-000043/manifest.json",
+      "sha256": "ee6be76918099ae7304e86f33024b8ff7f39ab0e675d9e0707c42886125e2c0b"
+    },
+    {
+      "node_id": "NODE-000044",
+      "path": "06-video-task-package/nodes/NODE-000044/manifest.json",
+      "sha256": "1c8093fd36251ac9c645714673c6de63f88b9dc910d685b169d84d0157c8bb94"
+    },
+    {
+      "node_id": "NODE-000045",
+      "path": "06-video-task-package/nodes/NODE-000045/manifest.json",
+      "sha256": "0c4ef60a106bb4134f271f22086c90db7872c9be96051d9326c8781da22a8bd3"
+    },
+    {
+      "node_id": "NODE-000046",
+      "path": "06-video-task-package/nodes/NODE-000046/manifest.json",
+      "sha256": "c5ab10dae16443002a06ca5fcae85818aed91e109074837acd9b7b30eb70a2c8"
+    },
+    {
+      "node_id": "NODE-000047",
+      "path": "06-video-task-package/nodes/NODE-000047/manifest.json",
+      "sha256": "6905af02dda0be683a515eb1700960297311c92112364ed5ef945fa76e550227"
+    },
+    {
+      "node_id": "NODE-000048",
+      "path": "06-video-task-package/nodes/NODE-000048/manifest.json",
+      "sha256": "8aafb26ba726c337ad0d546afa86dd852fca3a782cef8715fb8c0905ae69ea19"
+    },
+    {
+      "node_id": "NODE-000049",
+      "path": "06-video-task-package/nodes/NODE-000049/manifest.json",
+      "sha256": "0519819e790f049eabe5dae3cc8acbfe39d3377747e05e66433a9ca421d765a3"
+    },
+    {
+      "node_id": "NODE-000050",
+      "path": "06-video-task-package/nodes/NODE-000050/manifest.json",
+      "sha256": "331de977388b4c62301275cb2d027625a1db9c3ddd8b02e18c0426057ce40f2a"
+    },
+    {
+      "node_id": "NODE-000051",
+      "path": "06-video-task-package/nodes/NODE-000051/manifest.json",
+      "sha256": "2b80de185d677403bced7f796862159a13b30c769c416f7dc807a896636a4586"
+    },
+    {
+      "node_id": "NODE-000052",
+      "path": "06-video-task-package/nodes/NODE-000052/manifest.json",
+      "sha256": "2fed45171f9c4fe52664e25723db68f23a5e2ecdb9e4463dc6566844a86c436c"
+    },
+    {
+      "node_id": "NODE-000053",
+      "path": "06-video-task-package/nodes/NODE-000053/manifest.json",
+      "sha256": "2b1a349825c4ac7ef0611f048364b95df03e19805844b9846d91c6e422e37ee2"
+    },
+    {
+      "node_id": "NODE-000054",
+      "path": "06-video-task-package/nodes/NODE-000054/manifest.json",
+      "sha256": "d682462d90f5c1db2503d9b7991aa9cdb7c56da82733032e718821b8b8c034af"
+    },
+    {
+      "node_id": "NODE-000055",
+      "path": "06-video-task-package/nodes/NODE-000055/manifest.json",
+      "sha256": "7add32830a96419e80119c5a0cec6c5a3c0ad5f6ed4e42998b359ad5175fa573"
+    },
+    {
+      "node_id": "NODE-000056",
+      "path": "06-video-task-package/nodes/NODE-000056/manifest.json",
+      "sha256": "78349ada6330a8d20da6c583d248abad6b2489090c94efba5583c176112a509e"
+    },
+    {
+      "node_id": "NODE-000057",
+      "path": "06-video-task-package/nodes/NODE-000057/manifest.json",
+      "sha256": "e2c47e46e0090b5bb669d38d13430995b609edaf8f4fffe95e985aa16b1ff57f"
+    },
+    {
+      "node_id": "NODE-000058",
+      "path": "06-video-task-package/nodes/NODE-000058/manifest.json",
+      "sha256": "b4796272970afe040153f4d69d9698c171a87204133b52825b29f358221171c7"
+    },
+    {
+      "node_id": "NODE-000059",
+      "path": "06-video-task-package/nodes/NODE-000059/manifest.json",
+      "sha256": "458490e505b53bd1703f79cbade1dc0aa5629f49386c853030d5b2c0c08eb70e"
+    },
+    {
+      "node_id": "NODE-000060",
+      "path": "06-video-task-package/nodes/NODE-000060/manifest.json",
+      "sha256": "1e6f3940e361764ff9cf65e0b0299247b7ab76a770fe5826ee02eb1abe57a316"
+    },
+    {
+      "node_id": "NODE-000061",
+      "path": "06-video-task-package/nodes/NODE-000061/manifest.json",
+      "sha256": "d181b494ba5e99e7ac6851ebf3427f55e3df5be221692d5b423a77d4c4561414"
+    },
+    {
+      "node_id": "NODE-000062",
+      "path": "06-video-task-package/nodes/NODE-000062/manifest.json",
+      "sha256": "0ae67a99a5325292dfaaf030c7df93931866d95f0975d643b61149f809dc8afa"
+    },
+    {
+      "node_id": "NODE-000063",
+      "path": "06-video-task-package/nodes/NODE-000063/manifest.json",
+      "sha256": "e647cb18b92fe6c59610057418055f0a381a8bb2a6b1de1cbab79329fbb4e66d"
+    },
+    {
+      "node_id": "NODE-000064",
+      "path": "06-video-task-package/nodes/NODE-000064/manifest.json",
+      "sha256": "45893300b7d095f5e462f130eabe1e0fe754fa3ee637264753078212cdd2535a"
+    },
+    {
+      "node_id": "NODE-000065",
+      "path": "06-video-task-package/nodes/NODE-000065/manifest.json",
+      "sha256": "2aedbe3fe7a12d8c6e1d0b5873c923dbb65b56b7ecbed24964134ca68c75db6f"
+    },
+    {
+      "node_id": "NODE-000066",
+      "path": "06-video-task-package/nodes/NODE-000066/manifest.json",
+      "sha256": "724be62daa06f26d16d3f802495d5477139e30f2dc0606469eda2483ab0c41a9"
+    },
+    {
+      "node_id": "NODE-000067",
+      "path": "06-video-task-package/nodes/NODE-000067/manifest.json",
+      "sha256": "db47f596e382b1642b5629e0e06b4685bfa481c4342c0cf8d63f6caa97a2d29f"
+    },
+    {
+      "node_id": "NODE-000068",
+      "path": "06-video-task-package/nodes/NODE-000068/manifest.json",
+      "sha256": "b7ea93054dbeca7f9853ed474cae589c723e8f3caf1e19381e7c819942d51b93"
+    },
+    {
+      "node_id": "NODE-000069",
+      "path": "06-video-task-package/nodes/NODE-000069/manifest.json",
+      "sha256": "ba95c0dea45d69c48ec1d5866d954cc0faa511e50fea568d1622b5dcd4efb50f"
+    },
+    {
+      "node_id": "NODE-000070",
+      "path": "06-video-task-package/nodes/NODE-000070/manifest.json",
+      "sha256": "894ccf8a88cb7c5c3a5c775a3ff40bdf64322768a60f3bc49f51836dd9cb419c"
+    },
+    {
+      "node_id": "NODE-000071",
+      "path": "06-video-task-package/nodes/NODE-000071/manifest.json",
+      "sha256": "6d5838db8e96467783e63c23c95cec3c7d68c79bb13681a449e88f3d964515dd"
+    },
+    {
+      "node_id": "NODE-000072",
+      "path": "06-video-task-package/nodes/NODE-000072/manifest.json",
+      "sha256": "ef05c361fa66e958c8239eaace77ac6a3036d783f227e9b5855ecf4292b9e6bd"
+    },
+    {
+      "node_id": "NODE-000073",
+      "path": "06-video-task-package/nodes/NODE-000073/manifest.json",
+      "sha256": "7b099e58de1addd19695b3f42366f0ec0574f253cbd70f34f28a19987aa85ff4"
+    },
+    {
+      "node_id": "NODE-000074",
+      "path": "06-video-task-package/nodes/NODE-000074/manifest.json",
+      "sha256": "622367c8b9d15dda90b7a6e997584a89db4ecf712b19e7d2dbd8d4c445fdec1f"
+    },
+    {
+      "node_id": "NODE-000075",
+      "path": "06-video-task-package/nodes/NODE-000075/manifest.json",
+      "sha256": "4b3e9d5712fba0c960c2e9ca956b0217532b5e28e39d5be1eb7d640dfc072481"
+    },
+    {
+      "node_id": "NODE-000076",
+      "path": "06-video-task-package/nodes/NODE-000076/manifest.json",
+      "sha256": "dcfd5ed4cebf9621a6a815e8ddea1882ef28e594e67f392295e12de36b1604ad"
+    },
+    {
+      "node_id": "NODE-000077",
+      "path": "06-video-task-package/nodes/NODE-000077/manifest.json",
+      "sha256": "20c214a542de8b24f644741b0bb6d639b4fc7d8009b1dec837630f8232be6393"
+    },
+    {
+      "node_id": "NODE-000078",
+      "path": "06-video-task-package/nodes/NODE-000078/manifest.json",
+      "sha256": "3c6885e81bef92e07e86fcc880733ca2b377b61e8bd827d19c63dc4d7649da94"
+    },
+    {
+      "node_id": "NODE-000079",
+      "path": "06-video-task-package/nodes/NODE-000079/manifest.json",
+      "sha256": "efa0debcc46d639635960286665a60a932ae9fd152bfaba5d2ad0b00e6641cff"
+    },
+    {
+      "node_id": "NODE-000080",
+      "path": "06-video-task-package/nodes/NODE-000080/manifest.json",
+      "sha256": "09d0ff308ae97bda70b218320264f8826c7c3c46c7c3e1c327c496d31aef482b"
+    },
+    {
+      "node_id": "NODE-000081",
+      "path": "06-video-task-package/nodes/NODE-000081/manifest.json",
+      "sha256": "e39c6f18f2947710552fad56de9856fa1af36f6a48088423a1c85ef585545578"
+    },
+    {
+      "node_id": "NODE-000082",
+      "path": "06-video-task-package/nodes/NODE-000082/manifest.json",
+      "sha256": "4f0b7bc81d8ec99d90cf5bd2e0904207117d3e061d25e8f9cf83d1de1b04b31b"
+    },
+    {
+      "node_id": "NODE-000083",
+      "path": "06-video-task-package/nodes/NODE-000083/manifest.json",
+      "sha256": "e4b8265f7a46891aa07aaed04ac115e708d4be79b7712cf06a90f467993c6eab"
+    },
+    {
+      "node_id": "NODE-000084",
+      "path": "06-video-task-package/nodes/NODE-000084/manifest.json",
+      "sha256": "6a91ca7fd28b1661aec8858e74ec63eb20eeedb32909eab80e24e80e86cb7075"
+    },
+    {
+      "node_id": "NODE-000085",
+      "path": "06-video-task-package/nodes/NODE-000085/manifest.json",
+      "sha256": "44d36f1d68d02f0638ab2e0ab74cacfbcd7847f9e149ce84813ed10e9cf9521e"
+    },
+    {
+      "node_id": "NODE-000086",
+      "path": "06-video-task-package/nodes/NODE-000086/manifest.json",
+      "sha256": "168e71c8292f29d49467f93215f1e885c799c0843be5af24c6ea339bb7e9a874"
+    },
+    {
+      "node_id": "NODE-000087",
+      "path": "06-video-task-package/nodes/NODE-000087/manifest.json",
+      "sha256": "bf50dccc632ebbdf3825c2b78f54a310cda2f6164b3e510c28ba51acadc83a6c"
+    },
+    {
+      "node_id": "NODE-000088",
+      "path": "06-video-task-package/nodes/NODE-000088/manifest.json",
+      "sha256": "75948e249e5bf4b8f4579158601935a9c83e1edc8fe461bea7c60aebbd0f5186"
+    },
+    {
+      "node_id": "NODE-000089",
+      "path": "06-video-task-package/nodes/NODE-000089/manifest.json",
+      "sha256": "3d8936f155bab041352d0fb654ad1c9dc96b9c3ff1f63314be435ae0bff92602"
+    },
+    {
+      "node_id": "NODE-000090",
+      "path": "06-video-task-package/nodes/NODE-000090/manifest.json",
+      "sha256": "5920fe5c6c160490ffb8304801fce353e313d4f2c22ff62a9d43404f92781f05"
+    },
+    {
+      "node_id": "NODE-000091",
+      "path": "06-video-task-package/nodes/NODE-000091/manifest.json",
+      "sha256": "b901cd0b3c6bf975e458192a1f667441971a5f9266c8b91b313b86c787375cfa"
+    },
+    {
+      "node_id": "NODE-000092",
+      "path": "06-video-task-package/nodes/NODE-000092/manifest.json",
+      "sha256": "c18235d422578d780dceafb57ee015e775774bb6cd9d3b531f63310a0d1619a9"
+    },
+    {
+      "node_id": "NODE-000093",
+      "path": "06-video-task-package/nodes/NODE-000093/manifest.json",
+      "sha256": "67727731f28ea08b5ee8dc6895ebc5e127b000454023fb87a73a4153830646c7"
+    },
+    {
+      "node_id": "NODE-000094",
+      "path": "06-video-task-package/nodes/NODE-000094/manifest.json",
+      "sha256": "34c7fab4021cd9beeb71efefd9b7fc73e2e1294c7f0a2000994b038b2eab1556"
+    },
+    {
+      "node_id": "NODE-000095",
+      "path": "06-video-task-package/nodes/NODE-000095/manifest.json",
+      "sha256": "46162da4c698f7572680847b850d012309a32b257f715a1b6ad1ac138c9d5570"
+    },
+    {
+      "node_id": "NODE-000096",
+      "path": "06-video-task-package/nodes/NODE-000096/manifest.json",
+      "sha256": "66eaf025b10fb98b58ca37753c7a37415e115bb84cfbbe0160013dee775865ec"
+    },
+    {
+      "node_id": "NODE-000097",
+      "path": "06-video-task-package/nodes/NODE-000097/manifest.json",
+      "sha256": "7e3b9e7caf5fbc9323f789ac57f3d2041f8423c3f1c790f4bc2924618556b657"
+    }
+  ],
+  "storyboards": [
+    {
+      "arc_id": "ARC-001",
+      "path": "06-video-task-package/arcs/ARC-001/storyboard.md",
+      "sha256": "53cd914e9e1c2fee465c545d71a9c203f9f9a256711c88bcb4eb44e7e7215255"
+    },
+    {
+      "arc_id": "ARC-002",
+      "path": "06-video-task-package/arcs/ARC-002/storyboard.md",
+      "sha256": "2a7c35a7b7280c9810db23d78f0af53fb35dce4f1cf4e17be4f833456cbf7bc8"
+    },
+    {
+      "arc_id": "ARC-003",
+      "path": "06-video-task-package/arcs/ARC-003/storyboard.md",
+      "sha256": "458ecccc9a107a51a343f95e892f2f4115fd0ccd0335aba431cf4dd58344519d"
+    },
+    {
+      "arc_id": "ARC-004",
+      "path": "06-video-task-package/arcs/ARC-004/storyboard.md",
+      "sha256": "f442359ed7845787516033d703ec92de8861510b0b0db51d18df0bd513af81e7"
+    },
+    {
+      "arc_id": "ARC-005",
+      "path": "06-video-task-package/arcs/ARC-005/storyboard.md",
+      "sha256": "46a82fabac8f3dee6560fb83676ac10b8e498c7a6f255b37de5fbda65be04b2f"
+    },
+    {
+      "arc_id": "ARC-006",
+      "path": "06-video-task-package/arcs/ARC-006/storyboard.md",
+      "sha256": "574c40290148af1f3f094532ccc15b388f59a8e0b079a4c5f7cbfea5d438a371"
+    },
+    {
+      "arc_id": "ARC-007",
+      "path": "06-video-task-package/arcs/ARC-007/storyboard.md",
+      "sha256": "82756761dc5c3cf9b871b09ff01e6a08534746b6d9d5cd32251b69683fb21ada"
+    },
+    {
+      "arc_id": "ARC-008",
+      "path": "06-video-task-package/arcs/ARC-008/storyboard.md",
+      "sha256": "43a353fb4891c5cba89d5db6d37aca232977bf9fbcbd3831d1debf8dc64b7750"
+    }
+  ],
+  "review_markdown": {
+    "path": "06-video-task-package/video-package-review.md",
+    "sha256": "3c08efd27e677f20b6ab70774f5b4c088a072020c439f9ede60a8ea2deab4a87"
+  }
+}

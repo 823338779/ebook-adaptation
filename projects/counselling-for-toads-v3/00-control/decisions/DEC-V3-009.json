@@ -1,0 +1,13 @@
+{
+  "decision_id": "DEC-V3-009",
+  "field": "creative_brief.dialogue_policy",
+  "value": {
+    "mode": "source_close_key_dialogue_with_conversational_compression",
+    "source_close": ["咨询转折", "关系冲突", "核心心理学表述"],
+    "compression_allowed": ["重复解释", "寒暄"],
+    "constraints": ["保留原意", "关键对白绑定原文锚点", "压缩不得新增信息"]
+  },
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:23:46.353Z"
+}

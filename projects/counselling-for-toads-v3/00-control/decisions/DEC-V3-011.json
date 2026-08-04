@@ -1,0 +1,14 @@
+{
+  "decision_id": "DEC-V3-011",
+  "field": "workflow.screenplay_revision_strategy",
+  "status": "resolved",
+  "basis": "user_supplied",
+  "value": {
+    "strategy": "maximum_compliant_revision_without_skill_or_validator_changes",
+    "requirements": ["自然场景合并", "移除字段内容中的审计话术", "旁白仅保留必要使用", "声音仅保留叙事作用", "修复标点与断行", "锚点范围内压缩过长对白", "维持 61/61 原子与 97/97 语义声明覆盖"],
+    "accepted_validator_residue": ["固定 GOAL/CONFLICT/ACTION/DIALOGUE/NARRATION/SOUND 标签", "无叙事音效场景可能仍需 SOUND: NONE"],
+    "approval": false
+  },
+  "recorded_at": "2026-08-04T16:35:05.986Z",
+  "note": "Revision routing decision only; not screenplay approval."
+}

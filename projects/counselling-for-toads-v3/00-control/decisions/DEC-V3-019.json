@@ -1,0 +1,9 @@
+{
+  "decision_id": "DEC-V3-019",
+  "field": "visual_brief.resolution",
+  "value": "1080x1920",
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:58:11.807Z",
+  "delivery_role": "final_vertical_master"
+}

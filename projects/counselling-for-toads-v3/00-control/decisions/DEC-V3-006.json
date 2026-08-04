@@ -1,0 +1,11 @@
+{
+  "decision_id": "DEC-V3-006",
+  "review_item": "story_understanding",
+  "status": "approved",
+  "artifact": {"path": "02-story-understanding/story-understanding-review.md", "sha256": "0df6491ec53d4d4b7f775cf311aa6f4ac1bc3d01f95ff3eca7c4b15e1bdf8156"},
+  "freeze_manifest": {"path": "02-story-understanding/data/story-understanding-freeze.json", "sha256": "05a664a8612f858bf536c98fa487345f9481418f6ec5e1ccea26a12888cfbdbb"},
+  "candidate_created_at": "2026-08-04T16:09:51.247Z",
+  "approved_at": "2026-08-04T16:11:54.207Z",
+  "approved": true,
+  "note": "Explicit user approval bound to this exact review and freeze hash."
+}

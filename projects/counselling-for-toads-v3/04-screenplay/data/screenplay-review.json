@@ -1,0 +1,105 @@
+{
+  "review_item": "screenplay",
+  "revision": 2,
+  "status": "needs_review",
+  "adaptation_inputs": [
+    {
+      "arc_id": "ARC-001",
+      "path": "03-adaptation-design/arcs/ARC-001/manifest.json",
+      "sha256": "b3a11e99568d6b7dce662b048cf259eeff2a183a89b6038d61ca6ff57b084cee"
+    },
+    {
+      "arc_id": "ARC-002",
+      "path": "03-adaptation-design/arcs/ARC-002/manifest.json",
+      "sha256": "e80d91465c8b4c51a7e2a7647f11d4263f7db16cc6f4e531f3bb401f86ce0d26"
+    },
+    {
+      "arc_id": "ARC-003",
+      "path": "03-adaptation-design/arcs/ARC-003/manifest.json",
+      "sha256": "3403906fd4e28c3a4b65d84a2ee3cfb78e56603cd3938be4b47b3f35af95bfdb"
+    },
+    {
+      "arc_id": "ARC-004",
+      "path": "03-adaptation-design/arcs/ARC-004/manifest.json",
+      "sha256": "8692133465fa1e514c1349d93bd8ffd42f183c1711c7e83cd95de34c498c0968"
+    },
+    {
+      "arc_id": "ARC-005",
+      "path": "03-adaptation-design/arcs/ARC-005/manifest.json",
+      "sha256": "58977442ac2a4e0bc4d415421138ec04db81b2f338604ad52ffe00260648f1c0"
+    },
+    {
+      "arc_id": "ARC-006",
+      "path": "03-adaptation-design/arcs/ARC-006/manifest.json",
+      "sha256": "53dd773f13c9040e682cbe9b7a6baf1909c5c6d91fa281072db226512624c691"
+    },
+    {
+      "arc_id": "ARC-007",
+      "path": "03-adaptation-design/arcs/ARC-007/manifest.json",
+      "sha256": "568a8a0de6d1fc33c7e6205c92a881a7ffc354ccb8a7041c30a11fc63ea7e94f"
+    },
+    {
+      "arc_id": "ARC-008",
+      "path": "03-adaptation-design/arcs/ARC-008/manifest.json",
+      "sha256": "597abda606010f7e9941d2f08a51a63c00f2f887b8107c46e8d8652ea0398b3a"
+    }
+  ],
+  "screenplay_manifests": [
+    {
+      "arc_id": "ARC-001",
+      "path": "04-screenplay/arcs/ARC-001/manifest.json",
+      "sha256": "e676a6802f17a25da3f55fa11ff71a6e3a5336c3ba8d13d186e7ea8b541dfc77"
+    },
+    {
+      "arc_id": "ARC-002",
+      "path": "04-screenplay/arcs/ARC-002/manifest.json",
+      "sha256": "e765bd531a8c46a5848e7c4b02c98251bbc283de9e9e06ec72cfd0a36ac081c7"
+    },
+    {
+      "arc_id": "ARC-003",
+      "path": "04-screenplay/arcs/ARC-003/manifest.json",
+      "sha256": "d5157cd5f4587f4605de2caf4eb64e25d73235bc96bd733cd9f1b5e72b381bda"
+    },
+    {
+      "arc_id": "ARC-004",
+      "path": "04-screenplay/arcs/ARC-004/manifest.json",
+      "sha256": "a5f6ffb5b4c4ebf2b8ce0abc20c0c11eec63dd8dc463f80cb5fbd4a62de14d0d"
+    },
+    {
+      "arc_id": "ARC-005",
+      "path": "04-screenplay/arcs/ARC-005/manifest.json",
+      "sha256": "7fecdf02436b0cbb509fd780f5a8e5387afdfb5f7dc40a8b0940cb41fd8f8e80"
+    },
+    {
+      "arc_id": "ARC-006",
+      "path": "04-screenplay/arcs/ARC-006/manifest.json",
+      "sha256": "910dcce4a1bdcd7f31129f0ad8c0e1b9d8e40810413b7c686686207e8b60a235"
+    },
+    {
+      "arc_id": "ARC-007",
+      "path": "04-screenplay/arcs/ARC-007/manifest.json",
+      "sha256": "23e9c75abb06522d1e79077c629c05fb9dc0362d18d85c6d161dc672785e245c"
+    },
+    {
+      "arc_id": "ARC-008",
+      "path": "04-screenplay/arcs/ARC-008/manifest.json",
+      "sha256": "ec6253ba31a6b3a1fcfc77734144c8b67b51b99fe49b1db1ad8f6adc8185a7aa"
+    }
+  ],
+  "semantic_action_claims_sha256": "830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2",
+  "review_markdown": {
+    "path": "04-screenplay/screenplay-review.md",
+    "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70"
+  },
+  "counts": {
+    "arcs": 8,
+    "scenes": 23,
+    "beats": 61,
+    "source_atoms": 61,
+    "dialogues": 38,
+    "claims": 97,
+    "narrations": 3,
+    "narrative_sounds": 4,
+    "forced_sound_none": 19
+  }
+}

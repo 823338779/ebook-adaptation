@@ -4,7 +4,7 @@
 
 ## 相邻阶段输入
 
-每个 Step 只接收包清单中登记的紧邻前一 Step 公开产物。assignment 保存 Step、Worker、输入路径与哈希、允许写入目录、预期公开 Markdown、validator 和停止条件。
+每个 Step 只接收包清单中登记的紧邻前一 Step 公开产物。assignment 保存 Step、Worker、输入路径与哈希、允许写入目录、预期公开产物、validator 和停止条件。
 
 Worker 启动后必须从磁盘读取 assignment 和全部输入，不使用聊天记忆代替文件，不读取未获批准的下游草稿，也不跨过一个阶段直接消费更早的拆分机器记录。
 
@@ -16,7 +16,7 @@ Worker 启动后必须从磁盘读取 assignment 和全部输入，不使用聊�
 
 1. 输入路径与哈希仍匹配；
 2. 输出候选位于本次运行目录；
-3. 公开候选只包含 Markdown/TXT；
+3. 公开候选只包含 Markdown/TXT；Step 5 例外允许 `05-entity-bible/reference-images/` 下的 720P PNG；
 4. 自包含合同和当前 Step validator 均通过；
 5. 所有目标路径属于当前 Step，且不存在未授权覆盖。
 

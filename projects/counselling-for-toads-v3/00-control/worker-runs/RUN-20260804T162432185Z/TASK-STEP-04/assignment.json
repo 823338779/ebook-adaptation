@@ -1,0 +1,170 @@
+{
+  "run_id": "RUN-20260804T162432185Z",
+  "task_id": "TASK-STEP-04",
+  "step": 4,
+  "worker": "ebook-adaptation-write-screenplay",
+  "layout_version": 3,
+  "package_root": "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+  "inputs": [
+    {
+      "path": "project-config.json",
+      "sha256": "6a412bc0ec33d7872fefb45c04b2f11487a9d2f0bee3aa5b6d1a4a3a0fa6df3c"
+    },
+    {
+      "path": "workflow-state.json",
+      "sha256": "cc4fec5e8aec4074624375621724e4832ebb0c313937d98e7a2dc16cdb1ae554"
+    },
+    {
+      "path": "package-manifest.json",
+      "sha256": "c0506731fc3e1cc9f02c9c77edf23f578b02b5369759ba38111afa576e645281"
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-006.json",
+      "sha256": "af56a317b14e1db8a33c4b392bcb27fcf728f4cd2026e2f56dc8d731df6c3ae1"
+    },
+    {
+      "path": "03-adaptation-design/data/arc-index.json",
+      "sha256": "50cd1970e0c6fe2dda3f83bf0d5e44d5ffcad3a99adf7c7b128c3568e1828b7e"
+    },
+    {
+      "path": "03-adaptation-design/data/relation-graph.json",
+      "sha256": "e994d6a356315f57d72f809b133ad9b0ae23107df94f80b7dba436f6b2ed191e"
+    },
+    {
+      "path": "03-adaptation-design/data/atom-dispositions.jsonl",
+      "sha256": "0c7b6f1ab3386e295a9d2f07118fc3bde814c67543bc0b77f5423401a05ed26a"
+    },
+    {
+      "path": "03-adaptation-design/data/source-to-beat-map.jsonl",
+      "sha256": "79e4f573f7a18c9c448ac5c3bea967766f5ece54d8874df45f89ac3e0a4910c3"
+    },
+    {
+      "path": "03-adaptation-design/data/bridge-claims.jsonl",
+      "sha256": "e77347d6c4be7d2f2c2dd2f9460246b99255254db1b402bbc7099e2fff7f5858"
+    }
+  ],
+  "arc_manifests": [
+    {
+      "arc_id": "ARC-001",
+      "path": "03-adaptation-design/arcs/ARC-001/manifest.json",
+      "sha256": "b3a11e99568d6b7dce662b048cf259eeff2a183a89b6038d61ca6ff57b084cee"
+    },
+    {
+      "arc_id": "ARC-002",
+      "path": "03-adaptation-design/arcs/ARC-002/manifest.json",
+      "sha256": "e80d91465c8b4c51a7e2a7647f11d4263f7db16cc6f4e531f3bb401f86ce0d26"
+    },
+    {
+      "arc_id": "ARC-003",
+      "path": "03-adaptation-design/arcs/ARC-003/manifest.json",
+      "sha256": "3403906fd4e28c3a4b65d84a2ee3cfb78e56603cd3938be4b47b3f35af95bfdb"
+    },
+    {
+      "arc_id": "ARC-004",
+      "path": "03-adaptation-design/arcs/ARC-004/manifest.json",
+      "sha256": "8692133465fa1e514c1349d93bd8ffd42f183c1711c7e83cd95de34c498c0968"
+    },
+    {
+      "arc_id": "ARC-005",
+      "path": "03-adaptation-design/arcs/ARC-005/manifest.json",
+      "sha256": "58977442ac2a4e0bc4d415421138ec04db81b2f338604ad52ffe00260648f1c0"
+    },
+    {
+      "arc_id": "ARC-006",
+      "path": "03-adaptation-design/arcs/ARC-006/manifest.json",
+      "sha256": "53dd773f13c9040e682cbe9b7a6baf1909c5c6d91fa281072db226512624c691"
+    },
+    {
+      "arc_id": "ARC-007",
+      "path": "03-adaptation-design/arcs/ARC-007/manifest.json",
+      "sha256": "568a8a0de6d1fc33c7e6205c92a881a7ffc354ccb8a7041c30a11fc63ea7e94f"
+    },
+    {
+      "arc_id": "ARC-008",
+      "path": "03-adaptation-design/arcs/ARC-008/manifest.json",
+      "sha256": "597abda606010f7e9941d2f08a51a63c00f2f887b8107c46e8d8652ea0398b3a"
+    }
+  ],
+  "upstream_approval_decision_id": "DEC-V3-006",
+  "confirmed_configuration": {
+    "language": {
+      "primary": "zh-CN",
+      "dialogue": "自然简体中文",
+      "narration": "自然简体中文",
+      "on_screen_text": "自然简体中文",
+      "terminology": "心理学术语保持准确"
+    },
+    "narration_mode": {
+      "mode": "limited_third_person",
+      "allowed_uses": [
+        "场景过渡",
+        "时间流逝",
+        "原文已锚定的内在状态外化"
+      ],
+      "presentation_priority": "咨询对话与关键行动尽量由角色呈现"
+    },
+    "dialogue_policy": {
+      "mode": "source_close_key_dialogue_with_conversational_compression",
+      "source_close": [
+        "咨询转折",
+        "关系冲突",
+        "核心心理学表述"
+      ],
+      "compression_allowed": [
+        "重复解释",
+        "寒暄"
+      ],
+      "constraints": [
+        "保留原意",
+        "关键对白绑定原文锚点",
+        "压缩不得新增信息"
+      ]
+    }
+  },
+  "allowed_read_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation",
+    "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation-write-screenplay"
+  ],
+  "allowed_write_roots": [
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\04-screenplay",
+    "E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3\\00-control\\worker-runs\\RUN-20260804T162432185Z\\TASK-STEP-04"
+  ],
+  "exclusive_scope": {
+    "arc_ids": [
+      "ARC-001",
+      "ARC-008"
+    ],
+    "scene_ids": [
+      "SCENE-0001",
+      "SCENE-9999"
+    ],
+    "dialogue_ids": [
+      "DIALOGUE-0001",
+      "DIALOGUE-9999"
+    ],
+    "claim_ids": [
+      "CLAIM-000001",
+      "CLAIM-999999"
+    ]
+  },
+  "expected_artifacts": [
+    "04-screenplay/screenplay-review.md",
+    "04-screenplay/data/scene-index.json",
+    "04-screenplay/data/dialogue-blocks.jsonl",
+    "04-screenplay/data/scene-continuity.jsonl",
+    "04-screenplay/data/semantic-action-claims.jsonl",
+    "04-screenplay/data/screenplay-review.json",
+    "04-screenplay/arcs/ARC-*/screenplay.md",
+    "04-screenplay/arcs/ARC-*/manifest.json",
+    "00-control/worker-runs/RUN-20260804T162432185Z/TASK-STEP-04/validation.json",
+    "00-control/worker-runs/RUN-20260804T162432185Z/TASK-STEP-04/handoff.json"
+  ],
+  "controller_gate_handshake": {
+    "reason": "Official Step 4 validator requires controller-owned needs_review status and exactly one pending screenplay decision before it can pass.",
+    "phase_1": "Create full screenplay candidate and machine sidecar; report screenplay-review.md hash, scene/dialogue/claim counts, and wait without entering Step 5.",
+    "phase_2": "After controller creates pending DEC-V3-010 and sets step_04=needs_review, run official validator read-only; write task validation/handoff and return candidate_ready."
+  },
+  "validation_command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 4",
+  "stop_condition": "Stop at screenplay review. Never self-approve, create entity IDs, add production/camera fields, or enter Step 5."
+}

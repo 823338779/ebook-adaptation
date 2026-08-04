@@ -1,0 +1,762 @@
+{
+  "nodes": [
+    "ATOM-SRC-0001",
+    "ATOM-SRC-0002",
+    "ATOM-SRC-0003",
+    "ATOM-SRC-0004",
+    "ATOM-SRC-0005",
+    "ATOM-SRC-0006",
+    "ATOM-SRC-0007",
+    "ATOM-SRC-0008",
+    "ATOM-SRC-0009",
+    "ATOM-SRC-0010",
+    "ATOM-SRC-0011",
+    "ATOM-SRC-0012",
+    "ATOM-SRC-0013",
+    "ATOM-SRC-0014",
+    "ATOM-SRC-0015",
+    "ATOM-SRC-0016",
+    "ATOM-SRC-0017",
+    "ATOM-SRC-0018",
+    "ATOM-SRC-0019",
+    "ATOM-SRC-0020",
+    "ATOM-SRC-0021",
+    "ATOM-SRC-0022",
+    "ATOM-SRC-0023",
+    "ATOM-SRC-0024",
+    "ATOM-SRC-0025",
+    "ATOM-SRC-0026",
+    "ATOM-SRC-0027",
+    "ATOM-SRC-0028",
+    "ATOM-SRC-0029",
+    "ATOM-SRC-0030",
+    "ATOM-SRC-0031",
+    "ATOM-SRC-0032",
+    "ATOM-SRC-0033",
+    "ATOM-SRC-0034",
+    "ATOM-SRC-0035",
+    "ATOM-SRC-0036",
+    "ATOM-SRC-0037",
+    "ATOM-SRC-0038",
+    "ATOM-SRC-0039",
+    "ATOM-SRC-0040",
+    "ATOM-SRC-0041",
+    "ATOM-SRC-0042",
+    "ATOM-SRC-0043",
+    "ATOM-SRC-0044",
+    "ATOM-SRC-0045",
+    "ATOM-SRC-0046",
+    "ATOM-SRC-0047",
+    "ATOM-SRC-0048",
+    "ATOM-SRC-0049",
+    "ATOM-SRC-0054",
+    "ATOM-SRC-0055",
+    "ATOM-SRC-0056",
+    "ATOM-SRC-0057",
+    "ATOM-SRC-0050",
+    "ATOM-SRC-0051",
+    "ATOM-SRC-0052",
+    "ATOM-SRC-0053",
+    "ATOM-SRC-0058",
+    "ATOM-SRC-0059",
+    "ATOM-SRC-0060",
+    "ATOM-SRC-0061"
+  ],
+  "relations": [
+    {
+      "relation_id": "REL-000001",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0001",
+      "to_atom_id": "ATOM-SRC-0002",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000002",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0002",
+      "to_atom_id": "ATOM-SRC-0003",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000003",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0003",
+      "to_atom_id": "ATOM-SRC-0004",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000004",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0004",
+      "to_atom_id": "ATOM-SRC-0005",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000005",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0005",
+      "to_atom_id": "ATOM-SRC-0006",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000006",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0006",
+      "to_atom_id": "ATOM-SRC-0007",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000007",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0007",
+      "to_atom_id": "ATOM-SRC-0008",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000008",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0008",
+      "to_atom_id": "ATOM-SRC-0009",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000009",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0009",
+      "to_atom_id": "ATOM-SRC-0010",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000010",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0010",
+      "to_atom_id": "ATOM-SRC-0011",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000011",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0011",
+      "to_atom_id": "ATOM-SRC-0012",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000012",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0012",
+      "to_atom_id": "ATOM-SRC-0013",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000013",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0013",
+      "to_atom_id": "ATOM-SRC-0014",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000014",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0014",
+      "to_atom_id": "ATOM-SRC-0015",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000015",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0015",
+      "to_atom_id": "ATOM-SRC-0016",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000016",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0016",
+      "to_atom_id": "ATOM-SRC-0017",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000017",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0017",
+      "to_atom_id": "ATOM-SRC-0018",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000018",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0018",
+      "to_atom_id": "ATOM-SRC-0019",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000019",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0019",
+      "to_atom_id": "ATOM-SRC-0020",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000020",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0020",
+      "to_atom_id": "ATOM-SRC-0021",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000021",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0021",
+      "to_atom_id": "ATOM-SRC-0022",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000022",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0022",
+      "to_atom_id": "ATOM-SRC-0023",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000023",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0023",
+      "to_atom_id": "ATOM-SRC-0024",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000024",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0024",
+      "to_atom_id": "ATOM-SRC-0025",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000025",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0025",
+      "to_atom_id": "ATOM-SRC-0026",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000026",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0026",
+      "to_atom_id": "ATOM-SRC-0027",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000027",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0027",
+      "to_atom_id": "ATOM-SRC-0028",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000028",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0028",
+      "to_atom_id": "ATOM-SRC-0029",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000029",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0029",
+      "to_atom_id": "ATOM-SRC-0030",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000030",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0030",
+      "to_atom_id": "ATOM-SRC-0031",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000031",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0031",
+      "to_atom_id": "ATOM-SRC-0032",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000032",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0032",
+      "to_atom_id": "ATOM-SRC-0033",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000033",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0033",
+      "to_atom_id": "ATOM-SRC-0034",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000034",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0034",
+      "to_atom_id": "ATOM-SRC-0035",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000035",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0035",
+      "to_atom_id": "ATOM-SRC-0036",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000036",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0036",
+      "to_atom_id": "ATOM-SRC-0037",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000037",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0037",
+      "to_atom_id": "ATOM-SRC-0038",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000038",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0038",
+      "to_atom_id": "ATOM-SRC-0039",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000039",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0039",
+      "to_atom_id": "ATOM-SRC-0040",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000040",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0040",
+      "to_atom_id": "ATOM-SRC-0041",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000041",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0041",
+      "to_atom_id": "ATOM-SRC-0042",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000042",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0042",
+      "to_atom_id": "ATOM-SRC-0043",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000043",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0043",
+      "to_atom_id": "ATOM-SRC-0044",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000044",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0044",
+      "to_atom_id": "ATOM-SRC-0045",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000045",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0045",
+      "to_atom_id": "ATOM-SRC-0046",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000046",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0046",
+      "to_atom_id": "ATOM-SRC-0047",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000047",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0047",
+      "to_atom_id": "ATOM-SRC-0048",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000048",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0048",
+      "to_atom_id": "ATOM-SRC-0049",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000049",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0049",
+      "to_atom_id": "ATOM-SRC-0054",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000050",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0054",
+      "to_atom_id": "ATOM-SRC-0055",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000051",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0055",
+      "to_atom_id": "ATOM-SRC-0056",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000052",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0056",
+      "to_atom_id": "ATOM-SRC-0057",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000053",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0057",
+      "to_atom_id": "ATOM-SRC-0050",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000054",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0050",
+      "to_atom_id": "ATOM-SRC-0051",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000055",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0051",
+      "to_atom_id": "ATOM-SRC-0052",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000056",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0052",
+      "to_atom_id": "ATOM-SRC-0053",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000057",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0053",
+      "to_atom_id": "ATOM-SRC-0058",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000058",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0058",
+      "to_atom_id": "ATOM-SRC-0059",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000059",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0059",
+      "to_atom_id": "ATOM-SRC-0060",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000060",
+      "type": "precedes",
+      "from_atom_id": "ATOM-SRC-0060",
+      "to_atom_id": "ATOM-SRC-0061",
+      "basis": "approved_source_order"
+    },
+    {
+      "relation_id": "REL-000061",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0004",
+      "to_atom_id": "ATOM-SRC-0005",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000062",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0005",
+      "to_atom_id": "ATOM-SRC-0006",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000063",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0006",
+      "to_atom_id": "ATOM-SRC-0007",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000064",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0007",
+      "to_atom_id": "ATOM-SRC-0008",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000065",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0009",
+      "to_atom_id": "ATOM-SRC-0010",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000066",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0010",
+      "to_atom_id": "ATOM-SRC-0011",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000067",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0011",
+      "to_atom_id": "ATOM-SRC-0012",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000068",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0017",
+      "to_atom_id": "ATOM-SRC-0018",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000069",
+      "type": "causes",
+      "from_atom_id": "ATOM-SRC-0024",
+      "to_atom_id": "ATOM-SRC-0025",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000070",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0025",
+      "to_atom_id": "ATOM-SRC-0026",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000071",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0026",
+      "to_atom_id": "ATOM-SRC-0027",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000072",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0028",
+      "to_atom_id": "ATOM-SRC-0029",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000073",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0030",
+      "to_atom_id": "ATOM-SRC-0031",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000074",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0033",
+      "to_atom_id": "ATOM-SRC-0034",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000075",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0034",
+      "to_atom_id": "ATOM-SRC-0035",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000076",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0035",
+      "to_atom_id": "ATOM-SRC-0036",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000077",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0040",
+      "to_atom_id": "ATOM-SRC-0041",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000078",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0041",
+      "to_atom_id": "ATOM-SRC-0042",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000079",
+      "type": "motivates",
+      "from_atom_id": "ATOM-SRC-0043",
+      "to_atom_id": "ATOM-SRC-0044",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000080",
+      "type": "causes",
+      "from_atom_id": "ATOM-SRC-0044",
+      "to_atom_id": "ATOM-SRC-0045",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000081",
+      "type": "enables",
+      "from_atom_id": "ATOM-SRC-0045",
+      "to_atom_id": "ATOM-SRC-0049",
+      "basis": "approved_atom_precondition_action_result"
+    },
+    {
+      "relation_id": "REL-000082",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0001",
+      "to_atom_id": "ATOM-SRC-0048",
+      "pair_id": "PAIR-001",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000083",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0048",
+      "to_atom_id": "ATOM-SRC-0001",
+      "pair_id": "PAIR-001",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000084",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0005",
+      "to_atom_id": "ATOM-SRC-0047",
+      "pair_id": "PAIR-002",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000085",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0047",
+      "to_atom_id": "ATOM-SRC-0005",
+      "pair_id": "PAIR-002",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000086",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0012",
+      "to_atom_id": "ATOM-SRC-0057",
+      "pair_id": "PAIR-003",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000087",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0057",
+      "to_atom_id": "ATOM-SRC-0012",
+      "pair_id": "PAIR-003",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000088",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0013",
+      "to_atom_id": "ATOM-SRC-0047",
+      "pair_id": "PAIR-004",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000089",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0047",
+      "to_atom_id": "ATOM-SRC-0013",
+      "pair_id": "PAIR-004",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000090",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0019",
+      "to_atom_id": "ATOM-SRC-0049",
+      "pair_id": "PAIR-005",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000091",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0049",
+      "to_atom_id": "ATOM-SRC-0019",
+      "pair_id": "PAIR-005",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000092",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0024",
+      "to_atom_id": "ATOM-SRC-0031",
+      "pair_id": "PAIR-006",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000093",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0031",
+      "to_atom_id": "ATOM-SRC-0024",
+      "pair_id": "PAIR-006",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000094",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0020",
+      "to_atom_id": "ATOM-SRC-0044",
+      "pair_id": "PAIR-007",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000095",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0044",
+      "to_atom_id": "ATOM-SRC-0020",
+      "pair_id": "PAIR-007",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000096",
+      "type": "setup_for",
+      "from_atom_id": "ATOM-SRC-0034",
+      "to_atom_id": "ATOM-SRC-0048",
+      "pair_id": "PAIR-008",
+      "basis": "approved_cross_chapter_thread"
+    },
+    {
+      "relation_id": "REL-000097",
+      "type": "payoff_of",
+      "from_atom_id": "ATOM-SRC-0048",
+      "to_atom_id": "ATOM-SRC-0034",
+      "pair_id": "PAIR-008",
+      "basis": "approved_cross_chapter_thread"
+    }
+  ]
+}

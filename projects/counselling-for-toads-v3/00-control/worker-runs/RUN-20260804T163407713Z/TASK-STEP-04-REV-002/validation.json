@@ -1,0 +1,20 @@
+{
+  "run_id": "RUN-20260804T163407713Z",
+  "task_id": "TASK-STEP-04-REV-002",
+  "step": 4,
+  "revision": 2,
+  "phase": 2,
+  "validator": "C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py",
+  "command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 4",
+  "executed_at": "2026-08-04T16:39:37.4277276Z",
+  "read_only_candidate_validation": true,
+  "exit_code": 0,
+  "errors": [],
+  "warnings": [],
+  "artifacts": [
+    "04-screenplay/data/scene-index.json",
+    "04-screenplay/data/semantic-action-claims.jsonl",
+    "04-screenplay/screenplay-review.md"
+  ],
+  "passed": true
+}

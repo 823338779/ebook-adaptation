@@ -1,0 +1,9 @@
+{
+  "decision_id": "DEC-V3-020",
+  "field": "production_brief.generation_method",
+  "value": "Seedance 2.0 首帧驱动图生视频",
+  "status": "resolved",
+  "basis": "user_supplied",
+  "recorded_at": "2026-08-04T16:58:39.182Z",
+  "implementation_constraints": ["每节点使用获批实体卡与静态首帧锁定角色和场景", "只生成获批动作范围内的有限表演与镜头运动"]
+}

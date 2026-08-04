@@ -1,0 +1,690 @@
+{
+  "run_id": "RUN-20260804T154309673Z",
+  "task_id": "TASK-STEP-01",
+  "step": 1,
+  "worker": "ebook-adaptation-prepare-source",
+  "status": "candidate_ready",
+  "created_or_modified": [
+    {
+      "path": "01-source-preparation/cache/SRC-001-utf8.txt",
+      "sha256": "cfbb53ed97bb5a7baa90a2bdeaa6d334dcbc6d7e5f74e9a1d6600cf921d3d60b"
+    },
+    {
+      "path": "01-source-preparation/book-index.json",
+      "sha256": "4aecb9f2079cd3fb923fcc13cc3dbd7c6cf3564c5ac1c968cfc616864dfdc788"
+    },
+    {
+      "path": "01-source-preparation/source-preparation-report.md",
+      "sha256": "66ea0ea206586172e2dbed1fe2596197392839d615b2a972e16598dd40f11991"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0001/source.txt",
+      "sha256": "55e87f0c4c91823fa527dce194e9a487bcbfa1bccea871825f9429d9d24a99c1"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0001/structure.json",
+      "sha256": "8975077c68768eb49b05b6be456ad17025429d959f52ba134154a55826b95853"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0001/segments.jsonl",
+      "sha256": "7f911ed9ad5998cd0f7a3b929ba59795b636fb935b12fc9202a648fcd24aaa87"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0001/manifest.json",
+      "sha256": "d9ac015ed3343fa583071fe012e385d6c1b1d5ebef50d5d73c926fe201e5f52e"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0002/source.txt",
+      "sha256": "9d8c65e323a87c7e83b4611db5ad222e5140673e69c7600981135ef5b61c8e40"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0002/structure.json",
+      "sha256": "012ed164dcff2760a90774fbf40886e4bb03e8769996523d9370935b95926d02"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0002/segments.jsonl",
+      "sha256": "893f34eb7fd5b1244f664c337604a2694f05be4d5315462a56f3bfba3ae74947"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0002/manifest.json",
+      "sha256": "7ad4c131d53c5f66942b05d4971259f98ca93dca259b7e3a60300e4754c564e7"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0003/source.txt",
+      "sha256": "6d5fa95c64d68a47211e7bcb8c645eb368c3555f4010c2a19b45b7f98d017cc0"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0003/structure.json",
+      "sha256": "21ed0957dbd7f94cbbe40d98dfcd9726bf96f124ed0111a7b34ded952a4cd8e8"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0003/segments.jsonl",
+      "sha256": "23b6ed057a478cb727b6e2997dad1ea848e53d1b8d5263a6c5b89f2a9a9de40c"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0003/manifest.json",
+      "sha256": "e9387dd06a664db598e98000ac57e8737f45e38342cbec493450685377605a1f"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0004/source.txt",
+      "sha256": "2443b7b3bca963fc18fe71266e05833748b128c9ea155c5318d0e42a6f83da96"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0004/structure.json",
+      "sha256": "bdedcec0be88413f44f29e2cce70a5a12b8122da1fcece0b6ec458decf81e2b8"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0004/segments.jsonl",
+      "sha256": "d83bfbdf789dd1a490395f025e3c492b9cf4973fc2d78bd392181ffdf44ab594"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0004/manifest.json",
+      "sha256": "c9833cab2b87784286ccefc6083c96e9e6515da59eb809a417b973a18ed24e9d"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0005/source.txt",
+      "sha256": "a373ab3bc12482d0d806641542f00a45dd19213391e85b969120ab757e8514da"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0005/structure.json",
+      "sha256": "ee38e98f116ca5644a6f88d154e22c79983d25b65990494a251cd78d34f83d19"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0005/segments.jsonl",
+      "sha256": "c2dda265492014a7d203eef26ee6fe26b54f3c88a1f29ea9cf7f9550fee9e478"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0005/manifest.json",
+      "sha256": "f3069a3d8e4c0df711d2ff81cd66999d169aa6104a7a5e89f73bdfd6dfd06958"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0006/source.txt",
+      "sha256": "fd2fe64b616f1cb239b57a23379b460d01a7da695bbcbf1bb895620d1ca8d31f"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0006/structure.json",
+      "sha256": "7eb7332a8d34eb5d5793c85d9f154e4308c9f534e20ac100930d34dee97c15be"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0006/segments.jsonl",
+      "sha256": "f41460a4bde56ea7072a312c015192c0dcfc1920dc01e728b51aca81cb914d5d"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0006/manifest.json",
+      "sha256": "a56c3801d370b7895e0bc16db7c0bce3784d634bd98c4af37ddc47a848cc94c8"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0007/source.txt",
+      "sha256": "117682e49268ebd5739a8d47b0c6a3ed7decea5a2ec4c22f6fa40e2cffb4375a"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0007/structure.json",
+      "sha256": "51220b1590d3a70c59b1777e14574b594f23ffec38f6a13c06695bf22ef574e3"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0007/segments.jsonl",
+      "sha256": "31bed002b4a21d275af16302ef27107c56d852db91b654fd267e7116321a4b4f"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0007/manifest.json",
+      "sha256": "cc836e9a04ddaeef4c2c8b40bc6c478754020b0a5b7b4ddd34608ef02154e76e"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0008/source.txt",
+      "sha256": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0008/structure.json",
+      "sha256": "8c623ca763b785488cf2bcfa04636136d6c9e6b058ce7388de3de37b6f7416bd"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0008/segments.jsonl",
+      "sha256": "f88cf88f983dd2b62f88793256d5dafa4e092adee36387bbf128f56eb13f1be9"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0008/manifest.json",
+      "sha256": "eb41663f397ad9c32b2388f1813940e00292c2b75b5e14f05c6925cb11e05c62"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0009/source.txt",
+      "sha256": "5dd40ca68efbe4e050aaeea017069fd82e7c6da982cdc3d8f65a3d033179b453"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0009/structure.json",
+      "sha256": "f928c7419af6fd99913444037f126b33862bfa5af427da2aeda520ab0c5c2382"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0009/segments.jsonl",
+      "sha256": "399a6254f9462eaf78d9621dbf0a87debda63d9f6ec34267b8cbc8a074113c11"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0009/manifest.json",
+      "sha256": "202aa84fe09d6d420d37030d202cabbd3fda53a51a1d3af4cb7b91948db73a9c"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0010/source.txt",
+      "sha256": "6c40e1d63d433207ed991ee126ea4124e558df1fbfc26fcd8d2b220ba9dcf754"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0010/structure.json",
+      "sha256": "b034c389951489a016ce29ffa9d605095eca8b3bd03442370f38d33b0431d1c1"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0010/segments.jsonl",
+      "sha256": "4dd421dc36575033fe6f2aefc6478034ade52f90b762ea4eec3f3cfb15b3eb9d"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0010/manifest.json",
+      "sha256": "fd52037c861ba09cef36fca851d9d7e64f8f9ed24235ea11f4eed9059b82692d"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0011/source.txt",
+      "sha256": "9a365f333590e313050dbd9cd0ec950dd53bcd80f20c51ab51cf42da8a5444cf"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0011/structure.json",
+      "sha256": "bfa8d515bbeb8e515e97d8c02c9d3160c262e6329f8d608bd24039a00a6a3577"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0011/segments.jsonl",
+      "sha256": "da8eacccc299943c47cae48013b8edeea66463ec260bf3f8a90b5abbcff80d4e"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0011/manifest.json",
+      "sha256": "402cbbb8a9e72e6216d7aa1995e9a77d20478e4b465dd05e91b1ceafe1142100"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0012/source.txt",
+      "sha256": "f8f0b2f515dfc42b424b0b5c43984ee4bec48289f75127bd91eb46e21e23f6d4"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0012/structure.json",
+      "sha256": "d304b2a56143da79254410efee7de18eebff7b484a7e48b81ec7d991a8df66f7"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0012/segments.jsonl",
+      "sha256": "208d0c4af4abb29cb26b56fce4fe8cf0dd3341cddba6119a303ebaa27fda742e"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0012/manifest.json",
+      "sha256": "74500cc10665722a425da7b38576910363122de45ab9dffc163ecbb6a5775c87"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0013/source.txt",
+      "sha256": "b473efa90f380476227e5b1e9a3466e98eff83de522bdac23dbdbe5ccc3c49d9"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0013/structure.json",
+      "sha256": "fb941af150b3b2c5997add46402c6154022929095fb9c5d9f1420263d821eff3"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0013/segments.jsonl",
+      "sha256": "a5c554c31cea64f384f544adca30c022a3f8c3514836cbd79458c76be1ddbb83"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0013/manifest.json",
+      "sha256": "118c8d0674f1b5a273c3dcdf4b81d5aeb678ab61bb58e780ec27c68f91006e26"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0014/source.txt",
+      "sha256": "456f7e6fedea98041932c3b426909afed77b451b13fecc226621dddb72409e8a"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0014/structure.json",
+      "sha256": "57001f09e5480ae99026aef22ab40efc13a8ec2191027b9dc5a0aaed93cd5342"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0014/segments.jsonl",
+      "sha256": "0ffa38c7c133e9bcc684a2dbd257d6f3a23542ddd1ac3aa291579ebb84582ff1"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0014/manifest.json",
+      "sha256": "9dfadc003a28c19b106cf888ad1daaaf40f76a65b85c7834b2f428f103cf5e85"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0015/source.txt",
+      "sha256": "6a7891fe854d9df94511ece204456d4dd14e56b6355464db98bb3d59e89bbfb6"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0015/structure.json",
+      "sha256": "c0c8cb73560cd054b2ead0afa48cc76c789cf0168e8102f67842ed4b06697375"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0015/segments.jsonl",
+      "sha256": "3f365ef1e0f23c51ec10414b23e0875822f4270d3fcf58893eb950dffaeae439"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0015/manifest.json",
+      "sha256": "02adaf0ea13d4cb6bb8d5f0d735dbc151ca61dcc2dc3e22ebbaf7a1072496774"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0016/source.txt",
+      "sha256": "5eac2c09d47bfd7ade2d501703446690bd2c24bbfe3baf16058081b35c3648f5"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0016/structure.json",
+      "sha256": "885629894421a01ff0d9701e6c71070bebbaf27345576984eb39997e2a86a807"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0016/segments.jsonl",
+      "sha256": "b70f493f100a326bbd92f7cfa55bad3d6be0314e8e2d35736ac0f59902e7d980"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0016/manifest.json",
+      "sha256": "58b22da9f084644f788e94c443dcc76e72dd63a592a8aecc189ff678159609ad"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0017/source.txt",
+      "sha256": "10a3d0f615914026cfa5ba6600c66d2b3ffc295e3290d20b1d1639d6b96f999f"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0017/structure.json",
+      "sha256": "519940978e032a869177ae08ca8e3681f90b391cd93dc93621cb703254b4ac43"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0017/segments.jsonl",
+      "sha256": "2a1b832aad4451b92576e175dbaca633714cd036d9fb3f724c58fa05d4e2706e"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0017/manifest.json",
+      "sha256": "a13edd8ed47e9c08dca80bab26329b38750f11d97214b996951c337737d0aa3f"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0018/source.txt",
+      "sha256": "92ae0294a5892c0fda663609268cdcc6eb14b4c03ea85c29753c119f5c03fbd8"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0018/structure.json",
+      "sha256": "69c955b2d2725f66580c37d0081cb425bf0c6e7ed93b0a6d8094e18349b8dc15"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0018/segments.jsonl",
+      "sha256": "a5470af8ba1903035a06f48052f39d8a6946d1f4da5b6101f0b1a6e6d332b698"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0018/manifest.json",
+      "sha256": "08c38dbc0144a2051eab7f1adb6e63539c8d48d738bab9196c680ba2dde94f40"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0019/source.txt",
+      "sha256": "b4d44914a442890c2cd57dd31e8006654ce25382d9552b5ef81706c69f9fd667"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0019/structure.json",
+      "sha256": "c4dde33dab334bb3be706e4c6c51bed821b69b57653e48882447e089712d00b4"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0019/segments.jsonl",
+      "sha256": "879d207ca3d14242da70b0f231eb0b314a46bf92534eae7d1e27365a03db3534"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0019/manifest.json",
+      "sha256": "e7755c3b5647eb8e7c5e81514d87c7dbe35b531bc5de5f52b29824be24db7deb"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0020/source.txt",
+      "sha256": "cf5627cd8b894b6c2a9634afaa5af188a705aed80df0076847de27aa92b11036"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0020/structure.json",
+      "sha256": "b075329ea6aba4aa79ddfb8ab18a2e1c981ed57d205ac6676d944c16493a141a"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0020/segments.jsonl",
+      "sha256": "201279692dae57ec06846ebe4afe60f09382a1f31a01de451f2fc6d9f80bd8e1"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0020/manifest.json",
+      "sha256": "b591e1498a596986f07fc587683d53c5316c786d69e5cc0b1a7adb71e4584038"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0021/source.txt",
+      "sha256": "1b13cc7a4f40d267cf5b12e6d42c4f43e514466eef96aeab6d9f7994ef561d40"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0021/structure.json",
+      "sha256": "a0aec2345e70b365ba1a49bfd812ba21f993a3af8b9816fa9455ea79a15c9928"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0021/segments.jsonl",
+      "sha256": "3d6a33f0f1ba5cfe75dc055e21e3ef62cbb91549b8566f3e9876768261965e12"
+    },
+    {
+      "path": "01-source-preparation/chapters/CH-0021/manifest.json",
+      "sha256": "6d9e29beee7844d6d55226bbecdfb1c1fbe422d32b154f5b27ec9f1efeed37b6"
+    },
+    {
+      "path": "00-control/worker-runs/RUN-20260804T154309673Z/TASK-STEP-01/validation.json",
+      "sha256": "1e021f7bf147566eac41a2f34f94bcda70dcdbac232bffb8ee309f786423ce50"
+    }
+  ],
+  "inputs_used": [
+    {
+      "path": "project-config.json",
+      "expected_sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96",
+      "actual_sha256": "23d336b6c66e06e5f9a55dd8eb84f95c7cef20ac0bac10f47b8531356d696d96",
+      "matched": true
+    },
+    {
+      "path": "workflow-state.json",
+      "expected_sha256": "069bc6bf772162b3a4e953bfb56e02f2861889752f7e68a7ee151939896600cf",
+      "actual_sha256": "069bc6bf772162b3a4e953bfb56e02f2861889752f7e68a7ee151939896600cf",
+      "matched": true
+    },
+    {
+      "path": "package-manifest.json",
+      "expected_sha256": "eac175fa30ce2e32d3a4fa38b99958aac4ed1d2d1df065c20c23a920a446f0cb",
+      "actual_sha256": "eac175fa30ce2e32d3a4fa38b99958aac4ed1d2d1df065c20c23a920a446f0cb",
+      "matched": true
+    },
+    {
+      "path": "00-control/decisions/DEC-V3-002.json",
+      "expected_sha256": "427ebc413e8d1e28e91b9f771783065ef01cad70862d5262a47bd931817973ae",
+      "actual_sha256": "427ebc413e8d1e28e91b9f771783065ef01cad70862d5262a47bd931817973ae",
+      "matched": true
+    },
+    {
+      "path": "E:\\IdeaProjects\\XunBao-Pictures\\心理学自助\\蛤蟆先生去看心理医生\\蛤蟆先生去看心理医生 = Counselling for toads_ a psychological -- (英)罗伯特•戴博德.epub",
+      "expected_sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456",
+      "actual_sha256": "f169478b18cfdcc27ebd6b2ac5c3c34ad1cb5c9002c1e7185a076ce0ef288456",
+      "matched": true
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "CH-0001",
+      "title": "作者介绍",
+      "start_ordinal": 0,
+      "end_ordinal": 263,
+      "files": {
+        "source.txt": "55e87f0c4c91823fa527dce194e9a487bcbfa1bccea871825f9429d9d24a99c1",
+        "structure.json": "8975077c68768eb49b05b6be456ad17025429d959f52ba134154a55826b95853",
+        "segments.jsonl": "7f911ed9ad5998cd0f7a3b929ba59795b636fb935b12fc9202a648fcd24aaa87",
+        "manifest.json": "d9ac015ed3343fa583071fe012e385d6c1b1d5ebef50d5d73c926fe201e5f52e"
+      }
+    },
+    {
+      "chapter_id": "CH-0002",
+      "title": "封面",
+      "start_ordinal": 263,
+      "end_ordinal": 383,
+      "files": {
+        "source.txt": "9d8c65e323a87c7e83b4611db5ad222e5140673e69c7600981135ef5b61c8e40",
+        "structure.json": "012ed164dcff2760a90774fbf40886e4bb03e8769996523d9370935b95926d02",
+        "segments.jsonl": "893f34eb7fd5b1244f664c337604a2694f05be4d5315462a56f3bfba3ae74947",
+        "manifest.json": "7ad4c131d53c5f66942b05d4971259f98ca93dca259b7e3a60300e4754c564e7"
+      }
+    },
+    {
+      "chapter_id": "CH-0003",
+      "title": "果麦文化",
+      "start_ordinal": 383,
+      "end_ordinal": 697,
+      "files": {
+        "source.txt": "6d5fa95c64d68a47211e7bcb8c645eb368c3555f4010c2a19b45b7f98d017cc0",
+        "structure.json": "21ed0957dbd7f94cbbe40d98dfcd9726bf96f124ed0111a7b34ded952a4cd8e8",
+        "segments.jsonl": "23b6ed057a478cb727b6e2997dad1ea848e53d1b8d5263a6c5b89f2a9a9de40c",
+        "manifest.json": "e9387dd06a664db598e98000ac57e8737f45e38342cbec493450685377605a1f"
+      }
+    },
+    {
+      "chapter_id": "CH-0004",
+      "title": "目录",
+      "start_ordinal": 697,
+      "end_ordinal": 888,
+      "files": {
+        "source.txt": "2443b7b3bca963fc18fe71266e05833748b128c9ea155c5318d0e42a6f83da96",
+        "structure.json": "bdedcec0be88413f44f29e2cce70a5a12b8122da1fcece0b6ec458decf81e2b8",
+        "segments.jsonl": "d83bfbdf789dd1a490395f025e3c492b9cf4973fc2d78bd392181ffdf44ab594",
+        "manifest.json": "c9833cab2b87784286ccefc6083c96e9e6515da59eb809a417b973a18ed24e9d"
+      }
+    },
+    {
+      "chapter_id": "CH-0005",
+      "title": "第一章",
+      "start_ordinal": 888,
+      "end_ordinal": 2970,
+      "files": {
+        "source.txt": "a373ab3bc12482d0d806641542f00a45dd19213391e85b969120ab757e8514da",
+        "structure.json": "ee38e98f116ca5644a6f88d154e22c79983d25b65990494a251cd78d34f83d19",
+        "segments.jsonl": "c2dda265492014a7d203eef26ee6fe26b54f3c88a1f29ea9cf7f9550fee9e478",
+        "manifest.json": "f3069a3d8e4c0df711d2ff81cd66999d169aa6104a7a5e89f73bdfd6dfd06958"
+      }
+    },
+    {
+      "chapter_id": "CH-0006",
+      "title": "第二章",
+      "start_ordinal": 2970,
+      "end_ordinal": 5181,
+      "files": {
+        "source.txt": "fd2fe64b616f1cb239b57a23379b460d01a7da695bbcbf1bb895620d1ca8d31f",
+        "structure.json": "7eb7332a8d34eb5d5793c85d9f154e4308c9f534e20ac100930d34dee97c15be",
+        "segments.jsonl": "f41460a4bde56ea7072a312c015192c0dcfc1920dc01e728b51aca81cb914d5d",
+        "manifest.json": "a56c3801d370b7895e0bc16db7c0bce3784d634bd98c4af37ddc47a848cc94c8"
+      }
+    },
+    {
+      "chapter_id": "CH-0007",
+      "title": "第三章",
+      "start_ordinal": 5181,
+      "end_ordinal": 8220,
+      "files": {
+        "source.txt": "117682e49268ebd5739a8d47b0c6a3ed7decea5a2ec4c22f6fa40e2cffb4375a",
+        "structure.json": "51220b1590d3a70c59b1777e14574b594f23ffec38f6a13c06695bf22ef574e3",
+        "segments.jsonl": "31bed002b4a21d275af16302ef27107c56d852db91b654fd267e7116321a4b4f",
+        "manifest.json": "cc836e9a04ddaeef4c2c8b40bc6c478754020b0a5b7b4ddd34608ef02154e76e"
+      }
+    },
+    {
+      "chapter_id": "CH-0008",
+      "title": "第四章",
+      "start_ordinal": 8220,
+      "end_ordinal": 13742,
+      "files": {
+        "source.txt": "355d853398d9e473dcf48620f6c9158b16af4fc5a1f4036f45913d41f2cf6c35",
+        "structure.json": "8c623ca763b785488cf2bcfa04636136d6c9e6b058ce7388de3de37b6f7416bd",
+        "segments.jsonl": "f88cf88f983dd2b62f88793256d5dafa4e092adee36387bbf128f56eb13f1be9",
+        "manifest.json": "eb41663f397ad9c32b2388f1813940e00292c2b75b5e14f05c6925cb11e05c62"
+      }
+    },
+    {
+      "chapter_id": "CH-0009",
+      "title": "第五章",
+      "start_ordinal": 13742,
+      "end_ordinal": 18837,
+      "files": {
+        "source.txt": "5dd40ca68efbe4e050aaeea017069fd82e7c6da982cdc3d8f65a3d033179b453",
+        "structure.json": "f928c7419af6fd99913444037f126b33862bfa5af427da2aeda520ab0c5c2382",
+        "segments.jsonl": "399a6254f9462eaf78d9621dbf0a87debda63d9f6ec34267b8cbc8a074113c11",
+        "manifest.json": "202aa84fe09d6d420d37030d202cabbd3fda53a51a1d3af4cb7b91948db73a9c"
+      }
+    },
+    {
+      "chapter_id": "CH-0010",
+      "title": "第六章",
+      "start_ordinal": 18837,
+      "end_ordinal": 24927,
+      "files": {
+        "source.txt": "6c40e1d63d433207ed991ee126ea4124e558df1fbfc26fcd8d2b220ba9dcf754",
+        "structure.json": "b034c389951489a016ce29ffa9d605095eca8b3bd03442370f38d33b0431d1c1",
+        "segments.jsonl": "4dd421dc36575033fe6f2aefc6478034ade52f90b762ea4eec3f3cfb15b3eb9d",
+        "manifest.json": "fd52037c861ba09cef36fca851d9d7e64f8f9ed24235ea11f4eed9059b82692d"
+      }
+    },
+    {
+      "chapter_id": "CH-0011",
+      "title": "第七章",
+      "start_ordinal": 24927,
+      "end_ordinal": 28976,
+      "files": {
+        "source.txt": "9a365f333590e313050dbd9cd0ec950dd53bcd80f20c51ab51cf42da8a5444cf",
+        "structure.json": "bfa8d515bbeb8e515e97d8c02c9d3160c262e6329f8d608bd24039a00a6a3577",
+        "segments.jsonl": "da8eacccc299943c47cae48013b8edeea66463ec260bf3f8a90b5abbcff80d4e",
+        "manifest.json": "402cbbb8a9e72e6216d7aa1995e9a77d20478e4b465dd05e91b1ceafe1142100"
+      }
+    },
+    {
+      "chapter_id": "CH-0012",
+      "title": "第八章",
+      "start_ordinal": 28976,
+      "end_ordinal": 31431,
+      "files": {
+        "source.txt": "f8f0b2f515dfc42b424b0b5c43984ee4bec48289f75127bd91eb46e21e23f6d4",
+        "structure.json": "d304b2a56143da79254410efee7de18eebff7b484a7e48b81ec7d991a8df66f7",
+        "segments.jsonl": "208d0c4af4abb29cb26b56fce4fe8cf0dd3341cddba6119a303ebaa27fda742e",
+        "manifest.json": "74500cc10665722a425da7b38576910363122de45ab9dffc163ecbb6a5775c87"
+      }
+    },
+    {
+      "chapter_id": "CH-0013",
+      "title": "第九章",
+      "start_ordinal": 31431,
+      "end_ordinal": 36583,
+      "files": {
+        "source.txt": "b473efa90f380476227e5b1e9a3466e98eff83de522bdac23dbdbe5ccc3c49d9",
+        "structure.json": "fb941af150b3b2c5997add46402c6154022929095fb9c5d9f1420263d821eff3",
+        "segments.jsonl": "a5c554c31cea64f384f544adca30c022a3f8c3514836cbd79458c76be1ddbb83",
+        "manifest.json": "118c8d0674f1b5a273c3dcdf4b81d5aeb678ab61bb58e780ec27c68f91006e26"
+      }
+    },
+    {
+      "chapter_id": "CH-0014",
+      "title": "第十章",
+      "start_ordinal": 36583,
+      "end_ordinal": 39687,
+      "files": {
+        "source.txt": "456f7e6fedea98041932c3b426909afed77b451b13fecc226621dddb72409e8a",
+        "structure.json": "57001f09e5480ae99026aef22ab40efc13a8ec2191027b9dc5a0aaed93cd5342",
+        "segments.jsonl": "0ffa38c7c133e9bcc684a2dbd257d6f3a23542ddd1ac3aa291579ebb84582ff1",
+        "manifest.json": "9dfadc003a28c19b106cf888ad1daaaf40f76a65b85c7834b2f428f103cf5e85"
+      }
+    },
+    {
+      "chapter_id": "CH-0015",
+      "title": "第十—章",
+      "start_ordinal": 39687,
+      "end_ordinal": 44234,
+      "files": {
+        "source.txt": "6a7891fe854d9df94511ece204456d4dd14e56b6355464db98bb3d59e89bbfb6",
+        "structure.json": "c0c8cb73560cd054b2ead0afa48cc76c789cf0168e8102f67842ed4b06697375",
+        "segments.jsonl": "3f365ef1e0f23c51ec10414b23e0875822f4270d3fcf58893eb950dffaeae439",
+        "manifest.json": "02adaf0ea13d4cb6bb8d5f0d735dbc151ca61dcc2dc3e22ebbaf7a1072496774"
+      }
+    },
+    {
+      "chapter_id": "CH-0016",
+      "title": "第十二章",
+      "start_ordinal": 44234,
+      "end_ordinal": 50476,
+      "files": {
+        "source.txt": "5eac2c09d47bfd7ade2d501703446690bd2c24bbfe3baf16058081b35c3648f5",
+        "structure.json": "885629894421a01ff0d9701e6c71070bebbaf27345576984eb39997e2a86a807",
+        "segments.jsonl": "b70f493f100a326bbd92f7cfa55bad3d6be0314e8e2d35736ac0f59902e7d980",
+        "manifest.json": "58b22da9f084644f788e94c443dcc76e72dd63a592a8aecc189ff678159609ad"
+      }
+    },
+    {
+      "chapter_id": "CH-0017",
+      "title": "第十三章",
+      "start_ordinal": 50476,
+      "end_ordinal": 55807,
+      "files": {
+        "source.txt": "10a3d0f615914026cfa5ba6600c66d2b3ffc295e3290d20b1d1639d6b96f999f",
+        "structure.json": "519940978e032a869177ae08ca8e3681f90b391cd93dc93621cb703254b4ac43",
+        "segments.jsonl": "2a1b832aad4451b92576e175dbaca633714cd036d9fb3f724c58fa05d4e2706e",
+        "manifest.json": "a13edd8ed47e9c08dca80bab26329b38750f11d97214b996951c337737d0aa3f"
+      }
+    },
+    {
+      "chapter_id": "CH-0018",
+      "title": "第十四章",
+      "start_ordinal": 55807,
+      "end_ordinal": 60358,
+      "files": {
+        "source.txt": "92ae0294a5892c0fda663609268cdcc6eb14b4c03ea85c29753c119f5c03fbd8",
+        "structure.json": "69c955b2d2725f66580c37d0081cb425bf0c6e7ed93b0a6d8094e18349b8dc15",
+        "segments.jsonl": "a5470af8ba1903035a06f48052f39d8a6946d1f4da5b6101f0b1a6e6d332b698",
+        "manifest.json": "08c38dbc0144a2051eab7f1adb6e63539c8d48d738bab9196c680ba2dde94f40"
+      }
+    },
+    {
+      "chapter_id": "CH-0019",
+      "title": "第十五章",
+      "start_ordinal": 60358,
+      "end_ordinal": 66191,
+      "files": {
+        "source.txt": "b4d44914a442890c2cd57dd31e8006654ce25382d9552b5ef81706c69f9fd667",
+        "structure.json": "c4dde33dab334bb3be706e4c6c51bed821b69b57653e48882447e089712d00b4",
+        "segments.jsonl": "879d207ca3d14242da70b0f231eb0b314a46bf92534eae7d1e27365a03db3534",
+        "manifest.json": "e7755c3b5647eb8e7c5e81514d87c7dbe35b531bc5de5f52b29824be24db7deb"
+      }
+    },
+    {
+      "chapter_id": "CH-0020",
+      "title": "第十六章",
+      "start_ordinal": 66191,
+      "end_ordinal": 75143,
+      "files": {
+        "source.txt": "cf5627cd8b894b6c2a9634afaa5af188a705aed80df0076847de27aa92b11036",
+        "structure.json": "b075329ea6aba4aa79ddfb8ab18a2e1c981ed57d205ac6676d944c16493a141a",
+        "segments.jsonl": "201279692dae57ec06846ebe4afe60f09382a1f31a01de451f2fc6d9f80bd8e1",
+        "manifest.json": "b591e1498a596986f07fc587683d53c5316c786d69e5cc0b1a7adb71e4584038"
+      }
+    },
+    {
+      "chapter_id": "CH-0021",
+      "title": "版权页",
+      "start_ordinal": 75143,
+      "end_ordinal": 76453,
+      "files": {
+        "source.txt": "1b13cc7a4f40d267cf5b12e6d42c4f43e514466eef96aeab6d9f7994ef561d40",
+        "structure.json": "a0aec2345e70b365ba1a49bfd812ba21f993a3af8b9816fa9455ea79a15c9928",
+        "segments.jsonl": "3d6a33f0f1ba5cfe75dc055e21e3ef62cbb91549b8566f3e9876768261965e12",
+        "manifest.json": "6d9e29beee7844d6d55226bbecdfb1c1fbe422d32b154f5b27ec9f1efeed37b6"
+      }
+    }
+  ],
+  "shards": {
+    "completed_chapter_ids": [
+      "CH-0001",
+      "CH-0002",
+      "CH-0003",
+      "CH-0004",
+      "CH-0005",
+      "CH-0006",
+      "CH-0007",
+      "CH-0008",
+      "CH-0009",
+      "CH-0010",
+      "CH-0011",
+      "CH-0012",
+      "CH-0013",
+      "CH-0014",
+      "CH-0015",
+      "CH-0016",
+      "CH-0017",
+      "CH-0018",
+      "CH-0019",
+      "CH-0020",
+      "CH-0021"
+    ],
+    "failed_chapter_ids": [],
+    "unprocessed_chapter_ids": [],
+    "parent_aggregation_status": "candidate_ready"
+  },
+  "validation": {
+    "command": "python C:\\Users\\82333\\.codex\\skills\\ebook-adaptation\\scripts\\validate_step.py E:\\IdeaProjects\\XunBao-Pictures\\ebook-adaptation\\projects\\counselling-for-toads-v3 1",
+    "exit_code": 0,
+    "errors": [],
+    "warnings": [],
+    "evidence_path": "00-control/worker-runs/RUN-20260804T154309673Z/TASK-STEP-01/validation.json",
+    "evidence_sha256": "1e021f7bf147566eac41a2f34f94bcda70dcdbac232bffb8ee309f786423ce50"
+  },
+  "unresolved_issues": [],
+  "assumptions": [
+    "NCX navigation units are the authoritative logical boundaries for this EPUB.",
+    "Image pixels are outside the embedded-text cache because OCR was unnecessary for the available XHTML text; this limitation is disclosed in the report."
+  ],
+  "self_approved": false,
+  "next_action": "controller_verify_and_integrate_step_1_candidate"
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "RUN-20260804T164432534Z",
+  "task_id": "TASK-STEP-05",
+  "step": 5,
+  "from_worker": "ebook-adaptation-build-entity-bible",
+  "to": "controller",
+  "handoff_at": "2026-08-04T16:52:28.005Z",
+  "status": "needs_review",
+  "review_item": "entity_bible",
+  "decision": {
+    "decision_id": "DEC-V3-016",
+    "status": "pending",
+    "is_approval": false,
+    "artifact": {
+      "path": "05-entity-bible/entity-bible-review.md",
+      "sha256": "06e22107bc5d7f5187c7153b59cba5181f09fa0fdca507df1ce65f549c001f0d"
+    }
+  },
+  "candidate_bindings": {
+    "entity_bible": {
+      "path": "05-entity-bible/entity-bible.md",
+      "sha256": "183ca8bde0537d982af9d3582ccf55373f83deb750f77a6249285d6ccb714ed1"
+    },
+    "provisional_cards": {
+      "path": "05-entity-bible/data/provisional-entity-cards.jsonl",
+      "sha256": "5ec24e924464d8a7c96f484f5a9aed1ad11b83ccceb1a9ffea3284495860ae51"
+    }
+  },
+  "validation": {
+    "path": "00-control/worker-runs/RUN-20260804T164432534Z/TASK-STEP-05/validation.json",
+    "sha256": "e6e2ae2e04d2fdebc58bed553cb0539e9ddf507e9e2736c564ff9a877e5a8fff",
+    "result": "passed",
+    "errors": 0,
+    "warnings": 0
+  },
+  "summary": {
+    "candidate_count": 31,
+    "selected_count": 22,
+    "provisional_card_count": 22,
+    "candidate_counts_by_kind": {
+      "character": 8,
+      "location": 6,
+      "prop": 6,
+      "costume": 7,
+      "ordinary_background": 4
+    },
+    "selected_counts_by_kind": {
+      "character": 6,
+      "location": 3,
+      "prop": 6,
+      "costume": 7,
+      "ordinary_background": 0
+    },
+    "source_locked_visual_details": 16,
+    "visualization_inference_details": 22
+  },
+  "prohibitions_confirmed": {
+    "no_stable_entity_ids": true,
+    "no_entity_registry": true,
+    "no_scene_entity_backfill": true,
+    "no_self_approval": true,
+    "no_step_06_work": true
+  },
+  "next_action_owner": "controller_and_user",
+  "next_action": "Review the exact bound candidate artifacts. Only an explicit approval of the current review, bible and provisional-card hashes may authorize stable ID allocation, registry creation and scene backfill."
+}

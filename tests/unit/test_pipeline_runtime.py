@@ -14,6 +14,7 @@ from tests.helpers.v4_fixtures import (
     sha256_file,
     write_json,
     write_markdown,
+    write_png,
 )
 
 
@@ -125,6 +126,32 @@ class PipelineRuntimeTests(unittest.TestCase):
             self.assertEqual("# chapter\n", destination.read_text(encoding="utf-8"))
             self.assertEqual(destination.relative_to(root).as_posix(), published[0]["path"])
             self.assertEqual([], list(destination.parent.glob("*.publishing")))
+
+    def test_only_step_five_can_publish_reference_png(self):
+        runtime = load_pipeline_runtime(self)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_control_fixture(root)
+            run_dir = root / "00-control/internal/workspace/RUN-REF/STEP-05"
+            candidate = write_png(run_dir / "drafts/turnaround.png")
+
+            published = runtime.publish_markdown_outputs(
+                root,
+                5,
+                run_dir,
+                {"05-entity-bible/reference-images/PROV-CHAR-001/turnaround.png": candidate},
+            )
+            self.assertEqual(1, len(published))
+
+            other_run = root / "00-control/internal/workspace/RUN-REF-2/STEP-01"
+            other_candidate = write_png(other_run / "drafts/not-allowed.png")
+            with self.assertRaisesRegex(ValueError, "Markdown or TXT"):
+                runtime.publish_markdown_outputs(
+                    root,
+                    1,
+                    other_run,
+                    {"01-source/not-allowed.png": other_candidate},
+                )
 
     def test_next_action_stops_only_for_review_or_blocker(self):
         runtime = load_pipeline_runtime(self)

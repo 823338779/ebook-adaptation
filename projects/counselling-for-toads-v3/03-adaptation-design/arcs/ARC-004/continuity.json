@@ -1,0 +1,23 @@
+{
+  "arc_id": "ARC-004",
+  "start_state": {
+    "narrative_position": "儿童状态与防御已被识别",
+    "toad_condition": "情绪较初访改善，能观察童年与愤怒模式",
+    "consulting_relationship": "蛤蟆开始把理论用于自身经验",
+    "autonomy": "已形成观察能力但现实行动尚待检验",
+    "open_threads": [
+      "獾的压力",
+      "能否停止顺从"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "现实自主行动完成",
+    "toad_condition": "精力与理性思考恢复，变化获朋友观察",
+    "consulting_relationship": "咨询洞见已转化为拒绝辞职的行动",
+    "autonomy": "保留校董职位并自主作答",
+    "open_threads": [
+      "责任归属",
+      "人生经历整合"
+    ]
+  }
+}

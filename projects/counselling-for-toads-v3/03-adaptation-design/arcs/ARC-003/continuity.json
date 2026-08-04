@@ -1,0 +1,23 @@
+{
+  "arc_id": "ARC-003",
+  "start_state": {
+    "narrative_position": "正式咨询合作成立",
+    "toad_condition": "严重低落，愿意寻找痛苦原因",
+    "consulting_relationship": "蛤蟆自愿参与并承担咨询责任",
+    "autonomy": "从取悦朋友转向亲自合作",
+    "open_threads": [
+      "抑郁风险",
+      "旧反应模式"
+    ]
+  },
+  "end_state": {
+    "narrative_position": "儿童状态与防御已被识别",
+    "toad_condition": "情绪较初访改善，能观察童年与愤怒模式",
+    "consulting_relationship": "蛤蟆开始把理论用于自身经验",
+    "autonomy": "已形成观察能力但现实行动尚待检验",
+    "open_threads": [
+      "獾的压力",
+      "能否停止顺从"
+    ]
+  }
+}

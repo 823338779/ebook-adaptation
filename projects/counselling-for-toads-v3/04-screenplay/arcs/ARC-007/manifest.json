@@ -1,0 +1,20 @@
+{
+  "arc_id": "ARC-007",
+  "revision": 2,
+  "scene_ids": [
+    "SCENE-0044"
+  ],
+  "screenplay_path": "04-screenplay/arcs/ARC-007/screenplay.md",
+  "screenplay_sha256": "26f5ba6e64aaaba919fb04c87a5a2b2ab99929f7e99868264055532405edcd3b",
+  "adaptation_manifest": {
+    "path": "03-adaptation-design/arcs/ARC-007/manifest.json",
+    "sha256": "568a8a0de6d1fc33c7e6205c92a881a7ffc354ccb8a7041c30a11fc63ea7e94f"
+  },
+  "status": "candidate_ready",
+  "validation": {
+    "scene_count": 1,
+    "beat_count": 2,
+    "source_atom_count": 2,
+    "continuity_boundary_match": true
+  }
+}

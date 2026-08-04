@@ -126,13 +126,25 @@ def _public_target_allowed(step: int, relative: Path) -> bool:
     return False
 
 
+def _public_suffix_allowed(step: int, relative: Path) -> bool:
+    suffix = relative.suffix.lower()
+    if suffix in {".md", ".txt"}:
+        return True
+    reference_root = Path("05-entity-bible/reference-images")
+    return (
+        step == 5
+        and suffix == ".png"
+        and reference_root in relative.parents
+    )
+
+
 def publish_markdown_outputs(
     root: Path,
     step: int,
     run_dir: Path,
     outputs: dict[str, Path],
 ) -> list[dict]:
-    """Publish validated Markdown/TXT and register their immutable identities."""
+    """Publish validated text, plus Step 5 reference PNGs, and register identities."""
     assert_v4_writable(root)
     _assert_step(step)
     if not within_root(internal_root(root) / "workspace", run_dir):
@@ -141,8 +153,8 @@ def publish_markdown_outputs(
     prepared: list[tuple[Path, Path, str]] = []
     for target_text, candidate in outputs.items():
         target_relative = Path(target_text)
-        if target_relative.suffix.lower() not in {".md", ".txt"}:
-            raise ValueError("public outputs must be Markdown or TXT")
+        if not _public_suffix_allowed(step, target_relative):
+            raise ValueError("public outputs must be Markdown or TXT, except Step 5 reference PNG")
         if not within_root(run_dir, candidate):
             raise ValueError("candidate outside active run")
         if not candidate.is_file():

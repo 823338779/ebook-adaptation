@@ -1,0 +1,88 @@
+{
+  "run_id": "RUN-20260804T163407713Z",
+  "task_id": "TASK-STEP-04-REV-002",
+  "step": 4,
+  "revision": 2,
+  "worker": "ebook-adaptation-write-screenplay",
+  "status": "candidate_ready",
+  "completed_at": "2026-08-04T16:39:37.4277276Z",
+  "revision_authorization": {
+    "decision_id": "DEC-V3-011",
+    "strategy": "maximum_compliant_revision_without_skill_or_validator_changes",
+    "is_approval": false
+  },
+  "controller_gate_transition": {
+    "field": "workflow-state.json.steps.step_04.status",
+    "assigned_value": "in_progress",
+    "validated_value": "needs_review",
+    "owner": "controller",
+    "authorized_by": "assignment.controller_gate_handshake.phase_2",
+    "pending_decision": {
+      "decision_id": "DEC-V3-012",
+      "review_item": "screenplay",
+      "status": "pending",
+      "record_path": "00-control/decisions/DEC-V3-012.json",
+      "record_sha256": "ef50fe246d0a4d6be6aa7de8550d96479250a6276b31e60fd4face7e96c159be",
+      "artifact": {
+        "path": "04-screenplay/screenplay-review.md",
+        "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70"
+      },
+      "is_approval": false
+    }
+  },
+  "outputs": [
+    {"path": "04-screenplay/screenplay-review.md", "sha256": "a18d8be25ce5ca9cf662d1b7e0f5f39c5155824d74696b95aadaa063c4eb7f70"},
+    {"path": "04-screenplay/data/scene-index.json", "sha256": "a07b1838f8ef38f25b4e1dedebf3d0057dee1a3ee9767e663ac3649e7d003242"},
+    {"path": "04-screenplay/data/dialogue-blocks.jsonl", "sha256": "d1d413b353e61f9406076b0aad25412cc172525c9a2383bc5698e3fda03d7836"},
+    {"path": "04-screenplay/data/scene-continuity.jsonl", "sha256": "c75c6aa1636504f62054b16a5e8f2eb21183512f5e779aaf4f3cf1cea57c0a5d"},
+    {"path": "04-screenplay/data/semantic-action-claims.jsonl", "sha256": "830f4bb12b66e3af8e2c65de8d37bf2499a7e5d8fa8684a77ba7cefd10b243f2"},
+    {"path": "04-screenplay/data/screenplay-review.json", "sha256": "6ea39784b166f85b5fff1bc27eef53a0a8d2ecfd6ccfbd9bda0d2a7d6819974a"},
+    {"path": "04-screenplay/arcs/ARC-001/manifest.json", "sha256": "e676a6802f17a25da3f55fa11ff71a6e3a5336c3ba8d13d186e7ea8b541dfc77"},
+    {"path": "04-screenplay/arcs/ARC-002/manifest.json", "sha256": "e765bd531a8c46a5848e7c4b02c98251bbc283de9e9e06ec72cfd0a36ac081c7"},
+    {"path": "04-screenplay/arcs/ARC-003/manifest.json", "sha256": "d5157cd5f4587f4605de2caf4eb64e25d73235bc96bd733cd9f1b5e72b381bda"},
+    {"path": "04-screenplay/arcs/ARC-004/manifest.json", "sha256": "a5f6ffb5b4c4ebf2b8ce0abc20c0c11eec63dd8dc463f80cb5fbd4a62de14d0d"},
+    {"path": "04-screenplay/arcs/ARC-005/manifest.json", "sha256": "7fecdf02436b0cbb509fd780f5a8e5387afdfb5f7dc40a8b0940cb41fd8f8e80"},
+    {"path": "04-screenplay/arcs/ARC-006/manifest.json", "sha256": "910dcce4a1bdcd7f31129f0ad8c0e1b9d8e40810413b7c686686207e8b60a235"},
+    {"path": "04-screenplay/arcs/ARC-007/manifest.json", "sha256": "23e9c75abb06522d1e79077c629c05fb9dc0362d18d85c6d161dc672785e245c"},
+    {"path": "04-screenplay/arcs/ARC-008/manifest.json", "sha256": "ec6253ba31a6b3a1fcfc77734144c8b67b51b99fe49b1db1ad8f6adc8185a7aa"},
+    {"path": "00-control/worker-runs/RUN-20260804T163407713Z/TASK-STEP-04-REV-002/revision-audit.json", "sha256": "59cfd4e11c9ea34f1e5c82cfd4955e6a7b6941e0549ebaa315f1c9346dc80125"},
+    {"path": "00-control/worker-runs/RUN-20260804T163407713Z/TASK-STEP-04-REV-002/validation.json", "sha256": "35d733153205fc9bbf841f58ed45393994ece18c0102fde17d5ae7e06c445ba2"}
+  ],
+  "aggregation": {
+    "arc_count": 8,
+    "natural_scene_count": 23,
+    "retired_scene_count": 38,
+    "new_scene_count": 0,
+    "beat_coverage": "61/61 unique and ordered",
+    "source_atom_coverage": "61/61 unique and ordered",
+    "source_direct_dialogue_count": 38,
+    "semantic_action_claim_count": 97,
+    "relation_coverage": "97/97 unique",
+    "narration_scene_count": 3,
+    "narrative_sound_scene_count": 4,
+    "forced_sound_none_count": 19,
+    "failed_arcs": 0,
+    "parent_aggregation_status": "needs_review"
+  },
+  "validation": {
+    "path": "00-control/worker-runs/RUN-20260804T163407713Z/TASK-STEP-04-REV-002/validation.json",
+    "sha256": "35d733153205fc9bbf841f58ed45393994ece18c0102fde17d5ae7e06c445ba2",
+    "exit_code": 0,
+    "errors": [],
+    "warnings": []
+  },
+  "unresolved_issues": [],
+  "p0_validator_residue": [
+    "Fixed GOAL/CONFLICT/ACTION/DIALOGUE/NARRATION/SOUND labels remain mandatory.",
+    "SOUND: NONE remains mandatory in 19 scenes without narrative sound.",
+    "Natural scene-title lines remain forbidden by the current canonical validator."
+  ],
+  "only_allowed_next_action": "Controller may present DEC-V3-012 and its exact revision 2 screenplay review artifact to the user; Step 5 remains forbidden until explicit screenplay approval.",
+  "scope_compliance": {
+    "modified_rejected_snapshot": false,
+    "changed_skill_or_validator": false,
+    "self_approved_screenplay": false,
+    "entered_step_05": false,
+    "phase_2_modified_step_04_candidate": false
+  }
+}
