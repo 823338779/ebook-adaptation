@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import os
 from pathlib import Path
 
 
@@ -67,6 +68,68 @@ def build_v3_control_fixture(root: Path) -> None:
     )
 
 
+def build_v3_step_zero_fixture(root: Path) -> None:
+    """Build a complete, persisted Step 0 package ready for validation."""
+    build_v3_control_fixture(root)
+    selected_source = root / "selected-source.epub"
+    selected_source.write_bytes(b"PK\x03\x04step-zero-source")
+    selected_value = {
+        "source_id": "SRC-001",
+        "path": str(selected_source),
+        "format": "epub",
+        "sha256": _sha256(selected_source),
+    }
+    fields = [
+        ("project.package_root", str(root)),
+        ("source_scope.selected_source", selected_value),
+        ("source_scope.adaptation_scope", "full_book"),
+        ("source_scope.adaptation_mode", "source_locked_limited_adaptation"),
+    ]
+    config = json.loads((root / "project-config.json").read_text(encoding="utf-8"))
+    decisions = []
+    recorded_at = "2026-08-03T00:00:00+08:00"
+    for position, (field, value) in enumerate(fields, start=1):
+        parent = config
+        parts = field.split(".")
+        for part in parts[:-1]:
+            parent = parent.setdefault(part, {})
+        parent[parts[-1]] = {
+            "value": value,
+            "status": "confirmed",
+            "basis": "user_supplied",
+            "required_by": "step_00",
+            "question": "fixture question",
+            "updated_at": recorded_at,
+        }
+        decision_id = f"DEC-V3-{position:03d}"
+        record_path = f"00-control/decisions/{decision_id}.json"
+        write_json(
+            root / record_path,
+            {
+                "decision_id": decision_id,
+                "topic": parts[-1],
+                "field": field,
+                "basis": "user_supplied",
+                "value": value,
+                "recorded_at": recorded_at,
+            },
+        )
+        decisions.append(
+            {
+                "decision_id": decision_id,
+                "topic": parts[-1],
+                "status": "resolved",
+                "basis": "user_supplied",
+                "record_path": record_path,
+            }
+        )
+    write_json(root / "project-config.json", config)
+    state_path = root / "workflow-state.json"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    state["pending_decisions"] = decisions
+    write_json(state_path, state)
+
+
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -75,6 +138,7 @@ def build_v3_source_fixture(root: Path) -> None:
     build_v3_control_fixture(root)
     fixture = Path(__file__).parents[1] / "fixtures" / "v3-minimal-book" / "sources" / "book.md"
     source_text = fixture.read_text(encoding="utf-8")
+    selected_source_hash = _sha256(fixture)
 
     step_root = root / "01-source-preparation"
     cache = step_root / "cache" / "book.md"
@@ -138,7 +202,9 @@ def build_v3_source_fixture(root: Path) -> None:
                 "end_ordinal": end,
                 "predecessor_chapter_id": chapter_ids[position - 1] if position else None,
                 "successor_chapter_id": chapter_ids[position + 1] if position + 1 < len(chapter_ids) else None,
-                "selected_source_sha256": source_hash,
+                "selected_source_sha256": selected_source_hash,
+                "source_cache_path": "01-source-preparation/cache/book.md",
+                "source_cache_sha256": source_hash,
                 "chapter_source_sha256": _sha256(source_path),
                 "segments_sha256": _sha256(chapter_root / "segments.jsonl"),
                 "status": "completed",
@@ -149,8 +215,10 @@ def build_v3_source_fixture(root: Path) -> None:
         step_root / "book-index.json",
         {
             "source_id": "SRC-001",
-            "source_path": "01-source-preparation/cache/book.md",
-            "source_sha256": source_hash,
+            "selected_source_path": str(fixture),
+            "selected_source_sha256": selected_source_hash,
+            "source_cache_path": "01-source-preparation/cache/book.md",
+            "source_cache_sha256": source_hash,
             "declared_start_ordinal": 0,
             "declared_end_ordinal": len(source_text),
             "chapter_ids": chapter_ids,
@@ -168,8 +236,8 @@ def build_v3_source_fixture(root: Path) -> None:
         "selected_source": {
             "value": {
                 "source_id": "SRC-001",
-                "path": "01-source-preparation/cache/book.md",
-                "sha256": source_hash,
+                "path": str(fixture),
+                "sha256": selected_source_hash,
             },
             "status": "confirmed",
             "basis": "user_supplied",
@@ -198,6 +266,122 @@ def _raw_anchor(root: Path, chapter_id: str, excerpt: str) -> dict:
         "end_offset": start + len(excerpt),
         "excerpt": excerpt,
     }
+
+
+def _compact_raw_anchor(anchor: dict) -> dict:
+    return {
+        "chapter_id": anchor["chapter_id"],
+        "path": anchor["path"],
+        "sha256": anchor["sha256"],
+        "start_offset": anchor["start_offset"],
+        "end_offset": anchor["end_offset"],
+    }
+
+
+def _finalize_story_candidate(root: Path) -> None:
+    """Write compact claim evidence, freeze it, then bind review and decision evidence."""
+    story_root = root / "02-story-understanding"
+    chapter_index = json.loads((story_root / "chapter-index.json").read_text(encoding="utf-8"))
+    chapter_ids = [item["chapter_id"] for item in chapter_index["chapters"]]
+    audit_rows = []
+    for chapter_id in chapter_ids:
+        chapter_root = story_root / "chapters" / chapter_id
+        for filename, claim_id_key, claim_type in (
+            ("facts.jsonl", "finding_id", "finding"),
+            ("story-atoms.jsonl", "atom_id", "story_atom"),
+        ):
+            claim_path = chapter_root / filename
+            rows = [
+                json.loads(line)
+                for line in claim_path.read_text(encoding="utf-8").splitlines()
+                if line
+            ]
+            for row in rows:
+                audit_rows.append(
+                    {
+                        "audit_version": 1,
+                        "claim_id": row[claim_id_key],
+                        "claim_type": claim_type,
+                        "chapter_id": chapter_id,
+                        "claim_record": {
+                            "path": claim_path.relative_to(root).as_posix(),
+                            "sha256": _sha256(claim_path),
+                        },
+                        "raw_anchors": [_compact_raw_anchor(anchor) for anchor in row["raw_anchors"]],
+                    }
+                )
+
+    data_root = story_root / "data"
+    audit_path = data_root / "claim-support-audit.jsonl"
+    write_jsonl(audit_path, audit_rows)
+    registers = json.loads((data_root / "global-registers.json").read_text(encoding="utf-8"))
+    climax_atom_id = registers["climax_atom_id"]
+    review_path = story_root / "story-understanding-review.md"
+    frozen_paths = [
+        story_root / "chapter-index.json",
+        data_root / "global-registers.json",
+        audit_path,
+        review_path,
+        *(
+            story_root / "chapters" / chapter_id / filename
+            for chapter_id in chapter_ids
+            for filename in (
+                "chapter-analysis.md",
+                "facts.jsonl",
+                "story-atoms.jsonl",
+                "ambiguities.json",
+                "manifest.json",
+            )
+        ),
+    ]
+    freeze_path = data_root / "story-understanding-freeze.json"
+    freeze_value = {
+        "freeze_version": 1,
+        "status": "frozen",
+        "climax_atom_id": climax_atom_id,
+        "artifacts": [
+            {"path": path.relative_to(root).as_posix(), "sha256": _sha256(path)}
+            for path in frozen_paths
+        ],
+    }
+    freeze_text = json.dumps(freeze_value, ensure_ascii=False, indent=2) + "\n"
+    freeze_bytes = freeze_text.replace("\n", os.linesep).encode("utf-8")
+    freeze_reference = {
+        "path": "02-story-understanding/data/story-understanding-freeze.json",
+        "sha256": hashlib.sha256(freeze_bytes).hexdigest(),
+    }
+    write_json(
+        data_root / "story-understanding-review.json",
+        {
+            "review_item": "story_understanding",
+            "climax_atom_id": climax_atom_id,
+            "chapter_manifests": [
+                {
+                    "chapter_id": chapter_id,
+                    "path": f"02-story-understanding/chapters/{chapter_id}/manifest.json",
+                    "sha256": _sha256(story_root / "chapters" / chapter_id / "manifest.json"),
+                }
+                for chapter_id in chapter_ids
+            ],
+            "claim_support_audit": {
+                "path": "02-story-understanding/data/claim-support-audit.jsonl",
+                "sha256": _sha256(audit_path),
+            },
+            "freeze_manifest": freeze_reference,
+            "review_markdown": {
+                "path": "02-story-understanding/story-understanding-review.md",
+                "sha256": _sha256(review_path),
+            },
+        },
+    )
+    write_json(freeze_path, freeze_value)
+
+    state_path = root / "workflow-state.json"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    for decision in state.get("pending_decisions", []):
+        if decision.get("review_item") == "story_understanding":
+            decision["freeze_manifest"] = freeze_reference
+    write_json(state_path, state)
 
 
 def build_v3_story_fixture(root: Path) -> None:
@@ -331,7 +515,8 @@ def build_v3_story_fixture(root: Path) -> None:
     )
     review_path = story_root / "story-understanding-review.md"
     review_path.write_text(
-        "# 故事理解审核\n\n请审核三章事实、原子、跨章别名、时间线与保留的歧义。\n",
+        "# 故事理解审核\n\n请审核三章事实、原子、跨章别名、时间线与保留的歧义。\n\n"
+        "- climax_atom_id: ATOM-SRC-0003\n",
         encoding="utf-8",
     )
     write_json(
@@ -371,6 +556,7 @@ def build_v3_story_fixture(root: Path) -> None:
         }
     ]
     write_json(state_path, state)
+    _finalize_story_candidate(root)
 
 
 def build_v3_adaptation_fixture(root: Path) -> None:
@@ -1210,6 +1396,7 @@ def upgrade_v3_package_to_long_book(root: Path) -> None:
     """
     fixture = Path(__file__).parents[1] / "fixtures" / "v3-long-book" / "sources" / "book.md"
     source_text = fixture.read_text(encoding="utf-8")
+    selected_source_hash = _sha256(fixture)
     headings = [
         "第一章 离别",
         "第二章 旧站",
@@ -1297,7 +1484,9 @@ def upgrade_v3_package_to_long_book(root: Path) -> None:
                 "end_ordinal": end,
                 "predecessor_chapter_id": chapter_ids[position - 1] if position else None,
                 "successor_chapter_id": chapter_ids[position + 1] if position + 1 < len(chapter_ids) else None,
-                "selected_source_sha256": source_hash,
+                "selected_source_sha256": selected_source_hash,
+                "source_cache_path": "01-source-preparation/cache/book.md",
+                "source_cache_sha256": source_hash,
                 "chapter_source_sha256": _sha256(chapter_source),
                 "segments_sha256": _sha256(chapter_root / "segments.jsonl"),
                 "status": "completed",
@@ -1308,8 +1497,10 @@ def upgrade_v3_package_to_long_book(root: Path) -> None:
         source_root / "book-index.json",
         {
             "source_id": "SRC-001",
-            "source_path": "01-source-preparation/cache/book.md",
-            "source_sha256": source_hash,
+            "selected_source_path": str(fixture),
+            "selected_source_sha256": selected_source_hash,
+            "source_cache_path": "01-source-preparation/cache/book.md",
+            "source_cache_sha256": source_hash,
             "declared_start_ordinal": 0,
             "declared_end_ordinal": len(source_text),
             "chapter_ids": chapter_ids,
@@ -1323,7 +1514,8 @@ def upgrade_v3_package_to_long_book(root: Path) -> None:
 
     config_path = root / "project-config.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    config["source_scope"]["selected_source"]["value"]["sha256"] = source_hash
+    config["source_scope"]["selected_source"]["value"]["path"] = str(fixture)
+    config["source_scope"]["selected_source"]["value"]["sha256"] = selected_source_hash
     write_json(config_path, config)
 
     story_root = root / "02-story-understanding"
@@ -1429,6 +1621,7 @@ def upgrade_v3_package_to_long_book(root: Path) -> None:
         for item in chapter_index
     ]
     write_json(review_path, review)
+    _finalize_story_candidate(root)
 
 
 def build_v3_long_book_fixture(root: Path) -> None:

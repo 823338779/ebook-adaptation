@@ -3,10 +3,15 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import hashlib
 from pathlib import Path
 
 from decision_index import validated_decision_index
+from layout_version import detect_layout_version
+from markdown_contract import parse_sections, parse_stable_blocks, validate_self_contained_document
+from story_integrity import V4_FREEZE_PATH, validate_freeze_reference, validate_v4_story_freeze
 from validation import ValidationReport, load_json, load_jsonl, sha256_file
+from v4_layout import internal_root, machine_file_violations
 
 
 RELATION_TYPES = {"causes", "enables", "motivates", "precedes", "setup_for", "payoff_of"}
@@ -14,6 +19,20 @@ CAUSAL_TYPES = {"causes", "enables", "motivates"}
 OPERATIONS = {"direct", "compress", "merge", "reorder", "externalize", "omit", "defer"}
 DISPOSITIONS = {"retained", "omitted", "deferred"}
 BRIDGE_KINDS = {"implied_movement", "elapsed_time", "externalize_internal_state", "continuity_link"}
+V4_INDEX_KEYS = {"chapter_ids", "chapters", "upstream", "climax_atom_id"}
+V4_CHAPTER_KEYS = {
+    "chapter_id",
+    "path",
+    "sha256",
+    "source_atom_ids",
+    "dispositions",
+    "beats",
+    "entry_state_sha256",
+    "exit_state_sha256",
+}
+V4_DISPOSITION_KEYS = {"id", "markdown_anchor", "status", "beat_ids"}
+V4_BEAT_KEYS = {"id", "markdown_anchor", "source_atom_ids", "bridge_atom_ids"}
+V4_DISPOSITION_LABELS = {"retained": "保留", "omitted": "省略", "deferred": "延后"}
 
 
 def _json(path: Path, report: ValidationReport) -> object:
@@ -45,7 +64,7 @@ def _has_cycle(nodes: set[str], edges: list[tuple[str, str]]) -> bool:
     return any(visit(node) for node in nodes if node not in visited)
 
 
-def _approved_story_artifact(root: Path, state: dict, report: ValidationReport) -> dict | None:
+def _approved_story_artifact(root: Path, state: dict, report: ValidationReport) -> tuple[dict, dict] | None:
     try:
         decisions = validated_decision_index(state.get("pending_decisions"))
     except ValueError as exc:
@@ -74,10 +93,242 @@ def _approved_story_artifact(root: Path, state: dict, report: ValidationReport) 
     ):
         report.errors.append("story understanding approval evidence mismatch")
         return None
-    return artifact
+    return decision, artifact
+
+
+def _v4_exact_keys(value: object, allowed: set[str], report: ValidationReport, label: str) -> bool:
+    if not isinstance(value, dict) or set(value) != allowed:
+        report.errors.append(f"invalid step 3 {label} index record")
+        return False
+    return True
+
+
+def _text_hash(value: str) -> str:
+    return hashlib.sha256(value.strip().encode("utf-8")).hexdigest()
+
+
+def _v4_approval(state: object, review: dict, report: ValidationReport) -> dict | None:
+    if not isinstance(state, dict):
+        return None
+    try:
+        decisions = validated_decision_index(state.get("pending_decisions"))
+    except ValueError as exc:
+        report.errors.append(str(exc))
+        return None
+    matches = [
+        item for item in decisions.values()
+        if item.get("review_item") == "story_understanding"
+        and item.get("status") == "approved"
+    ]
+    if len(matches) != 1:
+        report.errors.append("step 3 requires approved story_understanding decision")
+        return None
+    decision = matches[0]
+    if decision.get("artifact") != review:
+        report.errors.append("story understanding approval path/hash mismatch")
+    approved = state.get("approved_artifacts")
+    if not isinstance(approved, list) or not any(
+        isinstance(item, dict)
+        and item.get("path") == review.get("path")
+        and item.get("sha256") == review.get("sha256")
+        and item.get("decision_id") == decision.get("decision_id")
+        for item in approved
+    ):
+        report.errors.append("story understanding approval evidence mismatch")
+    return decision
+
+
+def _v4_outputs(manifest: object, step: int) -> dict[str, str]:
+    if not isinstance(manifest, dict):
+        return {}
+    rows = manifest.get("step_outputs", {}).get(f"step_{step:02d}", [])
+    return {
+        row.get("path"): row.get("sha256")
+        for row in rows
+        if isinstance(row, dict) and row.get("step") == step
+    }
+
+
+def _validate_v4(root: Path) -> ValidationReport:
+    report = ValidationReport()
+    internal = internal_root(root)
+    index = _json(internal / "indices/step-03.json", report)
+    story_index = _json(internal / "indices/step-02.json", report)
+    state = _json(internal / "workflow-state.json", report)
+    manifest = _json(internal / "package-manifest.json", report)
+    if machine_file_violations(root):
+        report.errors.append("machine file outside internal root")
+    if not _v4_exact_keys(index, V4_INDEX_KEYS, report, "root") or not isinstance(story_index, dict):
+        return report
+
+    chapter_ids = index.get("chapter_ids")
+    if chapter_ids != story_index.get("chapter_ids"):
+        report.errors.append("foundation chapter coverage mismatch")
+        return report
+    story_chapters = {
+        item.get("chapter_id"): item
+        for item in story_index.get("chapters", [])
+        if isinstance(item, dict)
+    }
+    canon = story_index.get("global_canon")
+    review = story_index.get("review")
+    if not isinstance(canon, dict) or not isinstance(review, dict):
+        report.errors.append("step 3 upstream story index is incomplete")
+        return report
+    decision = _v4_approval(state, review, report)
+    freeze_path = root / V4_FREEZE_PATH
+    expected_upstream = {
+        "story_freeze": {
+            "path": V4_FREEZE_PATH,
+            "sha256": sha256_file(freeze_path) if freeze_path.is_file() else "",
+        },
+        "global_canon": canon,
+        "approval_decision_id": decision.get("decision_id") if isinstance(decision, dict) else None,
+    }
+    if index.get("upstream") != expected_upstream:
+        report.errors.append("step 3 upstream identity mismatch")
+    frozen_paths = {
+        item.get("path")
+        for item in story_index.get("chapters", [])
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    }
+    frozen_paths.update(
+        item.get("path") for item in (canon, review) if isinstance(item.get("path"), str)
+    )
+    climax_atom_id = canon.get("climax_atom_id")
+    validate_v4_story_freeze(
+        root,
+        report,
+        required_paths=frozen_paths,
+        climax_atom_id=climax_atom_id if isinstance(climax_atom_id, str) else "",
+    )
+    if index.get("climax_atom_id") != climax_atom_id:
+        report.errors.append("approved climax moved")
+
+    chapters = index.get("chapters")
+    if not isinstance(chapters, list) or len(chapters) != len(chapter_ids):
+        report.errors.append("foundation chapter ownership mismatch")
+        return report
+    public_outputs: dict[str, str] = {}
+    previous_id: str | None = None
+    previous_exit: str | None = None
+    for position, chapter in enumerate(chapters):
+        if not _v4_exact_keys(chapter, V4_CHAPTER_KEYS, report, "chapter"):
+            continue
+        chapter_id = chapter.get("chapter_id")
+        if position >= len(chapter_ids) or chapter_id != chapter_ids[position]:
+            report.errors.append("foundation chapter order mismatch")
+            continue
+        expected_path = f"03-foundation/chapters/{chapter_id}/chapter-foundation.md"
+        path = root / expected_path
+        if chapter.get("path") != expected_path or not path.is_file():
+            report.errors.append(f"missing {expected_path}")
+            continue
+        digest = sha256_file(path)
+        public_outputs[expected_path] = digest
+        if chapter.get("sha256") != digest:
+            report.errors.append(f"chapter foundation hash mismatch {chapter_id}")
+        report.extend(
+            validate_self_contained_document(
+                path,
+                "chapter_foundation",
+                global_version=canon.get("version") if isinstance(canon.get("version"), str) else None,
+            )
+        )
+        text = path.read_text(encoding="utf-8")
+        sections = parse_sections(text)
+        blocks = parse_stable_blocks(text)
+        story_record = story_chapters.get(chapter_id, {})
+        source_atom_ids = [
+            item.get("id")
+            for item in story_record.get("atoms", [])
+            if isinstance(item, dict)
+        ]
+        if chapter.get("source_atom_ids") != source_atom_ids:
+            report.errors.append(f"foundation source atom order mismatch {chapter_id}")
+        dispositions = chapter.get("dispositions")
+        disposition_ids: list[object] = []
+        if not isinstance(dispositions, list):
+            report.errors.append(f"foundation dispositions missing {chapter_id}")
+            dispositions = []
+        for disposition in dispositions:
+            if not _v4_exact_keys(disposition, V4_DISPOSITION_KEYS, report, "disposition"):
+                continue
+            atom_id = disposition.get("id")
+            disposition_ids.append(atom_id)
+            if disposition.get("markdown_anchor") != atom_id or atom_id not in blocks:
+                report.errors.append("indexed source atom missing from Markdown")
+                continue
+            status = disposition.get("status")
+            if status not in V4_DISPOSITION_LABELS:
+                report.errors.append(f"invalid atom disposition {atom_id}")
+            elif blocks[atom_id].get("处置") != V4_DISPOSITION_LABELS[status]:
+                report.errors.append(f"atom disposition drift {atom_id}")
+            beat_ids = disposition.get("beat_ids")
+            if status in {"retained", "deferred"} and (not isinstance(beat_ids, list) or not beat_ids):
+                report.errors.append(f"adapted atom requires beat mapping {atom_id}")
+        if disposition_ids != source_atom_ids or len(disposition_ids) != len(set(disposition_ids)):
+            report.errors.append(f"atom disposition coverage mismatch {chapter_id}")
+
+        beats = chapter.get("beats")
+        beat_lookup: dict[str, dict] = {}
+        if not isinstance(beats, list):
+            report.errors.append(f"foundation beats missing {chapter_id}")
+            beats = []
+        for beat in beats:
+            if not _v4_exact_keys(beat, V4_BEAT_KEYS, report, "beat"):
+                continue
+            beat_id = beat.get("id")
+            if not isinstance(beat_id, str):
+                report.errors.append("invalid beat id")
+                continue
+            beat_lookup[beat_id] = beat
+            if beat.get("markdown_anchor") != beat_id or beat_id not in blocks:
+                report.errors.append("indexed beat missing from Markdown")
+            if not set(beat.get("source_atom_ids", [])).issubset(set(source_atom_ids)):
+                report.errors.append(f"beat references unknown atom {beat_id}")
+            for bridge_id in beat.get("bridge_atom_ids", []):
+                if not isinstance(bridge_id, str) or not bridge_id.startswith("ATOM-ADP-") or bridge_id not in blocks:
+                    report.errors.append(f"unsupported bridge claim {bridge_id}")
+        for disposition in dispositions:
+            for beat_id in disposition.get("beat_ids", []):
+                beat = beat_lookup.get(beat_id)
+                if not isinstance(beat, dict) or disposition.get("id") not in beat.get("source_atom_ids", []):
+                    report.errors.append(f"beat/source mapping mismatch {disposition.get('id')}")
+
+        entry = sections.get("进入本章前的连续状态", "").strip()
+        exit_state = sections.get("本章结束状态", "").strip()
+        handoff = sections.get("向下一章的交接", "").strip()
+        if chapter.get("entry_state_sha256") != _text_hash(entry):
+            report.errors.append(f"entry state hash mismatch {chapter_id}")
+        if chapter.get("exit_state_sha256") != _text_hash(exit_state):
+            report.errors.append(f"exit state hash mismatch {chapter_id}")
+        if handoff != exit_state:
+            report.errors.append(f"chapter handoff does not match exit state {chapter_id}")
+        if previous_exit is not None and entry != previous_exit:
+            report.errors.append(f"chapter handoff mismatch {previous_id} -> {chapter_id}")
+        previous_id = chapter_id
+        previous_exit = exit_state
+
+    if _v4_outputs(manifest, 3) != public_outputs:
+        report.errors.append("step 3 package manifest mismatch")
+    if isinstance(state, dict):
+        if state.get("steps", {}).get("step_02", {}).get("status") != "approved":
+            report.errors.append("step 3 requires step 2 approval")
+        if state.get("steps", {}).get("step_03", {}).get("status") != "completed":
+            report.errors.append("step 3 must auto-complete")
+        if any(
+            isinstance(item, dict) and item.get("review_item") == "story_foundation"
+            for item in state.get("pending_decisions", [])
+        ):
+            report.errors.append("step 3 must not create a review decision")
+    return report
 
 
 def validate(root: Path) -> ValidationReport:
+    if detect_layout_version(root) == 4:
+        return _validate_v4(root)
+
     report = ValidationReport()
     story_root = root / "02-story-understanding"
     design_root = root / "03-adaptation-design"
@@ -89,9 +340,12 @@ def validate(root: Path) -> ValidationReport:
     if not overview.is_file():
         report.errors.append("missing adaptation-design-overview.md")
 
+    approved_decision = None
     approved_artifact = None
     if isinstance(state, dict):
-        approved_artifact = _approved_story_artifact(root, state, report)
+        approved_story = _approved_story_artifact(root, state, report)
+        if approved_story is not None:
+            approved_decision, approved_artifact = approved_story
         if state.get("steps", {}).get("step_02", {}).get("status") != "approved":
             report.errors.append("step 3 requires step 2 approval")
         if state.get("steps", {}).get("step_03", {}).get("status") != "completed":
@@ -110,6 +364,35 @@ def validate(root: Path) -> ValidationReport:
             source_atoms.extend(row.get("atom_id") for row in load_jsonl(atoms_path, report))
     source_atom_set = set(source_atoms)
 
+    if approved_decision is not None and isinstance(source_index, dict):
+        chapter_ids = source_index.get("chapter_ids", [])
+        required_frozen_paths = {
+            "02-story-understanding/chapter-index.json",
+            "02-story-understanding/data/global-registers.json",
+            "02-story-understanding/data/claim-support-audit.jsonl",
+            "02-story-understanding/story-understanding-review.md",
+            *(
+                f"02-story-understanding/chapters/{chapter_id}/{filename}"
+                for chapter_id in chapter_ids
+                for filename in (
+                    "chapter-analysis.md",
+                    "facts.jsonl",
+                    "story-atoms.jsonl",
+                    "ambiguities.json",
+                    "manifest.json",
+                )
+            ),
+        }
+        freeze, _ = validate_freeze_reference(
+            root,
+            approved_decision.get("freeze_manifest"),
+            report,
+            required_paths=required_frozen_paths,
+        )
+        if isinstance(freeze, dict) and isinstance(source_registers, dict):
+            if freeze.get("climax_atom_id") != source_registers.get("climax_atom_id"):
+                report.errors.append("approved story understanding climax evidence mismatch")
+
     if not isinstance(arc_index, dict):
         return report
     if arc_index.get("arc_strategy") != "natural_story_boundaries" or any(
@@ -119,7 +402,9 @@ def validate(root: Path) -> ValidationReport:
     if arc_index.get("ordered_source_atom_ids") != source_atoms:
         report.errors.append("arc index source atom order mismatch")
     approved_climax = source_registers.get("climax_atom_id") if isinstance(source_registers, dict) else None
-    if arc_index.get("climax_atom_id") != approved_climax:
+    if approved_climax not in source_atom_set:
+        report.errors.append("approved climax unavailable")
+    elif arc_index.get("climax_atom_id") != approved_climax:
         report.errors.append("approved climax moved")
 
     arcs = arc_index.get("arcs")
@@ -251,11 +536,11 @@ def validate(root: Path) -> ValidationReport:
             report.errors.append(f"arc manifest hash mismatch {arc_id}")
         if manifest.get("source_atom_ids") != arc.get("source_atom_ids"):
             report.errors.append(f"arc manifest atom ownership mismatch {arc_id}")
-        if approved_artifact is not None and manifest.get("story_understanding_approval") != {
+        if approved_decision is not None and approved_artifact is not None and manifest.get("story_understanding_approval") != {
             **approved_artifact,
             "step": 2,
             "review_item": "story_understanding",
-            "decision_id": state["pending_decisions"][0]["decision_id"],
+            "decision_id": approved_decision["decision_id"],
         }:
             report.errors.append(f"arc approval evidence mismatch {arc_id}")
         artifacts = manifest.get("artifacts")

@@ -15,13 +15,14 @@ def field(value=None, status="unconfirmed"):
 
 
 class IntakeReadinessTests(unittest.TestCase):
-    def test_step_zero_returns_only_one_decision_topic(self):
+    def test_step_zero_returns_all_current_decision_topics(self):
         report = MODULE.check_readiness({}, "step_00")
         self.assertFalse(report["ready"])
-        self.assertEqual(len(report["questions"]), 1)
-        self.assertGreater(report["remaining_question_count"], 0)
+        self.assertEqual(len(report["questions"]), 4)
+        self.assertEqual(report["questions"][0]["field"], "project.package_root")
+        self.assertEqual(report["remaining_question_count"], 0)
 
-    def test_callers_cannot_expand_the_question_limit(self):
+    def test_later_checkpoints_still_return_one_blocking_question(self):
         report = MODULE.check_readiness({}, "step_06", max_questions=99)
         self.assertEqual(len(report["questions"]), 1)
         self.assertEqual(

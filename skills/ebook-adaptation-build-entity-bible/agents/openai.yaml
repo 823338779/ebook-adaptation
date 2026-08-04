@@ -1,4 +1,4 @@
 interface:
-  display_name: "筛选实体并构建视觉圣经"
-  short_description: "用一次审核确认实体选择、最小视觉卡和稳定 ID"
-  default_prompt: "使用 $ebook-adaptation-build-entity-bible 执行 Step 5 实体圣经。"
+  display_name: "构建全局实体圣经"
+  short_description: "以 Markdown 统一角色、地点、道具、风格与连续性"
+  default_prompt: "使用 $ebook-adaptation-build-entity-bible 执行 layout v4 Step 5，从磁盘读取获批剧本并输出自包含 entity-bible.md。"

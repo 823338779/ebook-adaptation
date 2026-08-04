@@ -1,4 +1,4 @@
 interface:
-  display_name: "构建逐节点 AI 视频任务包"
-  short_description: "生成语义镜头、连续节点、分层提示词和整包审核"
-  default_prompt: "使用 $ebook-adaptation-build-video-package 执行 Step 6 视频任务包。"
+  display_name: "构建视频节点任务包"
+  short_description: "生成自包含分镜与独立节点 Markdown"
+  default_prompt: "使用 $ebook-adaptation-build-video-package 执行 layout v4 Step 6，从磁盘读取获批剧本和实体圣经并生成独立 Markdown 节点。"

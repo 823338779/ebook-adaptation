@@ -6,7 +6,10 @@ import re
 from pathlib import Path
 
 from decision_index import validated_decision_index
+from layout_version import detect_layout_version
+from markdown_contract import parse_sections, parse_stable_blocks, validate_self_contained_document
 from validation import ValidationReport, load_json, load_jsonl, sha256_file, within_root
+from v4_layout import internal_root, machine_file_violations
 
 
 SELECTION_REASONS = {
@@ -24,6 +27,19 @@ STABLE_PATTERNS = {
     "prop": re.compile(r"^PROP-\d{3}$"),
     "costume": re.compile(r"^COSTUME-\d{3}$"),
 }
+V4_INDEX_KEYS = {"screenplay_approval", "entity_bible", "review", "phase", "entity_ids"}
+V4_APPROVAL_KEYS = {"path", "sha256", "decision_id"}
+V4_BIBLE_KEYS = {"path", "sha256", "version"}
+V4_REVIEW_KEYS = {"path", "sha256"}
+V4_REGISTRY_KEYS = {
+    "entity_id",
+    "kind",
+    "markdown_path",
+    "markdown_anchor",
+    "approved_sha256",
+    "scene_ids",
+}
+V4_KIND_LABELS = {"character": "角色", "location": "地点", "prop": "道具", "costume": "服装"}
 
 
 def _json(path: Path, report: ValidationReport) -> object:
@@ -79,7 +95,203 @@ def _approved_screenplay(root: Path, state: dict, decisions: dict[str, dict], re
     return expected
 
 
+def _v4_exact_keys(value: object, allowed: set[str], report: ValidationReport, label: str) -> bool:
+    if not isinstance(value, dict) or set(value) != allowed:
+        report.errors.append(f"invalid step 5 {label} record")
+        return False
+    return True
+
+
+def _v4_outputs(manifest: object) -> dict[str, str]:
+    if not isinstance(manifest, dict):
+        return {}
+    return {
+        row.get("path"): row.get("sha256")
+        for row in manifest.get("step_outputs", {}).get("step_05", [])
+        if isinstance(row, dict) and row.get("step") == 5
+    }
+
+
+def _validate_v4(root: Path) -> ValidationReport:
+    report = ValidationReport()
+    internal = internal_root(root)
+    index = _json(internal / "indices/step-05.json", report)
+    screenplay_index = _json(internal / "indices/step-04.json", report)
+    state = _json(internal / "workflow-state.json", report)
+    manifest = _json(internal / "package-manifest.json", report)
+    if machine_file_violations(root):
+        report.errors.append("machine file outside internal root")
+    if not _v4_exact_keys(index, V4_INDEX_KEYS, report, "index") or not isinstance(screenplay_index, dict):
+        return report
+    screenplay_approval = index.get("screenplay_approval")
+    bible_ref = index.get("entity_bible")
+    review_ref = index.get("review")
+    if not _v4_exact_keys(screenplay_approval, V4_APPROVAL_KEYS, report, "screenplay approval"):
+        return report
+    if not _v4_exact_keys(bible_ref, V4_BIBLE_KEYS, report, "entity bible"):
+        return report
+    if not _v4_exact_keys(review_ref, V4_REVIEW_KEYS, report, "review"):
+        return report
+
+    screenplay_review = screenplay_index.get("review")
+    if not isinstance(screenplay_review, dict) or screenplay_approval != {
+        **screenplay_review,
+        "decision_id": "DEC-SCREENPLAY",
+    }:
+        report.errors.append("step 5 screenplay approval identity mismatch")
+    decisions: dict[str, dict] = {}
+    if isinstance(state, dict):
+        try:
+            decisions = validated_decision_index(state.get("pending_decisions"))
+        except ValueError as exc:
+            report.errors.append(str(exc))
+        screenplay_matches = [
+            item for item in decisions.values()
+            if item.get("review_item") == "screenplay" and item.get("status") == "approved"
+        ]
+        if len(screenplay_matches) != 1 or screenplay_matches[0].get("artifact") != screenplay_review:
+            report.errors.append("step 5 requires approved screenplay")
+        approved = state.get("approved_artifacts")
+        if not isinstance(approved, list) or not any(
+            isinstance(item, dict)
+            and item.get("path") == screenplay_review.get("path")
+            and item.get("sha256") == screenplay_review.get("sha256")
+            and item.get("decision_id") == screenplay_approval.get("decision_id")
+            for item in approved
+        ):
+            report.errors.append("screenplay approved artifact mismatch")
+
+    bible_path = root / str(bible_ref.get("path", ""))
+    review_path = root / str(review_ref.get("path", ""))
+    if bible_ref.get("path") != "05-entity-bible/entity-bible.md" or not bible_path.is_file():
+        report.errors.append("missing entity-bible.md")
+        return report
+    if review_ref.get("path") != "reviews/entity-bible-review.md" or not review_path.is_file():
+        report.errors.append("missing entity-bible-review.md")
+        return report
+    bible_digest = sha256_file(bible_path)
+    review_digest = sha256_file(review_path)
+    if bible_ref.get("sha256") != bible_digest:
+        report.errors.append("entity bible hash mismatch")
+    if review_ref.get("sha256") != review_digest:
+        report.errors.append("entity bible review hash mismatch")
+    report.extend(validate_self_contained_document(bible_path, "entity_bible"))
+    bible_text = bible_path.read_text(encoding="utf-8")
+    sections = parse_sections(bible_text)
+    blocks = parse_stable_blocks(bible_text)
+    stable_blocks = {
+        entity_id: fields
+        for entity_id, fields in blocks.items()
+        if any(pattern.fullmatch(entity_id) for pattern in STABLE_PATTERNS.values())
+    }
+    scene_ids = {
+        scene.get("id")
+        for chapter in screenplay_index.get("chapters", [])
+        if isinstance(chapter, dict)
+        for scene in chapter.get("scenes", [])
+        if isinstance(scene, dict) and isinstance(scene.get("id"), str)
+    }
+    phase = index.get("phase")
+    registry_path = internal / "entity-registry/entities.json"
+    entity_matches = [item for item in decisions.values() if item.get("review_item") == "entity_bible"]
+    if len(entity_matches) != 1:
+        report.errors.append("entity_bible requires exactly one decision")
+        entity_decision = None
+    else:
+        entity_decision = entity_matches[0]
+        if entity_decision.get("artifact") != review_ref:
+            report.errors.append("entity bible decision hash mismatch")
+
+    if phase == "needs_review":
+        if stable_blocks or index.get("entity_ids"):
+            report.errors.append("stable entity id forbidden before approval")
+        if registry_path.exists():
+            report.errors.append("stable entity registry forbidden before approval")
+        if entity_decision is None or entity_decision.get("status") != "pending":
+            report.errors.append("entity_bible pending phase requires pending decision")
+    elif phase == "approved":
+        if entity_decision is None or entity_decision.get("status") != "approved":
+            report.errors.append("approved entity bible requires approved decision")
+        registry = _json(registry_path, report)
+        if not isinstance(registry, dict) or set(registry) != {"entities"}:
+            report.errors.append("invalid stable entity registry")
+            entities: list[object] = []
+        else:
+            entities = registry.get("entities")
+            if not isinstance(entities, list):
+                report.errors.append("stable registry entities must be a list")
+                entities = []
+        registry_ids: list[str] = []
+        for entity in entities:
+            if not isinstance(entity, dict):
+                report.errors.append("invalid stable entity registry record")
+                continue
+            if set(entity) != V4_REGISTRY_KEYS:
+                if "description" in entity or set(entity) - V4_REGISTRY_KEYS:
+                    report.errors.append("registry contains semantic description")
+                else:
+                    report.errors.append("invalid stable entity registry record")
+                continue
+            entity_id = entity.get("entity_id")
+            kind = entity.get("kind")
+            pattern = STABLE_PATTERNS.get(kind)
+            if not isinstance(entity_id, str) or pattern is None or pattern.fullmatch(entity_id) is None:
+                report.errors.append(f"invalid stable entity id {entity_id}")
+                continue
+            registry_ids.append(entity_id)
+            if (
+                entity.get("markdown_path") != bible_ref.get("path")
+                or entity.get("markdown_anchor") != entity_id
+                or entity.get("approved_sha256") != bible_digest
+                or entity_id not in stable_blocks
+            ):
+                report.errors.append(f"stable entity Markdown identity mismatch {entity_id}")
+            if entity_id not in stable_blocks:
+                continue
+            fields = stable_blocks[entity_id]
+            if fields.get("类型") != V4_KIND_LABELS[kind] or not fields.get("名称") or not fields.get("描述"):
+                report.errors.append(f"entity description incomplete in Markdown {entity_id}")
+            appearances = entity.get("scene_ids")
+            if not isinstance(appearances, list) or not set(appearances).issubset(scene_ids):
+                report.errors.append(f"entity references unknown scene {entity_id}")
+                continue
+            appearance_text = fields.get("出现场景", "") + sections.get("场景出现", "")
+            if any(scene_id not in appearance_text for scene_id in appearances):
+                report.errors.append("entity appearance missing from Markdown")
+        if set(registry_ids) != set(stable_blocks) or registry_ids != index.get("entity_ids"):
+            report.errors.append("stable entity registry coverage mismatch")
+        if isinstance(state, dict):
+            approved = state.get("approved_artifacts", [])
+            for artifact in (review_ref, {"path": bible_ref["path"], "sha256": bible_ref["sha256"]}):
+                if not any(
+                    isinstance(item, dict)
+                    and item.get("path") == artifact.get("path")
+                    and item.get("sha256") == artifact.get("sha256")
+                    and item.get("decision_id") == entity_decision.get("decision_id")
+                    for item in approved
+                ):
+                    report.errors.append("entity bible approved artifacts missing from state")
+    else:
+        report.errors.append("step 5 must be needs_review or approved")
+
+    expected_outputs = {
+        bible_ref["path"]: bible_digest,
+        review_ref["path"]: review_digest,
+    }
+    if _v4_outputs(manifest) != expected_outputs:
+        report.errors.append("step 5 package manifest mismatch")
+    if isinstance(state, dict):
+        if state.get("steps", {}).get("step_04", {}).get("status") != "approved":
+            report.errors.append("step 5 requires step 4 approval")
+        if state.get("steps", {}).get("step_05", {}).get("status") != phase:
+            report.errors.append("step 5 phase/state mismatch")
+    return report
+
+
 def validate(root: Path) -> ValidationReport:
+    if detect_layout_version(root) == 4:
+        return _validate_v4(root)
+
     report = ValidationReport()
     entity_root = root / "05-entity-bible"
     data_root = entity_root / "data"

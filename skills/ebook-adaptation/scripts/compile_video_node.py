@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from markdown_contract import render_required_sections
+
 
 def _unique_strings(values: list[object]) -> list[str]:
     result: list[str] = []
@@ -58,6 +60,78 @@ def compile_video_node(
         },
         "fallback": node.get("fallback"),
     }
+
+
+def _readable(value: object) -> str:
+    if value is None:
+        return "无"
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return "、".join(_readable(item) for item in value) or "无"
+    if isinstance(value, dict):
+        return "；".join(f"{key}：{_readable(item)}" for key, item in value.items()) or "无"
+    return str(value)
+
+
+def build_node_sections(
+    node: dict,
+    shots: list[dict],
+    screenplay_blocks: dict[str, dict],
+    entity_snapshots: list[dict],
+    project_view: dict,
+) -> dict[str, str]:
+    """Build every human-readable section of one standalone node task."""
+    entity_text = "\n".join(
+        f"- {item['entity_id']} | {item['name']} | {item['description']}"
+        for item in entity_snapshots
+    ) or "- 无稳定实体"
+    action_text = "\n".join(
+        f"- {shot['shot_id']}：{shot['action_predicate']}" for shot in shots
+    )
+    dialogue_text = "\n".join(
+        f"- {block_id}：{block['text']}" for block_id, block in screenplay_blocks.items()
+    ) or "- 无对白"
+    sound_parts = [dialogue_text]
+    if node.get("music"):
+        sound_parts.append(f"- 音乐：{_readable(node['music'])}")
+    if node.get("sfx"):
+        sound_parts.append(f"- 音效：{_readable(node['sfx'])}")
+    return {
+        "节点目标": _readable(node["goal"]),
+        "故事位置": _readable(node["story_position"]),
+        "角色地点与道具": entity_text,
+        "首帧": _readable(node["static_first_frame"]),
+        "动作": action_text,
+        "摄影机": _readable(node["camera"]),
+        "声音与对白": "\n".join(sound_parts),
+        "全局画面约束": _readable(project_view["visual_style"]),
+        "进入状态": _readable(node["start_state"]),
+        "离开状态": _readable(node["end_state"]),
+        "相邻节点交接": _readable(node["handoff"]),
+        "负面约束": _readable(node["negative_prompt"]),
+        "风险与降级方案": _readable(node["fallback"]),
+    }
+
+
+def render_video_node_task(
+    node: dict,
+    shots: list[dict],
+    screenplay_blocks: dict[str, dict],
+    entity_snapshots: list[dict],
+    project_view: dict,
+) -> str:
+    """Render one complete public Markdown task without relying on compiled JSON."""
+    sections = build_node_sections(
+        node,
+        shots,
+        screenplay_blocks,
+        entity_snapshots,
+        project_view,
+    )
+    return f"# 视频节点 {node['node_id']}\n\n" + render_required_sections(
+        "video_node_task", sections
+    )
 
 
 def group_shots_into_nodes(shots: list[dict], preferred_seconds: float | None = None) -> list[dict]:

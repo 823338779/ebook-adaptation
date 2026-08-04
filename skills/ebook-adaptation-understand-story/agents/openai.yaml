@@ -1,4 +1,4 @@
 interface:
-  display_name: "逐章理解并聚合全书故事"
-  short_description: "锚定原文提取事实、因果原子、歧义与跨章关系"
-  default_prompt: "使用 $ebook-adaptation-understand-story 执行 Step 2 逐章故事理解。"
+  display_name: "理解章节与全书故事"
+  short_description: "生成章节故事与全局故事规范 Markdown"
+  default_prompt: "使用 $ebook-adaptation-understand-story 执行 layout v4 Step 2，从磁盘读取章节原文并输出自包含 Markdown。"

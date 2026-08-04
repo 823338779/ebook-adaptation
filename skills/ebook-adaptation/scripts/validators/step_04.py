@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import hashlib
+import re
 from pathlib import Path
 
 from decision_index import validated_decision_index
+from layout_version import detect_layout_version
+from markdown_contract import parse_sections, parse_stable_blocks, validate_self_contained_document
 from validation import ValidationReport, load_json, load_jsonl, sha256_file, within_root
+from v4_layout import internal_root, machine_file_violations
 
 
 FORBIDDEN_PRODUCTION_FIELDS = {
@@ -20,6 +25,29 @@ FORBIDDEN_PRODUCTION_FIELDS = {
     "aspect_ratio",
     "resolution",
 }
+V4_FORBIDDEN_PATTERN = re.compile(
+    r"(?i)(镜头运动|镜头景别|摄影机|构图|焦距|提示词|时长|宽高比|分辨率|平台|"
+    r"\bcamera\b|\bframing\b|\blens\b|\bprompt\b|\bduration\b|"
+    r"\baspect[_ -]?ratio\b|\bresolution\b|\bplatform\b)"
+)
+V4_INDEX_KEYS = {"chapter_ids", "chapters", "review"}
+V4_CHAPTER_KEYS = {
+    "chapter_id",
+    "path",
+    "sha256",
+    "foundation",
+    "scenes",
+    "dialogues",
+    "claims",
+    "entry_state_sha256",
+    "exit_state_sha256",
+}
+V4_FOUNDATION_KEYS = {"path", "sha256"}
+V4_SCENE_KEYS = {"id", "markdown_anchor", "beat_ids", "source_atom_ids"}
+V4_DIALOGUE_KEYS = {"id", "markdown_anchor", "scene_id", "source_anchor"}
+V4_CLAIM_KEYS = {"id", "markdown_anchor", "scene_id", "beat_id", "source_atom_ids"}
+V4_ANCHOR_KEYS = {"path", "sha256", "start_offset", "end_offset"}
+V4_REVIEW_KEYS = {"path", "sha256"}
 
 
 def _json(path: Path, report: ValidationReport) -> object:
@@ -91,7 +119,282 @@ def _canonical_screenplay(arc_id: str, scenes: list[dict], dialogues: dict[str, 
     return "\n\n".join(blocks) + "\n"
 
 
+def _v4_exact_keys(value: object, allowed: set[str], report: ValidationReport, label: str) -> bool:
+    if not isinstance(value, dict) or set(value) != allowed:
+        report.errors.append(f"invalid step 4 {label} index record")
+        return False
+    return True
+
+
+def _v4_text_hash(value: str) -> str:
+    return hashlib.sha256(value.strip().encode("utf-8")).hexdigest()
+
+
+def _v4_source_excerpt(root: Path, anchor: object, report: ValidationReport, owner: str) -> str | None:
+    if not _v4_exact_keys(anchor, V4_ANCHOR_KEYS, report, "source anchor"):
+        return None
+    relative = anchor.get("path")
+    path = root / relative if isinstance(relative, str) else root
+    if (
+        not isinstance(relative, str)
+        or not within_root(internal_root(root), path)
+        or not path.is_file()
+        or anchor.get("sha256") != sha256_file(path)
+    ):
+        report.errors.append(f"dialogue source anchor mismatch {owner}")
+        return None
+    start = anchor.get("start_offset")
+    end = anchor.get("end_offset")
+    text = path.read_text(encoding="utf-8")
+    if (
+        not isinstance(start, int)
+        or isinstance(start, bool)
+        or not isinstance(end, int)
+        or isinstance(end, bool)
+        or not 0 <= start < end <= len(text)
+    ):
+        report.errors.append(f"dialogue source anchor mismatch {owner}")
+        return None
+    return text[start:end]
+
+
+def _v4_outputs(manifest: object) -> dict[str, str]:
+    if not isinstance(manifest, dict):
+        return {}
+    return {
+        row.get("path"): row.get("sha256")
+        for row in manifest.get("step_outputs", {}).get("step_04", [])
+        if isinstance(row, dict) and row.get("step") == 4
+    }
+
+
+def _validate_v4(root: Path) -> ValidationReport:
+    report = ValidationReport()
+    internal = internal_root(root)
+    index = _json(internal / "indices/step-04.json", report)
+    foundation_index = _json(internal / "indices/step-03.json", report)
+    state = _json(internal / "workflow-state.json", report)
+    manifest = _json(internal / "package-manifest.json", report)
+    if machine_file_violations(root):
+        report.errors.append("machine file outside internal root")
+    if not _v4_exact_keys(index, V4_INDEX_KEYS, report, "root") or not isinstance(foundation_index, dict):
+        return report
+    chapter_ids = index.get("chapter_ids")
+    if chapter_ids != foundation_index.get("chapter_ids"):
+        report.errors.append("screenplay chapter coverage mismatch")
+        return report
+    foundation_chapters = {
+        item.get("chapter_id"): item
+        for item in foundation_index.get("chapters", [])
+        if isinstance(item, dict)
+    }
+    chapters = index.get("chapters")
+    if not isinstance(chapters, list) or len(chapters) != len(chapter_ids):
+        report.errors.append("screenplay chapter ownership mismatch")
+        return report
+
+    public_outputs: dict[str, str] = {}
+    previous_id: str | None = None
+    previous_exit: str | None = None
+    for position, chapter in enumerate(chapters):
+        if not _v4_exact_keys(chapter, V4_CHAPTER_KEYS, report, "chapter"):
+            continue
+        chapter_id = chapter.get("chapter_id")
+        if position >= len(chapter_ids) or chapter_id != chapter_ids[position]:
+            report.errors.append("screenplay chapter order mismatch")
+            continue
+        expected_path = f"04-screenplay/chapters/{chapter_id}/chapter-screenplay.md"
+        screenplay_path = root / expected_path
+        if chapter.get("path") != expected_path or not screenplay_path.is_file():
+            report.errors.append(f"missing {expected_path}")
+            continue
+        digest = sha256_file(screenplay_path)
+        public_outputs[expected_path] = digest
+        if chapter.get("sha256") != digest:
+            report.errors.append(f"chapter screenplay hash mismatch {chapter_id}")
+        report.extend(validate_self_contained_document(screenplay_path, "chapter_screenplay"))
+        text = screenplay_path.read_text(encoding="utf-8")
+        if V4_FORBIDDEN_PATTERN.search(text):
+            report.errors.append("production field forbidden in screenplay")
+        sections = parse_sections(text)
+        blocks = parse_stable_blocks(text)
+
+        foundation_record = foundation_chapters.get(chapter_id, {})
+        foundation_ref = chapter.get("foundation")
+        if not _v4_exact_keys(foundation_ref, V4_FOUNDATION_KEYS, report, "foundation"):
+            continue
+        expected_foundation = {
+            "path": foundation_record.get("path"),
+            "sha256": foundation_record.get("sha256"),
+        }
+        if foundation_ref != expected_foundation:
+            report.errors.append(f"screenplay foundation identity mismatch {chapter_id}")
+        foundation_path = root / str(foundation_ref.get("path", ""))
+        foundation_sections = (
+            parse_sections(foundation_path.read_text(encoding="utf-8"))
+            if foundation_path.is_file()
+            else {}
+        )
+        foundation_blocks = (
+            parse_stable_blocks(foundation_path.read_text(encoding="utf-8"))
+            if foundation_path.is_file()
+            else {}
+        )
+        known_beats = {key for key in foundation_blocks if key.startswith("BEAT-")}
+        known_atoms = {key for key in foundation_blocks if key.startswith("ATOM-")}
+
+        scene_records = chapter.get("scenes")
+        scene_ids: list[str] = []
+        if not isinstance(scene_records, list) or not scene_records:
+            report.errors.append(f"screenplay requires scenes {chapter_id}")
+            scene_records = []
+        for scene in scene_records:
+            if not _v4_exact_keys(scene, V4_SCENE_KEYS, report, "scene"):
+                continue
+            scene_id = scene.get("id")
+            if isinstance(scene_id, str):
+                scene_ids.append(scene_id)
+            if scene.get("markdown_anchor") != scene_id or scene_id not in blocks:
+                report.errors.append("indexed scene missing from Markdown")
+                continue
+            fields = blocks[scene_id]
+            for field in ("目标", "冲突", "主动作", "开始状态", "结束状态"):
+                if not fields.get(field, "").strip():
+                    report.errors.append(f"scene requires {field} {scene_id}")
+            if not set(scene.get("beat_ids", [])).issubset(known_beats):
+                report.errors.append(f"scene references unknown beat {scene_id}")
+            if not set(scene.get("source_atom_ids", [])).issubset(known_atoms):
+                report.errors.append(f"scene references unknown atom {scene_id}")
+        markdown_scene_ids = {key for key in blocks if key.startswith("SCENE-")}
+        if set(scene_ids) != markdown_scene_ids or len(scene_ids) != len(set(scene_ids)):
+            report.errors.append(f"screenplay scene order/identity mismatch {chapter_id}")
+
+        dialogue_records = chapter.get("dialogues")
+        dialogue_ids: list[str] = []
+        if not isinstance(dialogue_records, list):
+            report.errors.append(f"screenplay dialogues missing {chapter_id}")
+            dialogue_records = []
+        for dialogue in dialogue_records:
+            if not _v4_exact_keys(dialogue, V4_DIALOGUE_KEYS, report, "dialogue"):
+                continue
+            dialogue_id = dialogue.get("id")
+            if isinstance(dialogue_id, str):
+                dialogue_ids.append(dialogue_id)
+            if dialogue.get("markdown_anchor") != dialogue_id or dialogue_id not in blocks:
+                report.errors.append("indexed dialogue missing from Markdown")
+                continue
+            fields = blocks[dialogue_id]
+            if not fields.get("说话人") or not fields.get("文本") or not fields.get("来源"):
+                report.errors.append(f"dialogue readable fields missing {dialogue_id}")
+            if dialogue.get("scene_id") not in scene_ids or fields.get("所属场景") != dialogue.get("scene_id"):
+                report.errors.append(f"dialogue references unknown scene {dialogue_id}")
+            excerpt = _v4_source_excerpt(root, dialogue.get("source_anchor"), report, str(dialogue_id))
+            if fields.get("来源") == "原文直接" and excerpt != fields.get("文本"):
+                report.errors.append(f"direct dialogue span mismatch {dialogue_id}")
+        if set(dialogue_ids) != {key for key in blocks if key.startswith("DIALOGUE-")}:
+            report.errors.append(f"screenplay dialogue ownership mismatch {chapter_id}")
+
+        claim_records = chapter.get("claims")
+        claim_ids: list[str] = []
+        if not isinstance(claim_records, list) or not claim_records:
+            report.errors.append(f"screenplay action claims missing {chapter_id}")
+            claim_records = []
+        for claim in claim_records:
+            if not _v4_exact_keys(claim, V4_CLAIM_KEYS, report, "claim"):
+                continue
+            claim_id = claim.get("id")
+            if isinstance(claim_id, str):
+                claim_ids.append(claim_id)
+            if claim.get("markdown_anchor") != claim_id or claim_id not in blocks:
+                report.errors.append("indexed action claim missing from Markdown")
+                continue
+            fields = blocks[claim_id]
+            scene_id = claim.get("scene_id")
+            if fields.get("动作数量") != "1":
+                report.errors.append(f"semantic claim requires one main action {claim_id}")
+            if scene_id not in blocks or fields.get("所属场景") != scene_id:
+                report.errors.append(f"semantic claim references unknown scene {claim_id}")
+            elif fields.get("主动作") != blocks[scene_id].get("主动作"):
+                report.errors.append(f"semantic claim action mismatch {claim_id}")
+            if claim.get("beat_id") not in known_beats:
+                report.errors.append(f"semantic claim beat mismatch {claim_id}")
+            if not set(claim.get("source_atom_ids", [])).issubset(known_atoms):
+                report.errors.append(f"semantic claim atom mismatch {claim_id}")
+        if set(claim_ids) != {key for key in blocks if key.startswith("CLAIM-")}:
+            report.errors.append(f"screenplay action claim ownership mismatch {chapter_id}")
+
+        entry = sections.get("进入状态", "").strip()
+        exit_state = sections.get("离开状态", "").strip()
+        handoff = sections.get("跨章交接", "").strip()
+        if entry != foundation_sections.get("进入本章前的连续状态", "").strip():
+            report.errors.append(f"screenplay entry differs from foundation {chapter_id}")
+        if exit_state != foundation_sections.get("本章结束状态", "").strip():
+            report.errors.append(f"screenplay exit differs from foundation {chapter_id}")
+        if chapter.get("entry_state_sha256") != _v4_text_hash(entry):
+            report.errors.append(f"screenplay entry state hash mismatch {chapter_id}")
+        if chapter.get("exit_state_sha256") != _v4_text_hash(exit_state):
+            report.errors.append(f"screenplay exit state hash mismatch {chapter_id}")
+        if handoff != exit_state:
+            report.errors.append(f"screenplay chapter handoff mismatch {chapter_id}")
+        if previous_exit is not None and entry != previous_exit:
+            report.errors.append(f"screenplay chapter continuity mismatch {previous_id} -> {chapter_id}")
+        previous_id = chapter_id
+        previous_exit = exit_state
+
+    review = index.get("review")
+    if not _v4_exact_keys(review, V4_REVIEW_KEYS, report, "review"):
+        return report
+    review_path = root / str(review.get("path", ""))
+    if review.get("path") != "reviews/screenplay-review.md" or not review_path.is_file():
+        report.errors.append("missing screenplay review Markdown")
+    else:
+        review_digest = sha256_file(review_path)
+        public_outputs[review["path"]] = review_digest
+        if review.get("sha256") != review_digest:
+            report.errors.append("screenplay review hash mismatch")
+    if _v4_outputs(manifest) != public_outputs:
+        report.errors.append("step 4 package manifest mismatch")
+
+    if isinstance(state, dict):
+        if state.get("steps", {}).get("step_03", {}).get("status") != "completed":
+            report.errors.append("step 4 requires completed step 3")
+        phase = state.get("steps", {}).get("step_04", {}).get("status")
+        if phase not in {"needs_review", "approved"}:
+            report.errors.append("step 4 must be needs_review or approved")
+        try:
+            decisions = validated_decision_index(state.get("pending_decisions"))
+        except ValueError as exc:
+            report.errors.append(str(exc))
+            decisions = {}
+        matching = [
+            item for item in decisions.values()
+            if item.get("review_item") == "screenplay"
+        ]
+        if len(matching) != 1:
+            report.errors.append("screenplay requires one decision")
+        elif matching[0].get("artifact") != review:
+            report.errors.append("screenplay decision hash mismatch")
+        elif matching[0].get("status") != (
+            "pending" if phase == "needs_review" else "approved"
+        ):
+            report.errors.append("screenplay decision phase mismatch")
+        if phase == "approved" and matching:
+            approved = state.get("approved_artifacts", [])
+            if not any(
+                isinstance(item, dict)
+                and item.get("path") == review.get("path")
+                and item.get("sha256") == review.get("sha256")
+                and item.get("decision_id") == matching[0].get("decision_id")
+                for item in approved
+            ):
+                report.errors.append("screenplay approved artifact mismatch")
+    return report
+
+
 def validate(root: Path) -> ValidationReport:
+    if detect_layout_version(root) == 4:
+        return _validate_v4(root)
+
     report = ValidationReport()
     design_root = root / "03-adaptation-design"
     screenplay_root = root / "04-screenplay"

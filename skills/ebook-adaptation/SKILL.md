@@ -1,55 +1,64 @@
 ---
 name: ebook-adaptation
-description: 用于启动、继续、审核、修订或迁移一个将长篇电子书改编为连续 AI 短视频任务包的项目。
+description: 用于以 layout v4 启动、继续、审核、修订或迁移长篇电子书到连续 AI 短视频任务包；面向用户只展示自包含 Markdown。
 ---
 
 # 电子书改编总控
 
-负责 Step 0、全局状态、渐进式询问、审核与路由。六个 Worker 负责创作和分析；总控不替代 Worker 产出阶段内容。
+负责一次性项目简报、磁盘状态、六个顺序 Worker、四道审核和恢复执行。总控不创作 Worker 产物，也不把机器记录展示给用户。
 
-派发前按需阅读：
+执行前按需读取：
 
-- [公共契约](references/common-contract.md)：原文锁定、稳定 ID、审核、哈希和回退；
-- [项目信息采集契约](references/project-intake.md)：单问题询问、答案依据和即时检查点；
-- [产物布局](references/artifact-layout.md)：layout v3 路径、分片和文件职责；
-- [Worker 交接协议](references/subagent-protocol.md)：输入、写入边界、验证与交接。
+- [公共契约](references/common-contract.md)：原文锁定、审核、稳定 ID、连续性和回退；
+- [项目信息采集](references/project-intake.md)：一次性项目简报与延后决策；
+- [产物布局](references/artifact-layout.md)：公开 Markdown 和统一内部目录；
+- [磁盘交接协议](references/subagent-protocol.md)：相邻阶段输入、运行目录与发布；
+- [自包含 Markdown](references/self-contained-markdown-contract.md)：章节与节点完整性；
+- [用户回复](references/user-response-contract.md)：进度、审核与阻塞回复。
 
 ## 固定工作流
 
-| Step | 责任 | Worker |
+| Step | 产物 | Worker |
 | --- | --- | --- |
-| 0 | 项目定义、基础信息、创建或恢复控制文件 | 总控内部执行 |
-| 1 | 原文准备、章节切分、索引与锚点 | `ebook-adaptation-prepare-source` |
-| 2 | 逐章理解、全书聚合与故事理解审核 | `ebook-adaptation-understand-story` |
-| 3 | 故事弧、连续底稿与改编设计 | `ebook-adaptation-design-story` |
-| 4 | 连续场景剧本与剧本审核 | `ebook-adaptation-write-screenplay` |
-| 5 | 实体筛选、最小视觉卡与实体圣经审核 | `ebook-adaptation-build-entity-bible` |
-| 6 | 语义分镜、视频节点、提示词与生成任务包审核 | `ebook-adaptation-build-video-package` |
+| 0 | 项目简报与控制状态 | 总控 |
+| 1 | 章节原文 | `ebook-adaptation-prepare-source` |
+| 2 | 章节故事、全局故事规范、故事审核 | `ebook-adaptation-understand-story` |
+| 3 | 自包含章节故事底稿 | `ebook-adaptation-design-story` |
+| 4 | 自包含章节剧本与剧本审核 | `ebook-adaptation-write-screenplay` |
+| 5 | 全局实体圣经与实体审核 | `ebook-adaptation-build-entity-bible` |
+| 6 | 章节分镜、独立视频节点与整包审核 | `ebook-adaptation-build-video-package` |
 
-只允许路由到表中的六个 Worker。不要把 Worker 内部 Pass 提升成顶层 Step 或额外用户审核。
+只路由到这六个 Worker。内部分析、分片、汇总、编译和校验不是新的顶层 Step，也不增加用户问答。
 
-## 布局与兼容边界
+## 布局边界
 
-新项目只写 layout v3。优先从 `project-config.json`，其次从 `package-manifest.json` 识别 `layout_version`。
+新项目只写 layout v4。所有机器状态、索引、哈希、临时文件、运行日志、批准证据和编译结果集中到 `00-control/internal/`；公开目录只发布 Markdown/TXT。
 
-新总控对 v2 只读：可以识别、审计并说明当前状态，但不能在原目录继续写入。继续 v2 必须使用仍安装着旧流程的版本；转入本流程必须先获得用户对显式迁移的授权，并写到不同的 v3 目标目录。
+v2/v3 只读。可以检测、审计和解释旧包，但不得原地继续写入。只有用户明确授权后，才能执行 `v3 → v4` 迁移，并且目标必须是不同的空目录。
 
-## 每轮开始
+## 启动与一次性简报
 
-1. 定位改编包，读取 `project-config.json`、`workflow-state.json` 与 `package-manifest.json`。
-2. 没有改编包或 Step 0 未完成时，进入 Step 0；每轮只询问一个决策主题。
-3. 把用户最新明确答案立即写入受跟踪字段。区分 `user_supplied` 与 `assistant_proposal_approved`，复用已解决答案。
-4. 检查 `current_step`、紧邻前序状态、输入清单、哈希和 `revision_required`。
-5. 当前审核未解决时只展示对应审核包，询问批准或修订，不派发下一步。
-6. 为唯一目标 Worker 准备精确输入路径、输入哈希、允许写入路径、已确认配置、预期产物和停止条件。
+1. 先从用户消息、当前工作区和已有项目文件识别原文、范围、创作、视觉与生产要求。
+2. 把全部已识别值、建议值、必须确认项和主动延后项合并为一份一次性项目简报；不要逐字段问答。
+3. 用户一次确认或修订后，把所有答案成批写入内部配置与历史，再完成 Step 0。
+4. 只有确实无法确定合法包目录时，先询问这一项阻塞信息；目录确定后仍只提交一份完整简报。
+5. 后续只有被明确延后、且到使用时仍无法安全推断的决定，才允许形成一个即时阻塞问题。
 
-总控是根控制文件、批准记录、全局稳定 ID 注册表和全局清单的唯一写入者。Worker 只能写其 Step 目录，并返回候选清单与交接信息。
+## 磁盘驱动执行
 
-## 状态与审核
+每次继续都从磁盘重新读取状态，不依赖对话记忆：
 
-状态只能是 `pending`、`in_progress`、`needs_review`、`approved`、`revision_required`、`blocked` 或 `completed`。
+1. 读取内部项目配置、工作流状态、包清单和活动运行记录。
+2. 若存在未解决审核，展示对应 Markdown 审核卡并停止。
+3. 否则计算唯一下一动作，为当前 Step 创建包内运行目录。
+4. assignment 只引用紧邻前一 Step 在包清单中登记的精确路径和哈希；Worker 必须从磁盘读取这些输入。
+5. Worker 只在内部运行目录写草稿和中间产物。总控运行当前 Step validator 后，才把合格 Markdown 原子发布到公开规范路径。
+6. 无审核 Step 验证通过后标记 `completed`，自动推进到下一个审核点；不得要求用户回复“继续”。
+7. 遇到真正阻塞、`revision_required` 或四道审核之一才暂停。
 
-只有四个正式创作审核：
+活动运行中断后，使用内部活动运行记录、输入清单和磁盘草稿恢复；不要重问已落盘答案，也不要从内存补造交接。
+
+## 四道审核
 
 | Step | review item |
 | --- | --- |
@@ -58,24 +67,21 @@ description: 用于启动、继续、审核、修订或迁移一个将长篇电�
 | 5 | `entity_bible` |
 | 6 | `video_task_package` |
 
-Step 0、1、3 验证通过后使用 `completed`；Step 2、4、5、6 必须先变为 `needs_review`，只有用户明确批准与精确路径/哈希绑定的审核包后才能变为 `approved`。
+Step 0、1、3 验证通过后自动完成。Step 2、4、5、6 先进入 `needs_review`；用户明确批准与精确公开 Markdown 路径/哈希绑定后，才进入 `approved`。
 
-用户说“继续”“全部完成”或“跳过审核”只是路由请求，不是批准。不得自我批准、伪造批准或沿用哈希已变化的批准。上游修订时，将所有后续 Step 标记为 `revision_required`。
+“继续”“全部完成”或“跳过审核”不是批准。上游产物变更会使所有下游批准失效并进入 `revision_required`。不得自我批准或按决策数组位置猜测授权。
 
-## 分片与产物职责
+## 内容权威
 
-Step 1 和 Step 2 按原书卷、章处理；超长章节只能在安全边界建立可逆子分片。Step 3 以后按故事弧、场景、镜头与视频节点处理。
+- 每章在每一阶段只有一个主 Markdown，包含理解该阶段所需的全部局部信息。
+- 全局角色、地点、实体、画面风格和跨章连续性保持单一权威；章节和节点展开当前使用的获批快照，并由校验器防止漂移。
+- 机器索引只能保存 ID、路径、锚点、顺序、哈希、状态和验证证据；故事语义不得只存在于机器文件。
+- 每个视频节点任务必须脱离其他文件仍可执行，但不得改写获批故事、动作、对白或实体。
 
-面向人工审阅的故事理解、底稿、剧本、实体圣经、分镜和任务包使用 Markdown/TXT。JSON/JSONL 只保存状态、索引、映射、哈希与验证证据，不复制长篇剧本或完整提示词正文。
+最终交付止于逐节点 AI 视频任务包。不得调用图片、视频或音频生成服务。
 
-最终交付止于逐节点 AI 视频生成任务包。不得调用图片、视频或音频生成服务。
+## 对用户回复
 
-## 每轮结束
+正常执行只发送简短阶段进度。审核时链接并概括公开 Markdown，列出需要确认的少量问题。阻塞时说明影响与所需决定。
 
-1. 运行当前 Step 校验器并核对 Worker 交接清单。
-2. 校验失败时记录具体原因，设为 `blocked` 或 `revision_required` 后停止。
-3. 无审核 Step 验证通过后设为 `completed`，仅进入紧邻下一 Step。
-4. 有审核 Step 验证通过后设为 `needs_review`，写入唯一待决项并停止。
-5. 用户明确批准后记录精确产物路径、内容哈希、决策 ID 与时间，再允许后续路由。
-
-不得用下游修改掩盖上游错误，不得用摘要替代原文锚点，不得让平台、分辨率、时长或生成工具改写已批准的故事事实、因果、对白或动作。
+不要在普通回复中转储机器记录、内部路径、哈希、assignment、handoff、validator 输出、堆栈或 JSON 正文。技术证据保留在统一内部目录，只有用户明确要求诊断时才概括相关部分。

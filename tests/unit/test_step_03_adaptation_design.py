@@ -32,6 +32,32 @@ class StepThreeAdaptationDesignTests(unittest.TestCase):
             arc_index = load_json(root / "03-adaptation-design/data/arc-index.json")
             self.assertEqual(arc_index["arcs"][0]["chapter_ids"], ["CH-0001", "CH-0002"])
 
+    def test_arc_manifests_bind_the_matching_story_approval_decision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v3_adaptation_fixture(root)
+            state_path = root / "workflow-state.json"
+            state = load_json(state_path)
+            state["pending_decisions"].insert(
+                0,
+                {
+                    "decision_id": "DEC-V3-BASE-001",
+                    "topic": "selected_source",
+                    "status": "resolved",
+                },
+            )
+            write_json(state_path, state)
+            report = validate_step(root, 3)
+            self.assertFalse(report.errors, report.errors)
+
+    def test_rejects_story_artifact_changed_after_approval(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v3_adaptation_fixture(root)
+            path = root / "02-story-understanding/chapters/CH-0001/chapter-analysis.md"
+            path.write_text(path.read_text(encoding="utf-8") + "\n批准后改写。\n", encoding="utf-8")
+            self.assertTrue(any("frozen story artifact hash mismatch" in error for error in validate_step(root, 3).errors))
+
     def test_rejects_moved_climax(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -41,6 +67,16 @@ class StepThreeAdaptationDesignTests(unittest.TestCase):
             index["climax_atom_id"] = "ATOM-SRC-0002"
             write_json(path, index)
             self.assertIn("approved climax moved", validate_step(root, 3).errors)
+
+    def test_rejects_missing_approved_climax_instead_of_guessing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v3_adaptation_fixture(root)
+            path = root / "02-story-understanding/data/global-registers.json"
+            registers = load_json(path)
+            registers.pop("climax_atom_id")
+            write_json(path, registers)
+            self.assertIn("approved climax unavailable", validate_step(root, 3).errors)
 
     def test_rejects_duration_balanced_arc_strategy(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,43 +1,24 @@
 ---
 name: ebook-adaptation-prepare-source
-description: 用于对已选定的电子书原文按原书卷、部、章节执行可逆提取、结构识别、安全分片和原文锚点索引。
+description: 用于在 layout v4 中把已选电子书可逆提取为按原书章节划分的自包含章节原文 Markdown。
 ---
 
-# 按章节准备原文
+# Step 1：准备章节原文
 
-只负责 Step 1 原文准备，不做人物、情节、主题、因果或改编分析。
+只负责原文提取、结构识别、可逆覆盖和章节链接，不做故事解释。
 
-开始前读取：
+先读取总控的公共契约、产物布局、自包含 Markdown 合同，以及 [原文准备契约](references/source-preparation-contract.md)。
 
-- `../ebook-adaptation/references/common-contract.md`；
-- `../ebook-adaptation/references/artifact-layout.md`；
-- `references/source-preparation-contract.md`。
+## 磁盘输入
 
-## 输入资格
+要求 Step 0 `completed`。从磁盘读取本次运行的 input manifest、一次性项目简报和内部项目配置；原始文件路径与哈希必须匹配。不要从对话记忆补正文。
 
-要求 Step 0 为 `completed`，并取得：
+## 产出
 
-- 用户选定的原文身份、精确路径与 SHA-256；
-- 改编范围和版本选择；
-- 允许写入的 `01-source-preparation/` 路径。
+按原书顺序为每章生成一个 `chapter-source.md` 自包含 Markdown，完整写入原文版本、章节范围、完整章节文本、提取风险和前后章节。超长章只在自然安全边界处理内部子片，公开章节文本仍完整连续。
 
-输入哈希不匹配、来源冲突、密码保护或无法可靠提取时返回 `blocked`，不要猜测正文。
+原始文件、UTF-8 缓存、字符区间、章节顺序和哈希只写统一内部目录。公开目录不得出现机器 sidecar。
 
-## 执行顺序
+Worker 只在本次内部运行目录写草稿。完成后运行 Step 1 validator；总控验证通过后发布到 `01-source/chapters/CH-*/chapter-source.md` 并自动进入 Step 2。本步没有人工审核。
 
-1. 固定选定原文的身份、字节哈希和提取方式，保存不可变缓存。
-2. 优先使用嵌入文本；只有嵌入文本不可用时才使用 OCR，并在报告中标出 OCR 范围与风险。
-3. 按原书卷、部、章节和原始顺序识别边界。无显式章节时记录可解释的自然结构边界。
-4. 为每章保存 `source.txt`、`structure.json`、`segments.jsonl` 和 `manifest.json`。
-5. 章节过长时只在自然安全边界分片；不得切断连续对白、连续动作、诗行、表格或不可分叙述单元。
-6. 生成 `book-index.json`，证明声明范围由有序、无重叠、无缺口的半开区间完整覆盖。
-7. 写 `source-preparation-report.md`，供人工检查提取质量、章节顺序、OCR 与分片；明确声明本步未进行故事解释。
-8. 运行 Step 1 校验器。只有精确覆盖、缓存/章节/分片哈希和前后章节链接全部有效时，返回 `candidate_ready`。
-
-## 输出边界
-
-只写 `01-source-preparation/` 和当前任务目录。不要修改根控制文件、批准记录或全局状态。
-
-人工检查内容使用 Markdown/TXT；JSON/JSONL 仅保存结构、序号、锚点、哈希和 manifest。不得在本目录创建 `story-atoms.jsonl` 或任何故事理解产物。
-
-交接必须列出每章 ID、范围、文件与哈希，以及失败/未处理章节。一个章节失败时父级不得标记为完成。
+密码保护、来源冲突、不可逆提取或无法确定安全边界时返回真正阻塞，不猜测正文。

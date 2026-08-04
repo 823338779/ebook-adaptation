@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from layout_version import detect_layout_version
+from v4_layout import internal_root
+
 
 VALID_STATUSES = {
     "pending",
@@ -23,16 +26,25 @@ _STEP_COUNT = 6
 _STATE_FILENAME = "workflow-state.json"
 
 
+def _state_path(root: Path, state: dict | None = None) -> Path:
+    if isinstance(state, dict) and state.get("layout_version") in {4, "4"}:
+        return internal_root(root) / _STATE_FILENAME
+    if detect_layout_version(root) == 4:
+        return internal_root(root) / _STATE_FILENAME
+    return root / _STATE_FILENAME
+
+
 def load_state(root: Path) -> dict:
     """Load the project's workflow state from its output root."""
-    with (root / _STATE_FILENAME).open("r", encoding="utf-8") as state_file:
+    with _state_path(root).open("r", encoding="utf-8") as state_file:
         return json.load(state_file)
 
 
 def save_state(root: Path, state: dict) -> None:
     """Save the project's workflow state to its output root."""
-    root.mkdir(parents=True, exist_ok=True)
-    with (root / _STATE_FILENAME).open("w", encoding="utf-8") as state_file:
+    path = _state_path(root, state)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as state_file:
         json.dump(state, state_file, ensure_ascii=False, indent=2)
         state_file.write("\n")
 

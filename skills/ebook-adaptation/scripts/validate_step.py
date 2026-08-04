@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""分发 layout v3 Step 校验器。"""
+"""按布局分发电子书改编包的固定 Step 校验器。"""
 
 from __future__ import annotations
 

@@ -30,6 +30,43 @@ class StepTwoStoryUnderstandingTests(unittest.TestCase):
             state = load_json(root / "workflow-state.json")
             self.assertEqual(state["steps"]["step_02"]["status"], "needs_review")
             self.assertEqual(state["pending_decisions"][-1]["review_item"], "story_understanding")
+            registers = load_json(root / "02-story-understanding/data/global-registers.json")
+            review = (root / "02-story-understanding/story-understanding-review.md").read_text(encoding="utf-8")
+            self.assertIn(registers["climax_atom_id"], review)
+            self.assertTrue((root / "02-story-understanding/data/claim-support-audit.jsonl").is_file())
+            self.assertTrue((root / "02-story-understanding/data/story-understanding-freeze.json").is_file())
+
+    def test_rejects_missing_or_unknown_approved_climax(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v3_story_fixture(root)
+            path = root / "02-story-understanding/data/global-registers.json"
+            registers = load_json(path)
+            registers.pop("climax_atom_id")
+            write_json(path, registers)
+            self.assertTrue(any("climax_atom_id" in error for error in validate_step(root, 2).errors))
+
+            registers["climax_atom_id"] = "ATOM-SRC-9999"
+            write_json(path, registers)
+            self.assertTrue(any("climax_atom_id" in error for error in validate_step(root, 2).errors))
+
+    def test_rejects_verbose_or_incomplete_claim_support_audit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v3_story_fixture(root)
+            path = root / "02-story-understanding/data/claim-support-audit.jsonl"
+            rows = load_jsonl(path)
+            rows[0]["raw_anchors"][0]["excerpt"] = "不应复制原文"
+            write_jsonl(path, rows)
+            self.assertTrue(any("claim support audit" in error for error in validate_step(root, 2).errors))
+
+    def test_rejects_changes_after_story_freeze(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v3_story_fixture(root)
+            path = root / "02-story-understanding/chapters/CH-0001/chapter-analysis.md"
+            path.write_text(path.read_text(encoding="utf-8") + "\n冻结后改写。\n", encoding="utf-8")
+            self.assertTrue(any("frozen story artifact hash mismatch" in error for error in validate_step(root, 2).errors))
 
     def test_rejects_unanchored_fact(self):
         with tempfile.TemporaryDirectory() as tmp:

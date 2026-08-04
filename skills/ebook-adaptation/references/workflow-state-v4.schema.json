@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ebook Adaptation Workflow State v4",
+  "type": "object",
+  "required": [
+    "project_id",
+    "layout_version",
+    "current_step",
+    "steps",
+    "approved_artifacts",
+    "pending_decisions",
+    "revision_history"
+  ],
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "layout_version": {"const": 4},
+    "current_step": {"type": "integer", "minimum": 0, "maximum": 6},
+    "steps": {
+      "type": "object",
+      "required": ["step_00", "step_01", "step_02", "step_03", "step_04", "step_05", "step_06"],
+      "properties": {
+        "step_00": {"$ref": "#/$defs/automaticStep"},
+        "step_01": {"$ref": "#/$defs/automaticStep"},
+        "step_02": {"$ref": "#/$defs/storyUnderstandingStep"},
+        "step_03": {"$ref": "#/$defs/automaticStep"},
+        "step_04": {"$ref": "#/$defs/screenplayStep"},
+        "step_05": {"$ref": "#/$defs/entityBibleStep"},
+        "step_06": {"$ref": "#/$defs/videoTaskPackageStep"}
+      },
+      "additionalProperties": false
+    },
+    "approved_artifacts": {"type": "array", "items": {"type": "object"}},
+    "pending_decisions": {"type": "array", "items": {"type": "object"}},
+    "revision_history": {"type": "array", "items": {"type": "object"}
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": ["pending", "in_progress", "needs_review", "approved", "revision_required", "blocked", "completed"]
+    },
+    "step": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "artifact_manifest": {"type": ["string", "null"]},
+        "review_item": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "automaticStep": {"$ref": "#/$defs/step"},
+    "storyUnderstandingStep": {
+      "allOf": [
+        {"$ref": "#/$defs/step"},
+        {"properties": {"review_item": {"const": "story_understanding"}}}
+      ]
+    },
+    "screenplayStep": {
+      "allOf": [
+        {"$ref": "#/$defs/step"},
+        {"properties": {"review_item": {"const": "screenplay"}}}
+      ]
+    },
+    "entityBibleStep": {
+      "allOf": [
+        {"$ref": "#/$defs/step"},
+        {"properties": {"review_item": {"const": "entity_bible"}}}
+      ]
+    },
+    "videoTaskPackageStep": {
+      "allOf": [
+        {"$ref": "#/$defs/step"},
+        {"properties": {"review_item": {"const": "video_task_package"}}}
+      ]
+    }
+  },
+  "additionalProperties": true
+}

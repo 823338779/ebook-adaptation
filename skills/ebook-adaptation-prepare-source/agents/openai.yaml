@@ -1,4 +1,4 @@
 interface:
-  display_name: "按章节准备电子书原文"
-  short_description: "可逆提取原文并建立章节、分片和锚点索引"
-  default_prompt: "使用 $ebook-adaptation-prepare-source 为已选电子书执行 Step 1 原文准备。"
+  display_name: "准备章节原文"
+  short_description: "可逆提取为自包含章节原文 Markdown"
+  default_prompt: "使用 $ebook-adaptation-prepare-source 执行 layout v4 Step 1，从磁盘读取输入并生成 chapter-source.md。"

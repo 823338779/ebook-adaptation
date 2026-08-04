@@ -1,4 +1,4 @@
 interface:
-  display_name: "Ebook-adaptation"
-  short_description: "渐进确认需求并安全路由六个改编 Worker"
-  default_prompt: "使用 $ebook-adaptation 启动或继续 layout v3 电子书连续短视频改编流程。"
+  display_name: "电子书改编总控"
+  short_description: "一次简报、四道审核、磁盘驱动的自包含 Markdown 流程"
+  default_prompt: "使用 $ebook-adaptation 启动或继续 layout v4 电子书改编；从磁盘恢复，自动推进到下一审核点，只展示公开 Markdown。"

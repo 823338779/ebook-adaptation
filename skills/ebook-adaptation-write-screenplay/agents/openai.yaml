@@ -1,4 +1,4 @@
 interface:
-  display_name: "编写连续场景剧本"
-  short_description: "按故事弧写原文锁定剧本、对白溯源和动作声明"
-  default_prompt: "使用 $ebook-adaptation-write-screenplay 执行 Step 4 连续场景剧本。"
+  display_name: "编写章节剧本"
+  short_description: "生成场景、对白与动作完整的章节 Markdown"
+  default_prompt: "使用 $ebook-adaptation-write-screenplay 执行 layout v4 Step 4，从磁盘读取底稿并输出自包含 chapter-screenplay.md。"

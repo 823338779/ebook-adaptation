@@ -1,4 +1,4 @@
 interface:
-  display_name: "设计自然故事弧与连续底稿"
-  short_description: "从获批原子构建关系图、故事弧和改编操作账本"
-  default_prompt: "使用 $ebook-adaptation-design-story 执行 Step 3 故事设计。"
+  display_name: "设计章节故事底稿"
+  short_description: "把故事弧、原子、节拍与连续底稿写进同一 Markdown"
+  default_prompt: "使用 $ebook-adaptation-design-story 执行 layout v4 Step 3，从磁盘读取获批故事并输出自包含 chapter-foundation.md。"

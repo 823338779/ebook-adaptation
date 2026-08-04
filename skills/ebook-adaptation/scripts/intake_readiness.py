@@ -11,13 +11,19 @@ from typing import Any
 
 
 RESOLVED_STATUSES = {"confirmed", "approved_default", "not_applicable"}
+ALLOWED_ANSWER_BASES = {
+    "user_supplied",
+    "project_file",
+    "approved_project_setting",
+    "assistant_proposal_approved",
+}
 
 REQUIREMENTS: dict[str, list[tuple[str, str]]] = {
     "step_00": [
+        ("project.package_root", "改编包保存到哪个目录？"),
         ("source_scope.selected_source", "本次使用哪一个原文版本？"),
         ("source_scope.adaptation_scope", "本次改编覆盖整本、指定章节，还是指定故事线？"),
         ("source_scope.adaptation_mode", "采用严格忠于原著，还是允许经批准的有限改编？"),
-        ("project.package_root", "改编包保存到哪个目录？"),
     ],
     "step_01": [],
     "step_02": [],
@@ -72,7 +78,7 @@ def is_resolved(value: Any) -> bool:
 
 
 def check_readiness(config: dict[str, Any], checkpoint: str, max_questions: int = 1) -> dict[str, Any]:
-    """返回当前检查点缺失项；无论调用方参数如何，每轮最多返回一问。"""
+    """返回当前检查点缺失项；Step 0 集中返回，后续只返回当前阻塞项。"""
     if checkpoint not in REQUIREMENTS:
         raise ValueError(f"unknown checkpoint: {checkpoint}")
     missing = [
@@ -80,7 +86,7 @@ def check_readiness(config: dict[str, Any], checkpoint: str, max_questions: int 
         for path, question in REQUIREMENTS[checkpoint]
         if not is_resolved(_lookup(config, path))
     ]
-    question_limit = 1
+    question_limit = len(missing) if checkpoint == "step_00" else 1
     return {
         "checkpoint": checkpoint,
         "ready": not missing,
@@ -100,12 +106,7 @@ def record_answer(
     """记录一个明确答案，并把被替代的值追加到采集历史。"""
     if not dotted_path or any(not part for part in dotted_path.split(".")):
         raise ValueError("dotted_path must contain non-empty segments")
-    if basis not in {
-        "user_supplied",
-        "project_file",
-        "approved_project_setting",
-        "assistant_proposal_approved",
-    }:
+    if basis not in ALLOWED_ANSWER_BASES:
         raise ValueError(f"unsupported answer basis: {basis}")
 
     parts = dotted_path.split(".")
