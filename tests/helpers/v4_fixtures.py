@@ -612,7 +612,7 @@ def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
         "prop": "PROP-001" if approved else "PROV-PROP-001",
     }
     role_specs = {
-        "character": ("turnaround", "expressions"),
+        "character": ("character_sheet",),
         "location": (
             "master_ultrawide",
             "reverse_ultrawide",

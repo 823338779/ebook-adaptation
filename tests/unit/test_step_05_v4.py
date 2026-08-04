@@ -75,7 +75,7 @@ class StepFiveV4Tests(unittest.TestCase):
             index_path = root / "00-control/internal/indices/step-05.json"
             index = read_json(index_path)
             index["reference_images"] = [
-                item for item in index["reference_images"] if item["role"] != "expressions"
+                item for item in index["reference_images"] if item["role"] != "character_sheet"
             ]
             write_json(index_path, index)
             errors = validate_step(root, 5).errors

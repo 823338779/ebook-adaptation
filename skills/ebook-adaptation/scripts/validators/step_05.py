@@ -70,16 +70,17 @@ V4_REQUIRED_CARD_FIELDS = {
     "参考图",
     "参考图验收标准",
 }
-V4_REQUIRED_IMAGE_ROLES = {
-    "character": {"turnaround", "expressions"},
-    "location": {
-        "master_ultrawide",
-        "reverse_ultrawide",
-        "left_oblique",
-        "right_oblique",
-    },
+V4_ALLOWED_IMAGE_ROLES = {
+    "character": {"character_sheet", "turnaround", "expressions"},
+    "location": {"master_ultrawide", "reverse_ultrawide", "left_oblique", "right_oblique"},
     "prop": {"turnaround"},
     "costume": {"turnaround"},
+}
+V4_REQUIRED_IMAGE_ROLE_ALTERNATIVES = {
+    "character": ({"character_sheet"}, {"turnaround", "expressions"}),
+    "location": ({"master_ultrawide", "reverse_ultrawide", "left_oblique", "right_oblique"},),
+    "prop": ({"turnaround"},),
+    "costume": ({"turnaround"},),
 }
 V4_REFERENCE_DIMENSIONS = {(1280, 720), (720, 1280)}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
@@ -180,7 +181,7 @@ def _validate_reference_images(
         expected_kind = V4_LABEL_KINDS.get(blocks[entity_ref].get("类型"))
         if kind != expected_kind:
             report.errors.append(f"reference image kind mismatch {entity_ref}")
-        if role not in V4_REQUIRED_IMAGE_ROLES.get(str(kind), set()):
+        if role not in V4_ALLOWED_IMAGE_ROLES.get(str(kind), set()):
             report.errors.append(f"invalid reference image role {entity_ref}:{role}")
         else:
             roles_by_entity[entity_ref].add(str(role))
@@ -221,10 +222,12 @@ def _validate_reference_images(
         if kind is None:
             report.errors.append(f"unsupported entity kind in Markdown {entity_ref}")
             continue
-        missing_roles = V4_REQUIRED_IMAGE_ROLES[kind] - roles_by_entity.get(entity_ref, set())
-        if missing_roles:
+        actual_roles = roles_by_entity.get(entity_ref, set())
+        alternatives = V4_REQUIRED_IMAGE_ROLE_ALTERNATIVES[kind]
+        if not any(required.issubset(actual_roles) for required in alternatives):
+            expected = " or ".join("+".join(sorted(required)) for required in alternatives)
             report.errors.append(
-                f"reference image roles missing {entity_ref}: {', '.join(sorted(missing_roles))}"
+                f"reference image roles missing {entity_ref}: requires {expected}"
             )
     return expected_outputs
 
