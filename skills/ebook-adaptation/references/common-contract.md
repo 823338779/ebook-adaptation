@@ -2,9 +2,11 @@
 
 总控和六个 Worker 必须共同遵守本契约。
 
+所有阶段同时遵守 [抗压缩与完整性契约](anti-compression-contract.md)；格式正确不能替代原文区域覆盖、遗漏审计和语义充分性。
+
 ## 顺序、状态与审核
 
-顶层只有 Step 0–6，每个 Step 只消费紧邻前序在包清单登记且哈希匹配的磁盘产物。状态只允许 `pending`、`in_progress`、`needs_review`、`approved`、`revision_required`、`blocked` 和 `completed`。
+顶层只有 Step 0–6，每个 Step 的可改编语义只消费紧邻前序在包清单登记且哈希匹配的磁盘产物；Step 2–6 可额外读取原文作为只读核对证据。状态只允许 `pending`、`in_progress`、`needs_review`、`approved`、`revision_required`、`blocked` 和 `completed`。
 
 只有四道人工审核：Step 2 `story_understanding`、Step 4 `screenplay`、Step 5 `entity_bible`、Step 6 `video_task_package`。Step 0、1、3 验证通过后自动完成并继续。内部 Pass、分片、汇总、编译和 QC 不增加审核。
 
@@ -39,6 +41,8 @@
 `章节原文 → 章节事实/原子 → 全局故事规范 → 章节底稿 → 章节剧本 → 全局实体圣经 → 章节分镜 → 视频节点`
 
 每个来源原子在底稿中恰有一个 disposition；每个保留或延后原子映射到节拍；每个剧本主要动作被镜头完整且恰好一次覆盖；每个镜头被节点完整且恰好一次覆盖。
+
+Step 2–6 的每个章节或情节 shard 必须重新读取对应 `chapter-source.md`，并以落盘覆盖清单证明原文范围、上游 ID 与本步输出的对应关系。聊天记忆、模型摘要和跨 Agent 转述不构成证据。超长章节继续按自然安全边界分片，不得先压缩为摘要再创作。
 
 相邻章节、场景和节点的离开/进入状态必须精确一致。全局实体和风格快照必须与获批实体圣经一致。
 

@@ -48,31 +48,50 @@ def _manifest_path(root: Path) -> Path:
     return internal_root(root) / "package-manifest.json"
 
 
-def build_step_inputs(root: Path, step: int) -> list[dict]:
-    """Load and verify only the immediately preceding Step outputs."""
-    _assert_step(step)
-    if step == 0:
-        return []
+def _registered_step_outputs(root: Path, producer_step: int) -> list[dict]:
+    """Load and verify one producer Step's registered outputs."""
     manifest = _load_json(_manifest_path(root))
-    outputs = manifest.get("step_outputs", {}).get(f"step_{step - 1:02d}")
+    outputs = manifest.get("step_outputs", {}).get(f"step_{producer_step:02d}")
     if not isinstance(outputs, list) or not outputs:
-        raise ValueError(f"step {step} requires registered step {step - 1} outputs")
+        raise ValueError(f"registered step {producer_step} outputs required")
 
     inputs: list[dict] = []
     for item in outputs:
-        if not isinstance(item, dict) or item.get("step") != step - 1:
-            raise ValueError(f"invalid step {step - 1} output record")
+        if not isinstance(item, dict) or item.get("step") != producer_step:
+            raise ValueError(f"invalid step {producer_step} output record")
         relative = item.get("path")
         if not isinstance(relative, str) or not relative:
-            raise ValueError(f"step {step - 1} output path missing")
+            raise ValueError(f"step {producer_step} output path missing")
         path = root / relative
         if not path.is_file() or not within_root(root, path):
-            raise ValueError(f"step {step - 1} output missing: {relative}")
+            raise ValueError(f"step {producer_step} output missing: {relative}")
         expected_hash = item.get("sha256")
         if not isinstance(expected_hash, str) or sha256_file(path) != expected_hash:
-            raise ValueError(f"step {step - 1} output hash mismatch: {relative}")
+            raise ValueError(f"step {producer_step} output hash mismatch: {relative}")
         inputs.append(dict(item))
     return inputs
+
+
+def build_step_inputs(root: Path, step: int) -> list[dict]:
+    """Load and verify only the immediately preceding Step outputs."""
+    _assert_step(step)
+    return [] if step == 0 else _registered_step_outputs(root, step - 1)
+
+
+def build_source_evidence(root: Path, step: int) -> list[dict]:
+    """Load immutable chapter source evidence for downstream cold starts."""
+    _assert_step(step)
+    if step < 2:
+        return []
+    source_outputs = _registered_step_outputs(root, 1)
+    evidence = [
+        item
+        for item in source_outputs
+        if re.fullmatch(r"01-source/chapters/CH-[^/]+/chapter-source\.md", item["path"])
+    ]
+    if not evidence:
+        raise ValueError(f"step {step} requires chapter source evidence")
+    return evidence
 
 
 def begin_step(root: Path, step: int, run_id: str) -> Path:
@@ -87,7 +106,11 @@ def begin_step(root: Path, step: int, run_id: str) -> Path:
         (run_dir / name).mkdir(parents=True, exist_ok=True)
     _write_json(
         run_dir / "input-manifest.json",
-        {"step": step, "inputs": build_step_inputs(root, step)},
+        {
+            "step": step,
+            "inputs": build_step_inputs(root, step),
+            "source_evidence": build_source_evidence(root, step),
+        },
     )
     _write_json(
         internal_root(root) / "active-run.json",

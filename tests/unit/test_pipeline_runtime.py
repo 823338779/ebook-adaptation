@@ -79,6 +79,47 @@ class PipelineRuntimeTests(unittest.TestCase):
                 [item["path"] for item in inputs],
             )
 
+    def test_downstream_run_reloads_chapter_source_as_read_only_evidence(self):
+        runtime = load_pipeline_runtime(self)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_control_fixture(root)
+            source = write_markdown(
+                root / "01-source/chapters/CH-0001/chapter-source.md",
+                "# CH-0001 原文\n\n完整章节正文。\n",
+            )
+            foundation = write_markdown(
+                root / "03-foundation/chapters/CH-0001/chapter-foundation.md",
+                "# CH-0001 底稿\n",
+            )
+            manifest_path = root / "00-control/internal/package-manifest.json"
+            manifest = read_json(manifest_path)
+            manifest["step_outputs"].update(
+                {
+                    "step_01": [
+                        {
+                            "step": 1,
+                            "path": source.relative_to(root).as_posix(),
+                            "sha256": sha256_file(source),
+                        }
+                    ],
+                    "step_03": [
+                        {
+                            "step": 3,
+                            "path": foundation.relative_to(root).as_posix(),
+                            "sha256": sha256_file(foundation),
+                        }
+                    ],
+                }
+            )
+            write_json(manifest_path, manifest)
+
+            run_dir = runtime.begin_step(root, 4, "RUN-SOURCE-REREAD-001")
+            assignment = read_json(run_dir / "input-manifest.json")
+
+            self.assertEqual([foundation.relative_to(root).as_posix()], [row["path"] for row in assignment["inputs"]])
+            self.assertEqual([source.relative_to(root).as_posix()], [row["path"] for row in assignment["source_evidence"]])
+
     def test_publish_rejects_json_and_candidates_outside_run_directory(self):
         runtime = load_pipeline_runtime(self)
         with tempfile.TemporaryDirectory() as tmp:

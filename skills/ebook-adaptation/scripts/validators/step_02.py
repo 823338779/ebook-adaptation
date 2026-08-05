@@ -25,11 +25,21 @@ ID_PATTERNS = {
 }
 CLASSIFICATIONS = {"source_direct", "source_inferred", "ambiguous"}
 V4_INDEX_KEYS = {"chapter_ids", "chapters", "global_canon", "review"}
-V4_CHAPTER_KEYS = {"chapter_id", "path", "sha256", "facts", "atoms"}
+V4_CHAPTER_KEYS = {"chapter_id", "path", "sha256", "facts", "atoms", "source_regions"}
 V4_CLAIM_KEYS = {"id", "markdown_anchor", "source_anchor"}
+V4_REGION_KEYS = {"id", "markdown_anchor", "source_anchor", "disposition", "target_ids"}
 V4_ANCHOR_KEYS = {"path", "sha256", "start_offset", "end_offset"}
 V4_CANON_KEYS = {"path", "sha256", "version", "arc_ids", "climax_atom_id"}
 V4_REVIEW_KEYS = {"path", "sha256"}
+V4_REGION_ID = re.compile(r"^REGION-CH-\d{4}-\d{4}$")
+V4_REGION_DISPOSITIONS = {
+    "story_bearing",
+    "character_texture",
+    "atmosphere",
+    "repetition",
+    "excluded",
+    "ambiguous",
+}
 
 
 def _json(path: Path, report: ValidationReport) -> object:
@@ -203,6 +213,17 @@ def _validate_v4(root: Path) -> ValidationReport:
         report.errors.append("story chapter ownership mismatch")
         return report
 
+    source_coverage = source_index.get("coverage")
+    coverage_by_chapter = {
+        row.get("chapter_id"): row
+        for row in source_coverage
+        if isinstance(row, dict) and isinstance(row.get("chapter_id"), str)
+    } if isinstance(source_coverage, list) else {}
+    canon_ref = index.get("global_canon")
+    legacy_migration = (
+        isinstance(canon_ref, dict) and canon_ref.get("version") == "CANON-MIG-v1"
+    )
+
     all_atom_ids: set[str] = set()
     public_paths: dict[str, str] = {}
     for position, chapter in enumerate(chapters):
@@ -223,6 +244,7 @@ def _validate_v4(root: Path) -> ValidationReport:
             report.errors.append(f"chapter story hash mismatch {chapter_id}")
         report.extend(validate_self_contained_document(path, "chapter_story"))
         blocks = parse_stable_blocks(path.read_text(encoding="utf-8"))
+        chapter_claim_ids: set[str] = set()
         for kind, records in (("fact", chapter.get("facts")), ("atom", chapter.get("atoms"))):
             if not isinstance(records, list):
                 report.errors.append(f"story {kind} index must be a list")
@@ -231,6 +253,8 @@ def _validate_v4(root: Path) -> ValidationReport:
                 if not _exact_keys(record, V4_CLAIM_KEYS, report):
                     continue
                 identifier = record.get("id")
+                if isinstance(identifier, str):
+                    chapter_claim_ids.add(identifier)
                 anchor = record.get("markdown_anchor")
                 if not isinstance(identifier, str) or anchor != identifier or identifier not in blocks:
                     report.errors.append(
@@ -243,6 +267,69 @@ def _validate_v4(root: Path) -> ValidationReport:
                         report.errors.append(f"invalid story understanding id {identifier}")
                     all_atom_ids.add(identifier)
                 _v4_anchor_valid(root, record.get("source_anchor"), str(identifier), report)
+
+        regions = chapter.get("source_regions")
+        if not isinstance(regions, list):
+            report.errors.append(f"source region ledger must be a list {chapter_id}")
+            continue
+        if legacy_migration and not regions:
+            continue
+        chapter_coverage = coverage_by_chapter.get(chapter_id)
+        if not isinstance(chapter_coverage, dict):
+            report.errors.append(f"source region chapter coverage missing {chapter_id}")
+            continue
+        cursor = chapter_coverage.get("start_ordinal")
+        chapter_end = chapter_coverage.get("end_ordinal")
+        source_cache_path = source_index.get("source_cache_path")
+        source_cache_sha256 = source_index.get("source_cache_sha256")
+        if not isinstance(cursor, int) or not isinstance(chapter_end, int):
+            report.errors.append(f"source region chapter bounds invalid {chapter_id}")
+            continue
+        seen_region_ids: set[str] = set()
+        for region in regions:
+            if not _exact_keys(region, V4_REGION_KEYS, report):
+                continue
+            region_id = region.get("id")
+            anchor = region.get("source_anchor")
+            disposition = region.get("disposition")
+            target_ids = region.get("target_ids")
+            if (
+                not isinstance(region_id, str)
+                or V4_REGION_ID.fullmatch(region_id) is None
+                or region_id in seen_region_ids
+                or region.get("markdown_anchor") != region_id
+                or region_id not in blocks
+            ):
+                report.errors.append(f"invalid source region identity {region_id}")
+                continue
+            seen_region_ids.add(region_id)
+            fields = blocks[region_id]
+            if not fields.get("处置") or not fields.get("去向") or not fields.get("理由"):
+                report.errors.append(f"source region disposition missing from Markdown {region_id}")
+            if disposition not in V4_REGION_DISPOSITIONS:
+                report.errors.append(f"invalid source region disposition {region_id}")
+            if not isinstance(target_ids, list) or any(
+                not isinstance(target_id, str) or target_id not in chapter_claim_ids
+                for target_id in target_ids
+            ):
+                report.errors.append(f"invalid source region targets {region_id}")
+            if disposition == "story_bearing" and not target_ids:
+                report.errors.append(f"story-bearing source region has no target {region_id}")
+            if not _v4_anchor_valid(root, anchor, region_id, report):
+                continue
+            if (
+                anchor.get("path") != source_cache_path
+                or anchor.get("sha256") != source_cache_sha256
+                or anchor.get("start_offset") != cursor
+                or not isinstance(anchor.get("end_offset"), int)
+                or anchor.get("end_offset") <= cursor
+                or anchor.get("end_offset") > chapter_end
+            ):
+                report.errors.append(f"source region coverage gap or overlap {region_id}")
+                continue
+            cursor = anchor["end_offset"]
+        if cursor != chapter_end:
+            report.errors.append(f"source region coverage incomplete {chapter_id}")
 
     canon = index.get("global_canon")
     if not _exact_keys(canon, V4_CANON_KEYS, report):

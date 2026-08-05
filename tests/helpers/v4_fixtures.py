@@ -228,6 +228,10 @@ def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
     internal = root / "00-control/internal"
     source_path = internal / "source/source-cache.txt"
     source_text = source_path.read_text(encoding="utf-8")
+    source_index = read_json(internal / "indices/step-01.json")
+    source_coverage = {
+        row["chapter_id"]: row for row in source_index["coverage"]
+    }
     story_specs = (
         {
             "full": "主角雨夜抵达车站并发现无署名信件。",
@@ -258,6 +262,7 @@ def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
     for position, (chapter_id, spec) in enumerate(zip(chapter_ids, story_specs), start=1):
         fact_id = f"FACT-{position:06d}"
         atom_id = f"ATOM-SRC-{position:04d}"
+        region_id = f"REGION-{chapter_id}-{1:04d}"
         story = write_markdown(
             root / f"02-story/chapters/{chapter_id}/chapter-story.md",
             f"# {chapter_id} 章节故事\n\n"
@@ -265,6 +270,7 @@ def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
             "## 人物与关系\n\n主角独自行动；写信人身份未知。\n\n"
             f"## 事实与来源\n\n### {fact_id}\n\n- 事实：{spec['fact']}\n- 来源：本章原文\n\n"
             f"## 因果故事原子\n\n### {atom_id}\n\n- 事件：{spec['event']}\n- 原因：{spec['cause']}\n- 结果：{spec['result']}\n\n"
+            f"## 原文区域处置\n\n### {region_id}\n\n- 处置：story_bearing\n- 去向：{fact_id}、{atom_id}\n- 理由：本区域包含推动本章因果变化的主要事件。\n\n"
             f"## 跨章故事线\n\n### ARC-001\n\n- 名称：无署名信之谜\n- 进展：{spec['arc_progress']}\n\n"
             f"## 进入状态\n\n{spec['entry']}\n\n"
             f"## 离开状态\n\n{spec['exit']}\n\n"
@@ -283,6 +289,13 @@ def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
             "start_offset": start,
             "end_offset": end,
         }
+        chapter_span = source_coverage[chapter_id]
+        region_anchor = {
+            "path": source_path.relative_to(root).as_posix(),
+            "sha256": sha256_file(source_path),
+            "start_offset": chapter_span["start_ordinal"],
+            "end_offset": chapter_span["end_ordinal"],
+        }
         story_records.append(
             {
                 "chapter_id": chapter_id,
@@ -290,6 +303,15 @@ def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
                 "sha256": sha256_file(story),
                 "facts": [{"id": fact_id, "markdown_anchor": fact_id, "source_anchor": anchor}],
                 "atoms": [{"id": atom_id, "markdown_anchor": atom_id, "source_anchor": anchor}],
+                "source_regions": [
+                    {
+                        "id": region_id,
+                        "markdown_anchor": region_id,
+                        "source_anchor": region_anchor,
+                        "disposition": "story_bearing",
+                        "target_ids": [fact_id, atom_id],
+                    }
+                ],
             }
         )
     climax_atom_id = f"ATOM-SRC-{chapter_count:04d}"
@@ -308,7 +330,7 @@ def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
     review = write_markdown(
         root / "reviews/story-understanding-review.md",
         "# 故事理解审核\n\n"
-        f"请审核章节事实、{climax_atom_id}、ARC-001 与全局高潮。\n",
+        f"请审核章节事实、{climax_atom_id}、ARC-001 与全局高潮。原文区域 {chapter_count}，事实 {chapter_count}，原子 {chapter_count}。\n",
     )
     index = {
         "chapter_ids": chapter_ids,

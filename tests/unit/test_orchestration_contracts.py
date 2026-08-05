@@ -26,6 +26,7 @@ class OrchestrationContractTests(unittest.TestCase):
             "project-intake.md",
             "artifact-layout.md",
             "subagent-protocol.md",
+            "anti-compression-contract.md",
             "common-contract.md",
             "user-response-contract.md",
             "self-contained-markdown-contract.md",
@@ -42,6 +43,43 @@ class OrchestrationContractTests(unittest.TestCase):
         self.assertIn("layout v4", text)
         self.assertIn("v2/v3 只读", text)
         self.assertIn("v3 → v4", text)
+
+    def test_controller_requires_sharded_subagents_and_source_rereads(self):
+        controller = (SKILLS / "ebook-adaptation" / "SKILL.md").read_text(encoding="utf-8")
+        protocol = (
+            SKILLS / "ebook-adaptation" / "references" / "subagent-protocol.md"
+        ).read_text(encoding="utf-8")
+        for phrase in ("独立 SubAgent", "磁盘 shard 串行冷启动", "Step 2–6", "覆盖清单"):
+            self.assertIn(phrase, controller)
+        for phrase in ("source_evidence", "scope_id", "上下文发生压缩", "完整原文证据"):
+            self.assertIn(phrase, protocol)
+
+    def test_downstream_workers_explicitly_reread_chapter_source(self):
+        for worker in (
+            "ebook-adaptation-design-story",
+            "ebook-adaptation-write-screenplay",
+            "ebook-adaptation-build-entity-bible",
+            "ebook-adaptation-build-video-package",
+        ):
+            text = (SKILLS / worker / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("chapter-source.md", text, worker)
+            self.assertIn("回查", text, worker)
+
+    def test_anti_compression_contract_has_hard_semantic_gates(self):
+        text = (
+            SKILLS / "ebook-adaptation" / "references" / "anti-compression-contract.md"
+        ).read_text(encoding="utf-8")
+        for phrase in (
+            "原文区域全覆盖",
+            "分片预算",
+            "独立遗漏审计",
+            "跨阶段追踪图",
+            "内容充分性",
+            "跨章状态矩阵",
+            "原文问题集回归",
+            "发布硬门槛",
+        ):
+            self.assertIn(phrase, text)
 
     def test_public_layout_is_markdown_and_machine_layout_is_converged(self):
         layout = (SKILLS / "ebook-adaptation" / "references" / "artifact-layout.md").read_text(encoding="utf-8")

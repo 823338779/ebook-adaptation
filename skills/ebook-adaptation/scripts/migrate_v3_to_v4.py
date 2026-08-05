@@ -479,6 +479,7 @@ def _build_story(
             f"涉及演员：{_human(sorted({actor for fact in facts for actor in fact.get('actor_ids', [])}))}。\n\n"
             "## 事实与来源\n\n" + "\n".join(fact_blocks) + "\n"
             "## 因果故事原子\n\n" + "\n".join(atom_blocks) + "\n"
+            "## 原文区域处置\n\nlayout v3 未提供可无损映射的连续原文区域账本；迁移不伪造覆盖，下一次 Step 2 修订时必须补齐。\n\n"
             "## 跨章故事线\n\n### ARC-001\n\n- 名称：迁移自 v3 全书情节线\n- 进展：本章原子按原顺序归入全书故事弧\n\n"
             f"## 进入状态\n\n迁移顺序位置：{position + 1}/{len(chapter_ids)}，进入本章。\n\n"
             f"## 离开状态\n\n迁移顺序位置：{position + 1}/{len(chapter_ids)}，本章原子已发生。\n\n"
@@ -492,6 +493,7 @@ def _build_story(
                 "sha256": sha256_file(path),
                 "facts": fact_index,
                 "atoms": atom_index,
+                "source_regions": [],
             }
         )
 

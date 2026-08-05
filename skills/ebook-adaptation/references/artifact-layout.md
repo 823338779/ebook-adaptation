@@ -47,6 +47,7 @@
 ├── decisions/
 ├── approvals/
 ├── validations/
+├── integrity-audits/STEP-*/SCOPE-*/
 └── workspace/RUN-*/STEP-*/
     ├── input-manifest.json
     ├── drafts/
