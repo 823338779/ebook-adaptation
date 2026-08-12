@@ -88,6 +88,300 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _audit_scope_outputs(step: int, index: dict) -> dict[str, list[dict[str, str]]]:
+    if step == 1:
+        return {
+            row["chapter_id"]: [
+                {"path": row["chapter_path"], "sha256": row["chapter_sha256"]}
+            ]
+            for row in index["coverage"]
+        }
+    if step == 5:
+        bible = index["entity_bible"]
+        scopes: dict[str, list[dict[str, str]]] = {}
+        for image in index["reference_images"]:
+            records = scopes.setdefault(
+                image["entity_ref"],
+                [{"path": bible["path"], "sha256": bible["sha256"]}],
+            )
+            records.append({"path": image["path"], "sha256": image["sha256"]})
+        return scopes
+
+    nodes = {row["id"]: row for row in index.get("nodes", [])}
+    scopes = {}
+    for chapter in index["chapters"]:
+        if step == 6:
+            records = [
+                {
+                    "path": chapter["storyboard_path"],
+                    "sha256": chapter["storyboard_sha256"],
+                }
+            ]
+            records.extend(
+                {"path": nodes[node_id]["path"], "sha256": nodes[node_id]["sha256"]}
+                for node_id in chapter["node_ids"]
+            )
+        else:
+            records = [{"path": chapter["path"], "sha256": chapter["sha256"]}]
+        scopes[chapter["chapter_id"]] = records
+    return scopes
+
+
+def _fixture_binding(root: Path, relative: str) -> dict[str, str]:
+    path = root / relative
+    return {"path": relative, "sha256": sha256_file(path)}
+
+
+def _fixture_lookup(data: object, dotted: str) -> object:
+    value = data
+    for part in dotted.split("."):
+        if not isinstance(value, dict) or part not in value:
+            return None
+        value = value[part]
+    return value
+
+
+def _fixture_settings_projection(root: Path, step: int) -> dict | None:
+    fields = {
+        1: (
+            "source_scope.selected_source",
+            "source_scope.adaptation_scope",
+            "source_scope.adaptation_mode",
+        ),
+        4: (
+            "creative_brief.language",
+            "creative_brief.narration_mode",
+            "creative_brief.dialogue_policy",
+        ),
+        5: (
+            "creative_brief.language",
+            "creative_brief.narration_mode",
+            "creative_brief.dialogue_policy",
+            "visual_brief.visual_medium",
+            "visual_brief.art_style",
+            "visual_brief.realism_level",
+            "visual_brief.visual_style",
+        ),
+        6: (
+            "release_brief.platforms",
+            "visual_brief.aspect_ratio",
+            "visual_brief.resolution",
+            "visual_brief.visual_style",
+            "production_brief.generation_method",
+            "episode_brief.duration_preference",
+        ),
+    }.get(step)
+    if fields is None:
+        return None
+    config = read_json(root / "00-control/internal/project-config.json")
+    return {
+        "schema_version": 1,
+        "step": step,
+        "fields": {field: _fixture_lookup(config, field) for field in fields},
+    }
+
+
+def _audit_scope_inputs(root: Path, step: int, index: dict) -> dict[str, list[dict[str, str]]]:
+    internal = root / "00-control/internal"
+    source_index = read_json(internal / "indices/step-01.json")
+    source = _fixture_binding(root, source_index["source_cache_path"])
+    chapter_sources = {
+        row["chapter_id"]: _fixture_binding(root, row["chapter_path"])
+        for row in source_index["coverage"]
+    }
+    scopes = _audit_scope_outputs(step, index)
+    settings_binding = (
+        _fixture_binding(
+            root,
+            f"00-control/internal/integrity-audits/STEP-{step:02d}/settings-input.json",
+        )
+        if step in {1, 4, 5, 6}
+        else None
+    )
+    if step == 1:
+        selected = _fixture_binding(root, index["selected_source_path"])
+        step_index_binding = _fixture_binding(
+            root, "00-control/internal/indices/step-01.json"
+        )
+        return {
+            scope_id: [selected, source, step_index_binding, settings_binding]
+            for scope_id in scopes
+        }
+    upstream_step = {2: 1, 3: 2, 4: 3, 5: 4, 6: 4}[step]
+    upstream = read_json(internal / f"indices/step-{upstream_step:02d}.json")
+    if upstream_step == 1:
+        upstream_by_chapter = {
+            row["chapter_id"]: _fixture_binding(root, row["chapter_path"])
+            for row in upstream["coverage"]
+        }
+    else:
+        upstream_by_chapter = {
+            row["chapter_id"]: _fixture_binding(root, row["path"])
+            for row in upstream["chapters"]
+        }
+
+    def adjacent(scope_id: str) -> list[dict[str, str]]:
+        chapter_ids = upstream.get("chapter_ids", [])
+        if scope_id not in chapter_ids:
+            return [upstream_by_chapter[scope_id]]
+        position = chapter_ids.index(scope_id)
+        return [
+            upstream_by_chapter[chapter_id]
+            for chapter_id in chapter_ids[max(0, position - 1) : position + 2]
+        ]
+
+    if step == 5:
+        required = [
+            source,
+            *(chapter_sources[key] for key in source_index["chapter_ids"]),
+            settings_binding,
+            *(upstream_by_chapter[key] for key in sorted(upstream_by_chapter)),
+        ]
+        return {scope_id: required for scope_id in scopes}
+    if step == 3:
+        canon = upstream["global_canon"]
+        freeze = index["upstream"]["story_freeze"]
+        return {
+            scope_id: [
+                source,
+                chapter_sources[scope_id],
+                *adjacent(scope_id),
+                {"path": canon["path"], "sha256": canon["sha256"]},
+                {"path": freeze["path"], "sha256": freeze["sha256"]},
+            ]
+            for scope_id in scopes
+        }
+    if step == 6:
+        bible_index = read_json(internal / "indices/step-05.json")
+        bible = bible_index["entity_bible"]
+        bible_binding = _fixture_binding(root, bible["path"])
+        registry_binding = _fixture_binding(
+            root, "00-control/internal/entity-registry/entities.json"
+        )
+        reference_bindings = [
+            {"path": row["path"], "sha256": row["sha256"]}
+            for row in bible_index["reference_images"]
+        ]
+        return {
+            scope_id: [
+                source,
+                chapter_sources[scope_id],
+                *adjacent(scope_id),
+                bible_binding,
+                registry_binding,
+                settings_binding,
+                *reference_bindings,
+            ]
+            for scope_id in scopes
+        }
+    if step == 4:
+        return {
+            scope_id: [
+                source,
+                chapter_sources[scope_id],
+                *adjacent(scope_id),
+                settings_binding,
+            ]
+            for scope_id in scopes
+        }
+    return {
+        scope_id: [source, chapter_sources[scope_id]]
+        for scope_id in scopes
+    }
+
+
+def write_v4_integrity_audits(root: Path, step: int) -> None:
+    internal = root / "00-control/internal"
+    step_index_path = internal / f"indices/step-{step:02d}.json"
+    step_index = read_json(step_index_path)
+    manifest = read_json(internal / "package-manifest.json")
+    checks = {
+        "reverse_trace": "passed",
+        "omission_audit": "passed",
+        "source_question_regression": "passed",
+        "state_matrix": "passed",
+        "scope_coverage": "passed",
+    }
+    audit_root = internal / f"integrity-audits/STEP-{step:02d}"
+    settings = _fixture_settings_projection(root, step)
+    if settings is not None:
+        write_json(audit_root / "settings-input.json", settings)
+
+    def write_audit(
+        scope_id: str,
+        outputs: list[dict[str, str]],
+        inputs: list[dict[str, str]],
+    ) -> Path:
+        path = audit_root / scope_id / "audit.json"
+        write_json(
+            path,
+            {
+                "schema_version": 1,
+                "step": step,
+                "scope_id": scope_id,
+                "author": {
+                    "agent_id": f"{'aggregate-author' if scope_id == 'AGGREGATE' else 'author'}-{step}",
+                    "run_id": f"author-run-{step}-{scope_id}",
+                },
+                "auditor": {
+                    "agent_id": f"{'aggregate-auditor' if scope_id == 'AGGREGATE' else 'auditor'}-{step}",
+                    "run_id": f"audit-run-{step}-{scope_id}",
+                },
+                "inputs": inputs,
+                "candidate_outputs": outputs,
+                "checks": checks,
+                "findings": [],
+                "verdict": "passed",
+            },
+        )
+        return path
+
+    scope_rows = []
+    scope_inputs = _audit_scope_inputs(root, step, step_index)
+    for scope_id, outputs in _audit_scope_outputs(step, step_index).items():
+        audit_path = write_audit(scope_id, outputs, scope_inputs[scope_id])
+        scope_rows.append(
+            {
+                "scope_id": scope_id,
+                "path": audit_path.relative_to(root).as_posix(),
+                "sha256": sha256_file(audit_path),
+            }
+        )
+    aggregate_outputs = [
+        {"path": row["path"], "sha256": row["sha256"]}
+        for row in manifest["step_outputs"][f"step_{step:02d}"]
+        if row["step"] == step
+    ]
+    aggregate_inputs = [
+        {
+            "path": step_index_path.relative_to(root).as_posix(),
+            "sha256": sha256_file(step_index_path),
+        },
+        *(
+            {"path": row["path"], "sha256": row["sha256"]}
+            for row in scope_rows
+        ),
+    ]
+    aggregate_path = write_audit("AGGREGATE", aggregate_outputs, aggregate_inputs)
+    write_json(
+        audit_root / "index.json",
+        {
+            "schema_version": 1,
+            "step": step,
+            "step_index": {
+                "path": step_index_path.relative_to(root).as_posix(),
+                "sha256": sha256_file(step_index_path),
+            },
+            "scopes": scope_rows,
+            "aggregate": {
+                "scope_id": "AGGREGATE",
+                "path": aggregate_path.relative_to(root).as_posix(),
+                "sha256": sha256_file(aggregate_path),
+            },
+        },
+    )
+
+
 def build_v4_control_fixture(root: Path) -> None:
     internal = root / "00-control" / "internal"
     write_markdown(
@@ -158,7 +452,7 @@ def build_v4_step_one_fixture(root: Path, chapter_count: int = 1) -> None:
     if chapter_count not in {1, 2}:
         raise ValueError("v4 fixture supports one or two chapters")
     chapter_texts = available_chapters[:chapter_count]
-    source_text = "\n\n".join(chapter_texts)
+    source_text = "".join(chapter_texts)
     original = write_markdown(internal / "source/original.txt", source_text)
     cache = write_markdown(internal / "source/source-cache.txt", source_text)
     chapter_ids = [f"CH-{position:04d}" for position in range(1, chapter_count + 1)]
@@ -190,7 +484,7 @@ def build_v4_step_one_fixture(root: Path, chapter_count: int = 1) -> None:
                 "successor_chapter_id": successor,
             }
         )
-        cursor = end + (2 if position + 1 < chapter_count else 0)
+        cursor = end
     write_json(
         internal / "indices/step-01.json",
         {
@@ -221,6 +515,7 @@ def build_v4_step_one_fixture(root: Path, chapter_count: int = 1) -> None:
         for chapter in chapters
     ]
     write_json(manifest_path, manifest)
+    write_v4_integrity_audits(root, 1)
 
 
 def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
@@ -386,6 +681,7 @@ def build_v4_step_two_fixture(root: Path, chapter_count: int = 1) -> None:
         for path in frozen_paths
     ]
     write_json(manifest_path, manifest)
+    write_v4_integrity_audits(root, 2)
 
 
 def build_v4_step_three_fixture(root: Path, chapter_count: int = 1) -> None:
@@ -494,9 +790,13 @@ def build_v4_step_three_fixture(root: Path, chapter_count: int = 1) -> None:
         for path in foundations
     ]
     write_json(manifest_path, manifest)
+    write_v4_integrity_audits(root, 3)
 
 
-def build_v4_step_four_fixture(root: Path) -> None:
+def build_v4_step_four_fixture(
+    root: Path,
+    screenplay_decision_id: str = "DEC-SCREENPLAY",
+) -> None:
     build_v4_step_three_fixture(root)
     internal = root / "00-control/internal"
     foundation = root / "03-foundation/chapters/CH-0001/chapter-foundation.md"
@@ -598,7 +898,7 @@ def build_v4_step_four_fixture(root: Path) -> None:
     state["steps"]["step_04"]["status"] = "needs_review"
     state["pending_decisions"].append(
         {
-            "decision_id": "DEC-SCREENPLAY",
+            "decision_id": screenplay_decision_id,
             "review_item": "screenplay",
             "status": "pending",
             "artifact": index["review"],
@@ -612,11 +912,28 @@ def build_v4_step_four_fixture(root: Path) -> None:
         {"step": 4, "path": review.relative_to(root).as_posix(), "sha256": sha256_file(review)},
     ]
     write_json(manifest_path, manifest)
+    write_v4_integrity_audits(root, 4)
 
 
-def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
-    build_v4_step_four_fixture(root)
+def build_v4_step_five_fixture(
+    root: Path,
+    approved: bool,
+    screenplay_decision_id: str = "DEC-SCREENPLAY",
+) -> None:
+    build_v4_step_four_fixture(
+        root,
+        screenplay_decision_id=screenplay_decision_id,
+    )
     internal = root / "00-control/internal"
+    config_path = internal / "project-config.json"
+    config = read_json(config_path)
+    config["visual_brief"] = {
+        "visual_medium": "二维动画",
+        "art_style": "羊毛毡纤维",
+        "realism_level": "写实世界比例",
+        "visual_style": "写实二维动画；低饱和冷蓝雨夜，暖黄车站灯光",
+    }
+    write_json(config_path, config)
     state_path = internal / "workflow-state.json"
     state = read_json(state_path)
     screenplay_decision = next(
@@ -772,26 +1089,31 @@ def build_v4_step_five_fixture(root: Path, approved: bool) -> None:
         ),
     ]
     write_json(manifest_path, manifest)
+    write_v4_integrity_audits(root, 5)
 
 
-def build_v4_step_six_fixture(root: Path) -> None:
+def build_v4_step_six_fixture(
+    root: Path,
+    screenplay_decision_id: str = "DEC-SCREENPLAY",
+) -> None:
     from compile_video_node import compile_video_node, render_video_node_task
 
-    build_v4_step_five_fixture(root, approved=True)
+    build_v4_step_five_fixture(
+        root,
+        approved=True,
+        screenplay_decision_id=screenplay_decision_id,
+    )
     internal = root / "00-control/internal"
     config_path = internal / "project-config.json"
     config = read_json(config_path)
-    config.update(
+    config["release_brief"] = {"platforms": ["抖音"]}
+    config["visual_brief"].update(
         {
-            "release_brief": {"platforms": ["抖音"]},
-            "visual_brief": {
-                "aspect_ratio": "9:16",
-                "resolution": "1080x1920",
-                "visual_style": "写实二维动画；低饱和冷蓝雨夜，暖黄车站灯光",
-            },
-            "production_brief": {"generation_method": "Seedance 2.0"},
+            "aspect_ratio": "9:16",
+            "resolution": "1080x1920",
         }
     )
+    config["production_brief"] = {"generation_method": "Seedance 2.0"}
     write_json(config_path, config)
 
     entry_state = "地点：车站外；物品：无。"
@@ -941,3 +1263,4 @@ def build_v4_step_six_fixture(root: Path) -> None:
         {"step": 6, "path": review.relative_to(root).as_posix(), "sha256": sha256_file(review)},
     ]
     write_json(manifest_path, manifest)
+    write_v4_integrity_audits(root, 6)

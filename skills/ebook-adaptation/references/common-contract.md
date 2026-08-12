@@ -10,7 +10,7 @@
 
 只有四道人工审核：Step 2 `story_understanding`、Step 4 `screenplay`、Step 5 `entity_bible`、Step 6 `video_task_package`。Step 0、1、3 验证通过后自动完成并继续。内部 Pass、分片、汇总、编译和 QC 不增加审核。
 
-审核绑定唯一决策 ID、公开 Markdown 精确路径和内容哈希。Step 2 还绑定内部 freeze。重复决策 ID、变化后的哈希或模糊授权必须拒绝。
+审核绑定唯一决策 ID、公开 Markdown 精确路径和内容哈希。决策 ID 是工作流记录分配的不透明身份；下游必须从该审核项唯一决策派生真实 ID，不得硬编码基础名称或假造第二份决策。Step 2 还绑定内部 freeze。重复决策 ID、同一审核项存在多个决策、变化后的路径/哈希或模糊授权必须拒绝。
 
 ## Markdown 语义权威
 

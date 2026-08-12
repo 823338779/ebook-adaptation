@@ -9,7 +9,7 @@ description: 用于在 layout v4 中把获验证章节底稿写成自包含章�
 
 ## 磁盘输入
 
-要求 Step 3 `completed`。从磁盘读取 input manifest 指定的 `chapter-foundation.md`、已确认创作设置和负责章节的完整 `chapter-source.md`。不得绕过底稿直接根据摘要写剧本；原文回查只用于验证底稿对应的动作、对白、语气、因果和细节，发现冲突必须回退上游。
+要求 Step 3 `completed`。从磁盘读取已确认创作设置、负责章节的完整 `chapter-source.md`，以及按权威章节顺序实际存在的 previous/current/next `chapter-foundation.md`。邻章底稿只读且仅用于连续性核对，不得改写邻章、补写未来事实或扩大本 shard 的候选范围。不得绕过本章底稿直接根据摘要写剧本；原文回查只用于验证底稿对应的动作、对白、语气、因果和细节，发现冲突必须回退上游。
 
 ## 产出
 

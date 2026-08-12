@@ -19,6 +19,8 @@ description: 用于在 layout v4 中把已选电子书可逆提取为按原书�
 
 章节边界确定后，按章节分派独立 shard；有 SubAgent 能力且存在多个章节时使用不同 SubAgent 分批提取和核对。每个 shard 直接读取原始文件或已验证 UTF-8 缓存的精确范围，不继承其他章节的聊天摘要，并登记原始字符覆盖范围。聚合只按原书顺序拼装落盘章节结果。
 
+独立审计者必须读取权威 `step-01.json`、UTF-8 缓存和候选 `chapter-source.md`，对每章直接验证 `parse_sections(chapter-source.md)["完整章节文本"] == source-cache[start_ordinal:end_ordinal]`。不得用 `cache.find(chapter_text)`、全文搜索或第一次匹配位置反推区间；重复段落或重复章节标题可能命中其他位置并制造假阳性。
+
 按抗压缩与完整性契约记录连续、无重叠、无空洞的章节字符范围，并为后续自然安全区域切分提供边界。若单章超过 assignment 的 `source_budget`，只在段落、场景、视角或时间切换处拆内部 shard，不能删节或摘要完整章节文本。
 
 原始文件、UTF-8 缓存、字符区间、章节顺序和哈希只写统一内部目录。公开目录不得出现机器 sidecar。

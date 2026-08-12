@@ -8,6 +8,8 @@ import importlib
 import json
 from pathlib import Path
 
+from integrity_audit import validate_integrity_audits
+from layout_version import detect_layout_version
 from validation import ValidationReport
 
 
@@ -34,7 +36,11 @@ def validate_step(root: Path, step: int) -> ValidationReport:
         if exc.name == module_name:
             return ValidationReport(errors=[f"validator unavailable for step: {step}"])
         raise
-    return module.validate(root)
+    report = module.validate(root)
+    if detect_layout_version(root) == 4:
+        for audited_step in range(1, step + 1):
+            report.extend(validate_integrity_audits(root, audited_step))
+    return report
 
 
 def main() -> int:

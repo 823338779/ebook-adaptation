@@ -12,10 +12,51 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from validate_step import validate_step  # noqa: E402
-from tests.helpers.v4_fixtures import build_v4_step_six_fixture  # noqa: E402
+from tests.helpers.v4_fixtures import (  # noqa: E402
+    build_v4_step_six_fixture,
+    read_json,
+    write_json,
+)
 
 
 class StepSixV4Tests(unittest.TestCase):
+    def test_noncanonical_screenplay_decision_id_survives_through_step_six(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_six_fixture(
+                root,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            self.assertEqual([], validate_step(root, 6).errors)
+
+    def test_rejects_workflow_only_screenplay_artifact_rebinding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_six_fixture(
+                root,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            state_path = root / "00-control/internal/workflow-state.json"
+            state = read_json(state_path)
+            entity_index = read_json(
+                root / "00-control/internal/indices/step-05.json"
+            )
+            forged_artifact = entity_index["review"]
+            decision = next(
+                item for item in state["pending_decisions"]
+                if item.get("review_item") == "screenplay"
+            )
+            decision["artifact"] = forged_artifact
+            approved = next(
+                item for item in state["approved_artifacts"]
+                if item.get("decision_id") == "DEC-SCREENPLAY-REV1"
+            )
+            approved.update(forged_artifact)
+            write_json(state_path, state)
+            errors = validate_step(root, 6).errors
+            self.assertIn("step 6 screenplay decision artifact mismatch", errors)
+            self.assertIn("step 6 screenplay approved artifact mismatch", errors)
+
     def test_video_node_markdown_is_standalone_and_matches_global_entities(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

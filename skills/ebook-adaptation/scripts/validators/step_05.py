@@ -7,6 +7,7 @@ import struct
 from pathlib import Path
 
 from decision_index import validated_decision_index
+from integrity_audit import valid_migration_audit_exemption
 from layout_version import detect_layout_version
 from markdown_contract import parse_sections, parse_stable_blocks, validate_self_contained_document
 from validation import ValidationReport, load_json, load_jsonl, sha256_file, within_root
@@ -146,6 +147,48 @@ def _v4_exact_keys(value: object, allowed: set[str], report: ValidationReport, l
     return True
 
 
+def _validate_v4_screenplay_approval(
+    state: object,
+    decisions: dict[str, dict],
+    screenplay_review: object,
+    screenplay_approval: dict,
+    report: ValidationReport,
+) -> None:
+    """Bind Step 5 to the one real approved screenplay decision, whatever its ID."""
+    if not isinstance(state, dict) or not isinstance(screenplay_review, dict):
+        report.errors.append("step 5 requires approved screenplay")
+        return
+    screenplay_matches = [
+        item for item in decisions.values() if item.get("review_item") == "screenplay"
+    ]
+    if len(screenplay_matches) != 1:
+        report.errors.append("step 5 requires exactly one screenplay decision")
+        return
+
+    decision = screenplay_matches[0]
+    if decision.get("status") != "approved":
+        report.errors.append("step 5 requires approved screenplay")
+    if decision.get("artifact") != screenplay_review:
+        report.errors.append("step 5 screenplay decision artifact mismatch")
+
+    expected_approval = {
+        **screenplay_review,
+        "decision_id": decision.get("decision_id"),
+    }
+    if screenplay_approval != expected_approval:
+        report.errors.append("step 5 screenplay approval identity mismatch")
+
+    approved = state.get("approved_artifacts")
+    if not isinstance(approved, list) or not any(
+        isinstance(item, dict)
+        and item.get("path") == screenplay_review.get("path")
+        and item.get("sha256") == screenplay_review.get("sha256")
+        and item.get("decision_id") == decision.get("decision_id")
+        for item in approved
+    ):
+        report.errors.append("screenplay approved artifact mismatch")
+
+
 def _png_dimensions(path: Path) -> tuple[int, int] | None:
     with path.open("rb") as handle:
         header = handle.read(24)
@@ -263,33 +306,20 @@ def _validate_v4(root: Path) -> ValidationReport:
     if not _v4_exact_keys(review_ref, V4_REVIEW_KEYS, report, "review"):
         return report
 
-    screenplay_review = screenplay_index.get("review")
-    if not isinstance(screenplay_review, dict) or screenplay_approval != {
-        **screenplay_review,
-        "decision_id": "DEC-SCREENPLAY",
-    }:
-        report.errors.append("step 5 screenplay approval identity mismatch")
     decisions: dict[str, dict] = {}
     if isinstance(state, dict):
         try:
             decisions = validated_decision_index(state.get("pending_decisions"))
         except ValueError as exc:
             report.errors.append(str(exc))
-        screenplay_matches = [
-            item for item in decisions.values()
-            if item.get("review_item") == "screenplay" and item.get("status") == "approved"
-        ]
-        if len(screenplay_matches) != 1 or screenplay_matches[0].get("artifact") != screenplay_review:
-            report.errors.append("step 5 requires approved screenplay")
-        approved = state.get("approved_artifacts")
-        if not isinstance(approved, list) or not any(
-            isinstance(item, dict)
-            and item.get("path") == screenplay_review.get("path")
-            and item.get("sha256") == screenplay_review.get("sha256")
-            and item.get("decision_id") == screenplay_approval.get("decision_id")
-            for item in approved
-        ):
-            report.errors.append("screenplay approved artifact mismatch")
+    screenplay_review = screenplay_index.get("review")
+    _validate_v4_screenplay_approval(
+        state,
+        decisions,
+        screenplay_review,
+        screenplay_approval,
+        report,
+    )
 
     bible_path = root / str(bible_ref.get("path", ""))
     review_path = root / str(review_ref.get("path", ""))
@@ -327,6 +357,7 @@ def _validate_v4(root: Path) -> ValidationReport:
     legacy_migration_without_images = (
         bible_ref.get("version") == "ENTITY-MIG-v1"
         and index.get("reference_images") == []
+        and valid_migration_audit_exemption(root, 5, index)
     )
     reference_outputs = (
         {}

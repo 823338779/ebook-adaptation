@@ -9,7 +9,7 @@ description: 用于在 layout v4 的故事理解获批后，为每个原书章�
 
 ## 磁盘输入
 
-要求唯一 `story_understanding` 决策已按路径/哈希批准。从磁盘读取获批 `chapter-story.md`、`global-story-canon.md`、freeze、审批身份和本章完整 `chapter-source.md`；不读取聊天摘要代替文件。原文用于逐项核对，不得绕过获批故事理解改变事实。
+要求唯一 `story_understanding` 决策已按路径/哈希批准。从磁盘读取获批 `global-story-canon.md`、freeze、审批身份、本章完整 `chapter-source.md`，以及按权威章节顺序实际存在的 previous/current/next `chapter-story.md`；不读取聊天摘要代替文件。邻章故事只读且仅用于连续性核对，不得改写邻章、补写未来事实或扩大本 shard 的候选范围。原文用于逐项核对，不得绕过获批故事理解改变事实。
 
 ## 产出
 

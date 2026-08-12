@@ -1074,8 +1074,24 @@ def _build_entity_bible(
         "version": "ENTITY-MIG-v1",
     }
     review_ref = {"path": review.relative_to(staging).as_posix(), "sha256": sha256_file(review)}
+    screenplay_decisions = [
+        item
+        for item in state.get("pending_decisions", [])
+        if isinstance(item, dict) and item.get("review_item") == "screenplay"
+    ]
+    if len(screenplay_decisions) != 1:
+        raise ValueError("migration requires exactly one screenplay decision")
+    screenplay_decision = screenplay_decisions[0]
+    if (
+        screenplay_decision.get("status") != "approved"
+        or screenplay_decision.get("artifact") != screenplay_index["review"]
+    ):
+        raise ValueError("migration requires approved screenplay identity")
     index = {
-        "screenplay_approval": {**screenplay_index["review"], "decision_id": "DEC-SCREENPLAY"},
+        "screenplay_approval": {
+            **screenplay_index["review"],
+            "decision_id": screenplay_decision["decision_id"],
+        },
         "entity_bible": bible_ref,
         "review": review_ref,
         "reference_images": [],
@@ -1333,6 +1349,25 @@ def _build_video_package(
 
 def _assert_valid(root: Path, steps: list[int]) -> None:
     for step in steps:
+        if step >= 1:
+            internal = root / "00-control/internal"
+            config = _read_json(internal / "project-config.json")
+            if isinstance(config.get("migrated_from"), dict):
+                step_index = internal / f"indices/step-{step:02d}.json"
+                manifest = _read_json(internal / "package-manifest.json")
+                _write_json(
+                    internal / f"migration/audit-exemptions/step-{step:02d}.json",
+                    {
+                        "schema_version": 1,
+                        "step": step,
+                        "reason": "lossless_v3_migration",
+                        "step_index": {
+                            "path": step_index.relative_to(root).as_posix(),
+                            "sha256": sha256_file(step_index),
+                        },
+                        "step_outputs": manifest.get("step_outputs", {}).get(f"step_{step:02d}", []),
+                    },
+                )
         report = validate_step(root, step)
         if report.errors:
             raise ValueError(f"cannot losslessly aggregate Step {step}: {report.errors}")

@@ -47,7 +47,10 @@
 ├── decisions/
 ├── approvals/
 ├── validations/
-├── integrity-audits/STEP-*/SCOPE-*/
+├── integrity-audits/STEP-*/
+│   ├── index.json
+│   ├── <scope_id>/audit.json
+│   └── AGGREGATE/audit.json
 └── workspace/RUN-*/STEP-*/
     ├── input-manifest.json
     ├── drafts/

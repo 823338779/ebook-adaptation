@@ -6,11 +6,13 @@
 
 每个 Step 的可改编语义输入只来自包清单登记的紧邻前一 Step 公开产物；Step 2–6 还必须把负责章节的 `chapter-source.md` 作为只读 `source_evidence` 重新加载。原文证据是核对通道，不是绕过上游审批的第二条改写通道。
 
-每个 shard assignment 保存 Step、Worker、`scope_id`、章节/情节范围、紧邻输入路径与哈希、原文证据路径与哈希、允许写入目录、预期公开产物、覆盖目标、validator 和停止条件。同一 shard 只处理其声明范围；跨章全局聚合必须等待全部前置 shard 完成。
+每个 shard assignment 保存 Step、Worker、`scope_id`、章节/情节范围、紧邻输入路径与哈希、原文证据路径与哈希、允许写入目录、预期公开产物、覆盖目标、validator 和停止条件。同一 shard 只处理其声明范围；跨章全局聚合必须等待全部前置 shard 完成。Step 3、4、6 的章节 assignment 按权威章节顺序登记实际存在的 previous/current/next 紧邻上游文件，Step 5 全局实体 scope 登记全部章节原文；邻章材料只读且只可核对连续性，不可作为改写邻章或补写未来事实的权限。
 
 Worker 启动后必须从磁盘冷启动：读取 assignment、全部紧邻输入和完整原文证据，不使用聊天记忆、总控摘要或其他 Worker 的转述代替文件，不读取未获批准的下游草稿，也不跨过一个阶段直接消费更早的拆分机器记录。上下文发生压缩或 Worker 恢复时，必须重新读取这些磁盘文件。
 
 每个 shard 在交接前写覆盖清单，至少包含原文证据路径/哈希与已读范围、上游 ID、输出 ID、保留/取舍、遗漏检查、未解决问题和相邻交接状态。聚合器只从 shard 正文与覆盖清单合并，不把 shard 摘要扩写成故事、剧本或分镜。
+
+作者完成覆盖清单后不得自审发布。总控必须把同一 assignment 的原文、正式上游和候选正文交给身份与运行均不同的审计 SubAgent，并按[分片独立审计契约](integrity-audit-contract.md)落盘 `audit.json`。全部 shard 审计通过后，再执行独立 `AGGREGATE` 审计；任何审计缺失、失效或未通过时保持 `revision_required`。
 
 ## 运行目录与发布
 
@@ -21,7 +23,7 @@ Worker 启动后必须从磁盘冷启动：读取 assignment、全部紧邻输�
 1. 输入路径与哈希仍匹配；
 2. 输出候选位于本次运行目录；
 3. 公开候选只包含 Markdown/TXT；Step 5 例外允许 `05-entity-bible/reference-images/` 下的 720P PNG；
-4. 自包含合同和当前 Step validator 均通过；
+4. 自包含合同、全部 shard/聚合独立审计和当前 Step validator 均通过；
 5. 所有目标路径属于当前 Step，且不存在未授权覆盖。
 
 发布使用临时同级文件后原子替换，并在全部文件成功后一次更新包清单。失败的运行保留在内部目录用于恢复和诊断，不在公开目录留下半成品。

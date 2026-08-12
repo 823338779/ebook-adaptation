@@ -425,6 +425,40 @@ def _validate_v4(root: Path) -> ValidationReport:
             report.errors.append("step 6 requires approved step 5")
         if state.get("steps", {}).get("step_06", {}).get("status") != "needs_review":
             report.errors.append("step 6 must stop at needs_review")
+        screenplay_matches = [
+            item for item in decisions.values()
+            if item.get("review_item") == "screenplay"
+        ]
+        screenplay_review = screenplay_index.get("review")
+        indexed_screenplay_approval = entity_index.get("screenplay_approval")
+        if len(screenplay_matches) != 1:
+            report.errors.append("step 6 requires exactly one screenplay decision")
+        else:
+            screenplay_decision = screenplay_matches[0]
+            if screenplay_decision.get("status") != "approved":
+                report.errors.append("step 6 requires approved screenplay")
+            if screenplay_decision.get("artifact") != screenplay_review:
+                report.errors.append("step 6 screenplay decision artifact mismatch")
+            expected_screenplay_approval = (
+                {
+                    **screenplay_review,
+                    "decision_id": screenplay_decision.get("decision_id"),
+                }
+                if isinstance(screenplay_review, dict)
+                else None
+            )
+            if indexed_screenplay_approval != expected_screenplay_approval:
+                report.errors.append("step 6 screenplay approval identity mismatch")
+            approved_artifacts = state.get("approved_artifacts")
+            if not isinstance(approved_artifacts, list) or not any(
+                isinstance(item, dict)
+                and isinstance(screenplay_review, dict)
+                and item.get("path") == screenplay_review.get("path")
+                and item.get("sha256") == screenplay_review.get("sha256")
+                and item.get("decision_id") == screenplay_decision.get("decision_id")
+                for item in approved_artifacts
+            ):
+                report.errors.append("step 6 screenplay approved artifact mismatch")
         matching = [
             item for item in decisions.values()
             if item.get("review_item") == "video_task_package" and item.get("status") == "pending"

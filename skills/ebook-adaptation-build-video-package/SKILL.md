@@ -9,7 +9,7 @@ description: 用于在 layout v4 剧本与实体圣经获批后生成自包含�
 
 ## 磁盘输入
 
-要求 `screenplay` 与 `entity_bible` 精确批准，Step 5 为 `approved`。从磁盘读取负责范围的章节剧本、完整 `chapter-source.md`、全局实体圣经、最小注册表和确认的生产设置。原文回查用于核对动作、对白、语气和关键细节；若与获批剧本不一致，回退 Step 4，不能在分镜中自行改写。
+要求 `screenplay` 与 `entity_bible` 精确批准，Step 5 为 `approved`。从磁盘读取负责范围的完整 `chapter-source.md`、按权威章节顺序实际存在的 previous/current/next 章节剧本、全局实体圣经、最小注册表和确认的生产设置。邻章剧本只读且仅用于连续性核对，不得改写邻章、补写未来事实或扩大本 shard 的候选范围。原文回查用于核对动作、对白、语气和关键细节；若与获批剧本不一致，回退 Step 4，不能在分镜中自行改写。
 
 ## 章节分镜
 

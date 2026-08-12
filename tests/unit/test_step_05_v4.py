@@ -22,6 +22,120 @@ from tests.helpers.v4_fixtures import (  # noqa: E402
 
 
 class StepFiveV4Tests(unittest.TestCase):
+    def test_accepts_real_noncanonical_screenplay_decision_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_five_fixture(
+                root,
+                approved=False,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            self.assertEqual([], validate_step(root, 5).errors)
+
+    def test_rejects_forged_canonical_screenplay_decision_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_five_fixture(
+                root,
+                approved=False,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            index_path = root / "00-control/internal/indices/step-05.json"
+            index = read_json(index_path)
+            index["screenplay_approval"]["decision_id"] = "DEC-SCREENPLAY"
+            write_json(index_path, index)
+            self.assertIn(
+                "step 5 screenplay approval identity mismatch",
+                validate_step(root, 5).errors,
+            )
+
+    def test_rejects_multiple_screenplay_decisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_five_fixture(
+                root,
+                approved=False,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            state_path = root / "00-control/internal/workflow-state.json"
+            state = read_json(state_path)
+            original = next(
+                item for item in state["pending_decisions"]
+                if item.get("review_item") == "screenplay"
+            )
+            state["pending_decisions"].append({
+                **original,
+                "decision_id": "DEC-SCREENPLAY-REV2",
+            })
+            write_json(state_path, state)
+            self.assertIn(
+                "step 5 requires exactly one screenplay decision",
+                validate_step(root, 5).errors,
+            )
+
+    def test_rejects_screenplay_decision_artifact_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_five_fixture(
+                root,
+                approved=False,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            state_path = root / "00-control/internal/workflow-state.json"
+            state = read_json(state_path)
+            decision = next(
+                item for item in state["pending_decisions"]
+                if item.get("review_item") == "screenplay"
+            )
+            decision["artifact"]["sha256"] = "0" * 64
+            write_json(state_path, state)
+            self.assertIn(
+                "step 5 screenplay decision artifact mismatch",
+                validate_step(root, 5).errors,
+            )
+
+    def test_rejects_screenplay_decision_artifact_path_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_five_fixture(
+                root,
+                approved=False,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            state_path = root / "00-control/internal/workflow-state.json"
+            state = read_json(state_path)
+            decision = next(
+                item for item in state["pending_decisions"]
+                if item.get("review_item") == "screenplay"
+            )
+            decision["artifact"]["path"] = "reviews/forged-screenplay-review.md"
+            write_json(state_path, state)
+            self.assertIn(
+                "step 5 screenplay decision artifact mismatch",
+                validate_step(root, 5).errors,
+            )
+
+    def test_rejects_approved_artifact_with_wrong_decision_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_v4_step_five_fixture(
+                root,
+                approved=False,
+                screenplay_decision_id="DEC-SCREENPLAY-REV1",
+            )
+            state_path = root / "00-control/internal/workflow-state.json"
+            state = read_json(state_path)
+            screenplay_artifact = next(
+                item for item in state["approved_artifacts"]
+                if item.get("path") == "reviews/screenplay-review.md"
+            )
+            screenplay_artifact["decision_id"] = "DEC-SCREENPLAY"
+            write_json(state_path, state)
+            self.assertIn(
+                "screenplay approved artifact mismatch",
+                validate_step(root, 5).errors,
+            )
+
     def test_entity_descriptions_are_authoritative_in_markdown(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
