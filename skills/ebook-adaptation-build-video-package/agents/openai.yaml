@@ -1,4 +1,4 @@
 interface:
-  display_name: "构建视频节点任务包"
-  short_description: "生成自包含分镜与独立节点 Markdown"
-  default_prompt: "使用 $ebook-adaptation-build-video-package 执行 layout v4 Step 6，从磁盘读取获批剧本和实体圣经并生成独立 Markdown 节点。"
+  display_name: "构建章节镜头分镜包"
+  short_description: "生成前后连续、可提交即梦 AI 的 SHOT 提示词语料"
+  default_prompt: "使用 $ebook-adaptation-build-video-package 执行 layout v4 Step 6，从获批剧本和实体圣经生成自包含 Markdown 分镜与即梦提示词语料，锁定前镜依据、当前事件和下一镜交接锚点，但不要生成视频。"

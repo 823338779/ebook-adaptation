@@ -10,7 +10,6 @@ import shutil
 import uuid
 from pathlib import Path
 
-from compile_video_node import compile_video_node, render_video_node_task
 from layout_version import detect_layout_version
 from markdown_contract import parse_sections, parse_stable_blocks
 from validate_step import validate_step
@@ -183,15 +182,6 @@ def _public_outputs(root: Path, highest_step: int) -> list[str]:
         outputs.extend(
             f"06-video-package/chapters/{chapter_id}/chapter-storyboard.md"
             for chapter_id in chapter_ids
-        )
-        node_ids = [
-            row.get("node_id")
-            for row in _read_jsonl(root / "06-video-task-package/data/node-index.jsonl")
-            if isinstance(row.get("node_id"), str)
-        ]
-        outputs.extend(
-            f"06-video-package/nodes/{node_id}/video-node-task.md"
-            for node_id in node_ids
         )
         outputs.append("reviews/video-package-review.md")
     return outputs
@@ -1145,12 +1135,9 @@ def _build_video_package(
     old_shots = _read_jsonl(source / "06-video-task-package/data/shot-index.jsonl")
     old_nodes = _read_jsonl(source / "06-video-task-package/data/node-index.jsonl")
     old_registry = _read_json(source / "05-entity-bible/data/entity-registry.json")
-    old_cards = _read_jsonl(source / "05-entity-bible/data/provisional-entity-cards.jsonl")
-    card_by_provisional = {item.get("provisional_id"): item for item in old_cards}
     bible_path = staging / entity_index["entity_bible"]["path"]
     bible_blocks = parse_stable_blocks(bible_path.read_text(encoding="utf-8"))
     entity_snapshots: dict[str, dict[str, str]] = {}
-    compiler_entities: dict[str, dict[str, object]] = {}
     for entity in old_registry.get("entities", []):
         entity_id = entity["entity_id"]
         fields = bible_blocks[entity_id]
@@ -1159,11 +1146,11 @@ def _build_video_package(
             "name": fields["名称"],
             "description": fields["描述"],
         }
-        card = card_by_provisional.get(entity.get("provisional_id"), {})
-        compiler_entities[entity_id] = {
-            "description": fields["描述"],
-            "negative_constraints": card.get("negative_constraints", []),
-        }
+    reference_paths_by_entity: dict[str, list[str]] = {}
+    for image in entity_index.get("reference_images", []):
+        reference_paths_by_entity.setdefault(str(image.get("entity_ref")), []).append(
+            str(image.get("path"))
+        )
 
     config = _read_json(internal / "project-config.json")
     project = {
@@ -1183,48 +1170,128 @@ def _build_video_package(
         for scene in chapter["scenes"]
     }
     shots_by_chapter: dict[str, list[dict]] = {chapter_id: [] for chapter_id in screenplay_index["chapter_ids"]}
-    nodes_by_chapter: dict[str, list[dict]] = {chapter_id: [] for chapter_id in screenplay_index["chapter_ids"]}
-    shot_by_id = {item["shot_id"]: item for item in old_shots}
+    node_by_shot: dict[str, dict] = {}
     for shot in old_shots:
         chapter_id = chapter_for_scene.get(shot.get("scene_id"))
         if not chapter_id:
             raise ValueError(f"cannot losslessly aggregate shot without chapter {shot.get('shot_id')}")
         shots_by_chapter[chapter_id].append(shot)
     for node in old_nodes:
-        chapter_id = chapter_for_scene.get(node.get("scene_id"))
-        if not chapter_id:
-            raise ValueError(f"cannot losslessly aggregate node without chapter {node.get('node_id')}")
-        nodes_by_chapter[chapter_id].append(node)
+        for shot_id in node.get("shot_ids", []):
+            if shot_id in node_by_shot:
+                raise ValueError(f"cannot losslessly aggregate duplicate shot ownership {shot_id}")
+            node_by_shot[shot_id] = node
 
     screenplay_by_chapter = {item["chapter_id"]: item for item in screenplay_index["chapters"]}
     chapter_records: list[dict[str, object]] = []
     shot_records: list[dict[str, object]] = []
-    node_records: list[dict[str, object]] = []
     public_paths: list[Path] = []
     all_entity_text = "\n".join(
         f"{item['entity_id']} {item['name']}：{item['description']}。"
         for item in entity_snapshots.values()
     )
+    previous_migrated_shot_id: str | None = None
+    previous_migrated_scene_id: str | None = None
+    completed_action_predicates: list[str] = []
     for chapter_id in screenplay_index["chapter_ids"]:
         chapter_shots = shots_by_chapter[chapter_id]
-        chapter_nodes = nodes_by_chapter[chapter_id]
         screenplay_path = staging / screenplay_by_chapter[chapter_id]["path"]
         screenplay_text = screenplay_path.read_text(encoding="utf-8")
         screenplay_sections = parse_sections(screenplay_text)
-        screenplay_blocks = parse_stable_blocks(screenplay_text)
         entry = screenplay_sections["进入状态"].strip()
         exit_state = screenplay_sections["离开状态"].strip()
         shot_blocks: list[str] = []
+        sound_blocks: list[str] = []
         for shot in chapter_shots:
             shot_id = shot["shot_id"]
+            source_task = node_by_shot.get(shot_id, {})
+            dialogue_ids = source_task.get("dialogue_block_ids", shot.get("dialogue_block_ids", []))
+            sound = (
+                f"对白块={_human(dialogue_ids)}；旁白={_human(source_task.get('narration'))}；"
+                f"音乐={_human(source_task.get('music'))}；音效={_human(source_task.get('sfx', []))}"
+            )
+            start_state = _human(source_task.get("start_state") or entry)
+            end_state = _human(source_task.get("end_state") or exit_state)
+            reference_roles: list[str] = []
+            for entity_id in shot.get("entity_ids", []):
+                if str(entity_id).startswith("CHAR-"):
+                    role = "角色身份"
+                elif str(entity_id).startswith("LOC-"):
+                    role = "地点"
+                elif str(entity_id).startswith("PROP-"):
+                    role = "持久道具"
+                else:
+                    role = "实体连续性"
+                reference_roles.extend(
+                    f"{path} 负责{role}"
+                    for path in reference_paths_by_entity.get(str(entity_id), [])
+                    if path and path != "None"
+                )
+            if reference_roles:
+                mode_candidate = "I2V" if len(reference_roles) == 1 else "R2V"
+                reference_text = "；".join(reference_roles)
+            else:
+                mode_candidate = "T2V"
+                reference_text = "无图像参考；仅使用获批镜头语义"
+            scene_id = str(shot.get("scene_id"))
+            if previous_migrated_shot_id is None:
+                continuity_type = "首镜建立"
+                predecessor_basis = f"首镜；planned；从进入状态“{start_state}”和权威实体参考建立画面，无前镜实际尾态"
+            elif previous_migrated_scene_id == scene_id:
+                continuity_type = "同场景连续"
+                predecessor_basis = (
+                    f"前镜 {previous_migrated_shot_id}；planned；计划从前镜离开状态“{start_state}”续接；"
+                    "外部提交前必须以已接受前镜视频或尾帧的实际尾态校正"
+                )
+            else:
+                continuity_type = "有动机剪切"
+                predecessor_basis = (
+                    f"前镜 {previous_migrated_shot_id}；planned；跨场景使用动作因果或声音桥完成有动机剪切，"
+                    f"本镜从进入状态“{start_state}”和权威实体参考重新建立画面"
+                )
+            completed_text = "、".join(completed_action_predicates) or "无"
+            generation_prompt = (
+                f"{mode_candidate}。{reference_text}。开始于{start_state}；"
+                f"构图为{_human(shot.get('static_composition', []))}；"
+                f"当前镜头只完成一个主事件：{shot.get('action_predicate')}；"
+                f"摄影机{_human(shot.get('camera'))}；声音保持{sound}；"
+                f"不得重演已完成动作“{completed_text}”，不得提前演出后续镜头事件；"
+                f"停止于{end_state}"
+            )
+            next_anchor = (
+                f"{end_state}；开放运动以本镜可见终点为准；"
+                f"摄影机阶段={_human(shot.get('camera'))}；光线继承全局风格；声音阶段={sound}"
+            )
+            scope_guard = (
+                f"已完成={completed_text}、{shot.get('action_predicate')}；"
+                "后续保留=尚未分配到本镜的后续动作、揭示与结果，不在本镜提前演出"
+            )
             shot_blocks.append(
                 f"### {shot_id}\n\n"
                 f"- 场景：{shot.get('scene_id')}\n"
+                f"- 故事位置：{chapter_id} / {shot.get('scene_id')}\n"
+                f"- 镜头目标：保持获批主动作与连续状态\n"
+                f"- 实体：{_human(shot.get('entity_ids', []))}\n"
                 f"- 主动作：{shot.get('action_predicate')}\n"
+                f"- 动作时间线：起始状态 → {shot.get('action_predicate')} → 明确收束\n"
                 f"- 静态构图：{_human(shot.get('static_composition', []))}\n"
                 f"- 摄影机：{_human(shot.get('camera'))}\n"
-                f"- 实体：{_human(shot.get('entity_ids', []))}\n"
+                f"- 镜头时长：{_human(source_task.get('estimated_seconds') or '按获批节奏确定')}\n"
+                f"- 声音与对白：{sound}\n"
+                f"- 进入状态：{start_state}\n"
+                f"- 离开状态：{end_state}\n"
+                f"- 相邻镜头交接：{end_state}\n"
+                f"- 负面约束：{_human(shot.get('negative_constraints', []) + source_task.get('negative_constraints', []))}\n"
+                f"- 风险与降级方案：{_human(source_task.get('fallback') or '保持主动作、实体与首尾状态')}\n"
+                f"- 即梦参考素材职责：{reference_text}\n"
+                f"- 即梦生成模式建议：{mode_candidate}；迁移结果只准备语料，不调用模型\n"
+                f"- 片段衔接类型：{continuity_type}\n"
+                f"- 前镜衔接依据：{predecessor_basis}\n"
+                f"- 即梦提交提示词：{generation_prompt}\n"
+                f"- 下一镜交接锚点：{next_anchor}\n"
+                f"- 已完成动作与后续保留：{scope_guard}\n"
             )
+            sound_blocks.append(f"- {shot_id}：{sound}")
             shot_records.append(
                 {
                     "id": shot_id,
@@ -1233,102 +1300,38 @@ def _build_video_package(
                     "claim_id": shot.get("claim_id"),
                 }
             )
-        node_blocks = [
-            f"### {node['node_id']}\n\n- 镜头：{_human(node.get('shot_ids', []))}\n"
-            f"- 场景：{node.get('scene_id')}\n- 目标：保持获批主动作与连续状态\n"
-            for node in chapter_nodes
-        ]
+            completed_action_predicates.append(str(shot.get("action_predicate")))
+            previous_migrated_shot_id = shot_id
+            previous_migrated_scene_id = scene_id
         storyboard = _write_markdown(
             staging / f"06-video-package/chapters/{chapter_id}/chapter-storyboard.md",
             f"# {chapter_id} 迁移章节分镜\n\n"
             f"## 剧本上下文\n\n{screenplay_by_chapter[chapter_id]['path']}；本章场景、动作与对白均按获批剧本展开。\n\n"
             f"## 适用实体与全局风格\n\n{all_entity_text}\n全局风格：{visual_style}\n\n"
             "## 镜头顺序\n\n" + ("\n".join(shot_blocks) or "本章无独立镜头。\n") + "\n"
-            "## 节点分组\n\n" + ("\n".join(node_blocks) or "本章无独立节点。\n") + "\n"
+            "## 声音与对白\n\n" + ("\n".join(sound_blocks) or "本章无旁白或对白。\n") + "\n\n"
             f"## 连续性\n\n进入：{entry}\n\n离开：{exit_state}\n",
         )
         public_paths.append(storyboard)
 
-        for node in chapter_nodes:
-            node_id = node["node_id"]
-            owned_shots = [shot_by_id[shot_id] for shot_id in node.get("shot_ids", [])]
-            if not owned_shots:
-                raise ValueError(f"cannot losslessly aggregate node without shots {node_id}")
-            first_shot = owned_shots[0]
-            node_runtime = {
-                **node,
-                "start_state": entry,
-                "end_state": exit_state,
-            }
-            compiled = compile_video_node(
-                node_runtime,
-                first_shot,
-                {"scene_id": node.get("scene_id")},
-                compiler_entities,
-                project,
-            )
-            compiled_path = internal / f"compiled-tasks/{node_id}.json"
-            _write_json(compiled_path, compiled)
-            relevant_entities = [
-                entity_snapshots[entity_id]
-                for entity_id in first_shot.get("entity_ids", [])
-            ]
-            dialogue_ids = node.get("dialogue_block_ids", [])
-            relevant_dialogues = {
-                dialogue_id: {"text": screenplay_blocks[dialogue_id].get("文本", "")}
-                for dialogue_id in dialogue_ids
-                if dialogue_id in screenplay_blocks
-            }
-            render_node = {
-                **node_runtime,
-                "goal": screenplay_blocks.get(str(node.get("scene_id")), {}).get("目标", "保持获批场景目标"),
-                "story_position": f"{chapter_id} / {node.get('scene_id')}",
-                "static_first_frame": compiled["static_first_frame"],
-                "camera": compiled["camera"],
-                "handoff": exit_state,
-                "negative_prompt": compiled["negative_prompt"],
-            }
-            node_path = _write_markdown(
-                staging / f"06-video-package/nodes/{node_id}/video-node-task.md",
-                render_video_node_task(
-                    render_node,
-                    owned_shots,
-                    relevant_dialogues,
-                    relevant_entities,
-                    {"visual_style": visual_style},
-                ),
-            )
-            public_paths.append(node_path)
-            node_records.append(
-                {
-                    "id": node_id,
-                    "path": node_path.relative_to(staging).as_posix(),
-                    "sha256": sha256_file(node_path),
-                    "shot_ids": node.get("shot_ids", []),
-                    "compiled_path": compiled_path.relative_to(staging).as_posix(),
-                    "compiled_sha256": sha256_file(compiled_path),
-                }
-            )
         chapter_records.append(
             {
                 "chapter_id": chapter_id,
                 "storyboard_path": storyboard.relative_to(staging).as_posix(),
                 "storyboard_sha256": sha256_file(storyboard),
                 "shot_ids": [item["shot_id"] for item in chapter_shots],
-                "node_ids": [item["node_id"] for item in chapter_nodes],
             }
         )
 
     review = _write_markdown(
         staging / "reviews/video-package-review.md",
-        "# 迁移视频任务包审核\n\n请审核章节分镜、独立节点、实体快照、连续性、声音与降级策略。\n",
+        "# 迁移镜头分镜包审核\n\n请审核章节分镜、SHOT 镜头、实体快照、连续性、声音与降级策略。\n",
     )
     public_paths.append(review)
     index = {
         "chapter_ids": screenplay_index["chapter_ids"],
         "chapters": chapter_records,
         "shots": shot_records,
-        "nodes": node_records,
         "review": {"path": review.relative_to(staging).as_posix(), "sha256": sha256_file(review)},
     }
     _write_json(internal / "indices/step-06.json", index)

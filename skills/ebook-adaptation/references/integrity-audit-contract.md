@@ -15,7 +15,7 @@
 - Step 3：每个 `CH-*` 章节底稿；
 - Step 4：每个 `CH-*` 章节剧本；
 - Step 5：每个候选或稳定 `entity_ref` 的最小视觉卡及参考图；
-- Step 6：每个 `CH-*` 章节分镜及其全部节点；
+- Step 6：每个 `CH-*` 章节分镜及其全部 `SHOT-*` 镜头；
 - 每个 Step 另有且仅有一个 `AGGREGATE` 审计。
 
 预期 scope 必须从当前 Step 权威索引推导，不得由作者或审计文件自行声明。迁移生成的 `*-MIG-v1` 历史包可在未修订时保留兼容豁免；一旦修订任一受影响 Step，必须补齐该 Step 及全部失效下游的独立审计。
@@ -60,11 +60,11 @@
 
 相邻章节文件只用于核对进入/离开状态、伏笔、持有物、人物知识等连续性，不赋予当前 shard 改写邻章、补写未来事实或扩大候选输出范围的权限。首章和末章只绑定实际存在的相邻项，不构造虚拟章节。聚合审计绑定当前 Step 索引与全部 shard 审计文件，并以包清单当前 Step 输出作为候选全集。任何必需输入、候选、Step 索引或审计正文改变，旧审计立即失效。
 
-Step 1、4、5、6 还必须在本 Step 审计目录写 `settings-input.json`。它是从 `project-config.json` 确定性编译的最小设置投影：Step 1 仅含原文选择/范围/模式，Step 4 仅含语言/旁白/对白策略，Step 5 同时含语言/旁白/对白策略和视觉媒介/画风/写实程度/全局视觉风格，Step 6 仅含平台/画幅/分辨率/视觉风格/生成方式/节点时长。validator 重新编译并精确比较投影；相关字段变化使旧审计失效，无关配置字段不得使审计失效。每个对应 shard 必须把该投影的路径和哈希登记为输入。
+Step 1、4、5、6 还必须在本 Step 审计目录写 `settings-input.json`。它是从 `project-config.json` 确定性编译的最小设置投影：Step 1 仅含原文选择/范围/模式，Step 4 仅含语言/旁白/对白策略，Step 5 同时含语言/旁白/对白策略和视觉媒介/画风/写实程度/全局视觉风格，Step 6 仅含平台/画幅/分辨率/视觉风格/生成方式/镜头时长偏好。validator 重新编译并精确比较投影；相关字段变化使旧审计失效，无关配置字段不得使审计失效。每个对应 shard 必须把该投影的路径和哈希登记为输入。
 
 ## 4. 五项必审内容
 
-1. `reverse_trace`：候选中的事实、原子、节拍、场景、对白、动作、实体、镜头和节点逐项反查到正式上游或原文。Step 1 必须以权威 `step-01.json` 的 `start_ordinal:end_ordinal` 直接切片，并验证 `parse_sections(chapter-source.md)["完整章节文本"] == source-cache[start:end]`；禁止用 `cache.find(chapter_text)`、全文搜索或第一次匹配位置推断实际区间，因为重复文本可能命中其他章节；
+1. `reverse_trace`：候选中的事实、原子、节拍、场景、对白、动作、实体和镜头逐项反查到正式上游或原文。Step 1 必须以权威 `step-01.json` 的 `start_ordinal:end_ordinal` 直接切片，并验证 `parse_sections(chapter-source.md)["完整章节文本"] == source-cache[start:end]`；禁止用 `cache.find(chapter_text)`、全文搜索或第一次匹配位置推断实际区间，因为重复文本可能命中其他章节；
 2. `omission_audit`：从原文与正式上游正向扫描遗漏、弱化、歪曲和安全省略；
 3. `source_question_regression`：验证适用于当前 Step 的原文问题仍可从候选中回答；Step 1 没有上游问题集时核对可逆提取，Step 5 核对实体来源与出现关系；
 4. `state_matrix`：核对进入/离开状态、人物知识、关系、情绪、位置、道具、服装、身体状态、承诺与伏笔；无适用状态时明确核对为空，不得跳过；

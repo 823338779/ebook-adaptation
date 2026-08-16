@@ -1,4 +1,4 @@
-"""校验 Step 6 语义镜头、视频节点和逐节点任务包。"""
+"""校验 Step 6 章节分镜和最终 SHOT 镜头包。"""
 
 from __future__ import annotations
 
@@ -13,24 +13,24 @@ from validation import ValidationReport, load_json, load_jsonl, sha256_file
 from v4_layout import internal_root, machine_file_violations
 
 
-V4_INDEX_KEYS = {"chapter_ids", "chapters", "shots", "nodes", "review"}
+V4_INDEX_KEYS = {"chapter_ids", "chapters", "shots", "review"}
 V4_CHAPTER_KEYS = {
     "chapter_id",
     "storyboard_path",
     "storyboard_sha256",
     "shot_ids",
-    "node_ids",
 }
 V4_SHOT_KEYS = {"id", "markdown_anchor", "scene_id", "claim_id"}
-V4_NODE_KEYS = {
-    "id",
-    "path",
-    "sha256",
-    "shot_ids",
-    "compiled_path",
-    "compiled_sha256",
-}
 V4_REVIEW_KEYS = {"path", "sha256"}
+V4_REQUIRED_SHOT_FIELDS = {
+    "场景", "故事位置", "镜头目标", "实体", "静态构图", "主动作", "动作时间线",
+    "摄影机", "镜头时长", "声音与对白", "进入状态", "离开状态", "相邻镜头交接",
+    "负面约束", "风险与降级方案", "即梦参考素材职责", "即梦生成模式建议",
+    "片段衔接类型", "前镜衔接依据", "即梦提交提示词", "下一镜交接锚点",
+    "已完成动作与后续保留",
+}
+V4_DREAMINA_MODES = {"T2V", "I2V", "R2V", "FLF2V", "edit", "extend"}
+V4_CONTINUITY_TYPES = {"首镜建立", "同场景连续", "有动机剪切", "已知状态桥接"}
 
 
 def _json(path: Path, report: ValidationReport) -> object:
@@ -178,6 +178,10 @@ def _validate_v4(root: Path) -> ValidationReport:
     manifest = _json(internal / "package-manifest.json", report)
     if machine_file_violations(root):
         report.errors.append("machine file outside internal root")
+    node_root = root / "06-video-package/nodes"
+    compiled_root = internal / "compiled-tasks"
+    if node_root.exists() or (compiled_root.exists() and any(compiled_root.rglob("*"))):
+        report.errors.append("shot-only video package must not contain node artifacts")
     if (
         not _v4_exact_keys(index, V4_INDEX_KEYS, report, "root")
         or not isinstance(screenplay_index, dict)
@@ -230,17 +234,14 @@ def _validate_v4(root: Path) -> ValidationReport:
 
     chapters = index.get("chapters")
     shot_records = index.get("shots")
-    node_records = index.get("nodes")
-    if not isinstance(chapters, list) or not isinstance(shot_records, list) or not isinstance(node_records, list):
+    if not isinstance(chapters, list) or not isinstance(shot_records, list):
         report.errors.append("invalid video package ownership indexes")
         return report
     shot_by_id: dict[str, dict] = {}
-    node_by_id: dict[str, dict] = {}
     public_outputs: dict[str, str] = {}
     storyboard_blocks: dict[str, dict[str, str]] = {}
     storyboard_sections_by_chapter: dict[str, dict[str, str]] = {}
     ordered_shot_ids: list[str] = []
-    ordered_node_ids: list[str] = []
     for position, chapter in enumerate(chapters):
         if not _v4_exact_keys(chapter, V4_CHAPTER_KEYS, report, "chapter"):
             continue
@@ -263,7 +264,6 @@ def _validate_v4(root: Path) -> ValidationReport:
         storyboard_blocks.update(blocks)
         storyboard_sections_by_chapter[chapter_id] = parse_sections(text)
         ordered_shot_ids.extend(chapter.get("shot_ids", []))
-        ordered_node_ids.extend(chapter.get("node_ids", []))
         entity_section = parse_sections(text).get("适用实体与全局风格", "")
         for entity_id, entity in entities.items():
             if chapter_id == "CH-0001" and (
@@ -275,6 +275,9 @@ def _validate_v4(root: Path) -> ValidationReport:
         if project["visual_style"] not in entity_section:
             report.errors.append("storyboard global visual style drift")
 
+    previous_exit: str | None = None
+    previous_shot_id: str | None = None
+    previous_scene_id: str | None = None
     for shot in shot_records:
         if not _v4_exact_keys(shot, V4_SHOT_KEYS, report, "shot"):
             continue
@@ -287,6 +290,9 @@ def _validate_v4(root: Path) -> ValidationReport:
             report.errors.append("indexed shot missing from Markdown")
             continue
         fields = storyboard_blocks[shot_id]
+        missing_fields = sorted(field for field in V4_REQUIRED_SHOT_FIELDS if not fields.get(field, "").strip())
+        if missing_fields:
+            report.errors.append(f"shot realization fields missing {shot_id}: {', '.join(missing_fields)}")
         claim = screenplay_blocks.get(shot.get("claim_id"), {})
         if fields.get("场景") != shot.get("scene_id") or fields.get("主动作") != claim.get("主动作"):
             report.errors.append(f"shot changes screenplay claim {shot_id}")
@@ -294,113 +300,47 @@ def _validate_v4(root: Path) -> ValidationReport:
             report.errors.append(f"shot realization fields missing {shot_id}")
         if any(entity_id not in entities for entity_id in _split_ids(fields.get("实体", ""))):
             report.errors.append(f"shot uses unknown entity {shot_id}")
+        start_state = fields.get("进入状态", "").strip()
+        end_state = fields.get("离开状态", "").strip()
+        if previous_exit is not None and start_state != previous_exit:
+            report.errors.append(f"adjacent shot state mismatch {shot_id}")
+        continuity_type = fields.get("片段衔接类型", "").strip()
+        predecessor_basis = fields.get("前镜衔接依据", "").strip()
+        if continuity_type not in V4_CONTINUITY_TYPES:
+            report.errors.append(f"invalid Dreamina continuity type {shot_id}")
+        if previous_shot_id is None:
+            if continuity_type != "首镜建立" or "首镜" not in predecessor_basis:
+                report.errors.append(f"first shot continuity corpus invalid {shot_id}")
+        else:
+            if previous_shot_id not in predecessor_basis:
+                report.errors.append(f"Dreamina predecessor missing {shot_id}")
+            same_scene = previous_scene_id == shot.get("scene_id")
+            if same_scene:
+                if continuity_type not in {"同场景连续", "已知状态桥接"}:
+                    report.errors.append(f"same-scene continuity type invalid {shot_id}")
+                if "实际尾态" not in predecessor_basis:
+                    report.errors.append(f"same-scene prompt lacks observed-tail handoff {shot_id}")
+            elif continuity_type != "有动机剪切":
+                report.errors.append(f"scene boundary requires motivated cut {shot_id}")
+        mode = fields.get("即梦生成模式建议", "")
+        if not any(token in mode for token in V4_DREAMINA_MODES):
+            report.errors.append(f"Dreamina generation mode missing {shot_id}")
+        prompt = fields.get("即梦提交提示词", "")
+        if fields.get("主动作", "") not in prompt:
+            report.errors.append(f"Dreamina prompt omits main action {shot_id}")
+        if end_state not in fields.get("下一镜交接锚点", ""):
+            report.errors.append(f"Dreamina next-shot anchor omits end state {shot_id}")
+        scope_guard = fields.get("已完成动作与后续保留", "")
+        if "已完成" not in scope_guard or "后续保留" not in scope_guard:
+            report.errors.append(f"Dreamina clip scope guard incomplete {shot_id}")
+        if fields.get("相邻镜头交接", "").strip() != end_state:
+            report.errors.append(f"shot handoff does not match end state {shot_id}")
+        previous_exit = end_state
+        previous_shot_id = shot_id
+        previous_scene_id = shot.get("scene_id")
     if list(shot_by_id) != ordered_shot_ids:
         report.errors.append("shot coverage/order mismatch")
 
-    previous_exit: str | None = None
-    for node in node_records:
-        if not _v4_exact_keys(node, V4_NODE_KEYS, report, "node"):
-            continue
-        node_id = node.get("id")
-        if not isinstance(node_id, str) or node_id in node_by_id:
-            report.errors.append(f"duplicate or invalid node id {node_id}")
-            continue
-        node_by_id[node_id] = node
-        shot_ids = node.get("shot_ids")
-        if not isinstance(shot_ids, list) or not shot_ids or any(shot_id not in shot_by_id for shot_id in shot_ids):
-            report.errors.append(f"node requires indexed shots {node_id}")
-            continue
-        expected_path = f"06-video-package/nodes/{node_id}/video-node-task.md"
-        node_path = root / expected_path
-        if node.get("path") != expected_path or not node_path.is_file():
-            report.errors.append(f"missing node task {node_id}")
-            continue
-        digest = sha256_file(node_path)
-        public_outputs[expected_path] = digest
-        if node.get("sha256") != digest:
-            report.errors.append(f"video node task hash mismatch {node_id}")
-        report.extend(validate_self_contained_document(node_path, "video_node_task"))
-        sections = parse_sections(node_path.read_text(encoding="utf-8"))
-        entity_text = sections.get("角色地点与道具", "")
-        relevant_entity_ids: list[str] = []
-        for shot_id in shot_ids:
-            relevant_entity_ids.extend(_split_ids(storyboard_blocks[shot_id].get("实体", "")))
-        for entity_id in dict.fromkeys(relevant_entity_ids):
-            entity = entities.get(entity_id)
-            if not entity or (
-                entity_id not in entity_text
-                or str(entity["name"]) not in entity_text
-                or str(entity["description"]) not in entity_text
-            ):
-                report.errors.append("node global entity snapshot drift")
-        if sections.get("全局画面约束", "").strip() != project["visual_style"]:
-            report.errors.append("node global visual style drift")
-        for shot_id in shot_ids:
-            expected_action = storyboard_blocks[shot_id].get("主动作", "")
-            if f"{shot_id}：{expected_action}" not in sections.get("动作", ""):
-                report.errors.append(f"node action drift {node_id}")
-        scene_id = shot_by_id[shot_ids[0]].get("scene_id")
-        dialogue_ids = [
-            dialogue_id for dialogue_id, fields in screenplay_blocks.items()
-            if dialogue_id.startswith("DIALOGUE-") and fields.get("所属场景") == scene_id
-        ]
-        for dialogue_id in dialogue_ids:
-            if (
-                dialogue_id not in sections.get("声音与对白", "")
-                or screenplay_blocks[dialogue_id].get("文本", "") not in sections.get("声音与对白", "")
-            ):
-                report.errors.append(f"node dialogue drift {node_id}")
-        screenplay_record = next(
-            (record for record in screenplay_chapters.values() if any(
-                scene.get("id") == scene_id for scene in record.get("scenes", []) if isinstance(scene, dict)
-            )),
-            None,
-        )
-        screenplay_sections = {}
-        if isinstance(screenplay_record, dict):
-            screenplay_path = root / str(screenplay_record.get("path", ""))
-            if screenplay_path.is_file():
-                screenplay_sections = parse_sections(screenplay_path.read_text(encoding="utf-8"))
-        start_state = sections.get("进入状态", "").strip()
-        end_state = sections.get("离开状态", "").strip()
-        if start_state != screenplay_sections.get("进入状态", "").strip() or end_state != screenplay_sections.get("离开状态", "").strip():
-            report.errors.append(f"node screenplay state drift {node_id}")
-        if previous_exit is not None and previous_exit != start_state:
-            report.errors.append(f"adjacent node state mismatch {node_id}")
-        previous_exit = end_state
-
-        expected_compiled_path = f"00-control/internal/compiled-tasks/{node_id}.json"
-        compiled_path = root / expected_compiled_path
-        if node.get("compiled_path") != expected_compiled_path or not compiled_path.is_file():
-            report.errors.append(f"compiled task must be internal {node_id}")
-            continue
-        if node.get("compiled_sha256") != sha256_file(compiled_path):
-            report.errors.append(f"compiled task hash mismatch {node_id}")
-        compiled = load_json(compiled_path, report)
-        first_shot_fields = storyboard_blocks[shot_ids[0]]
-        if isinstance(compiled, dict):
-            if compiled.get("dynamic_motion") != first_shot_fields.get("主动作"):
-                report.errors.append(f"compiled node action mismatch {node_id}")
-            if compiled.get("camera") != first_shot_fields.get("摄影机"):
-                report.errors.append(f"compiled node camera mismatch {node_id}")
-            if compiled.get("continuity") != {"start_state": start_state, "end_state": end_state}:
-                report.errors.append(f"compiled node continuity mismatch {node_id}")
-            if compiled.get("platform") != {
-                "name": project["platform"],
-                "aspect_ratio": project["aspect_ratio"],
-                "resolution": project["resolution"],
-                "generation_method": project["generation_method"],
-            }:
-                report.errors.append(f"compiled node platform mismatch {node_id}")
-            if sections.get("首帧", "").strip() != compiled.get("static_first_frame"):
-                report.errors.append(f"compiled node first frame mismatch {node_id}")
-            if sections.get("负面约束", "").strip() != compiled.get("negative_prompt"):
-                report.errors.append(f"compiled node negative constraints mismatch {node_id}")
-    if list(node_by_id) != ordered_node_ids:
-        report.errors.append("node shot coverage/order mismatch")
-    flattened = [shot_id for node in node_records if isinstance(node, dict) for shot_id in node.get("shot_ids", [])]
-    if flattened != ordered_shot_ids or len(flattened) != len(set(flattened)):
-        report.errors.append("node shot coverage/order mismatch")
 
     review = index.get("review")
     if not _v4_exact_keys(review, V4_REVIEW_KEYS, report, "review"):

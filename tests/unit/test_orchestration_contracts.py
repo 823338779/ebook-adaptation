@@ -44,6 +44,16 @@ class OrchestrationContractTests(unittest.TestCase):
         self.assertIn("v2/v3 只读", text)
         self.assertIn("v3 → v4", text)
 
+    def test_workflow_hands_off_to_dreamina_without_generating_media(self):
+        controller = (SKILLS / "ebook-adaptation" / "SKILL.md").read_text(encoding="utf-8")
+        worker = (
+            SKILLS / "ebook-adaptation-build-video-package" / "SKILL.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("不得登录即梦、调用 `dreamina`", controller)
+        self.assertIn("不调用即梦或生成视频", worker)
+        self.assertIn("后续提交和生成不属于本 Skill", worker)
+        self.assertNotIn("ebook-adaptation-generate-dreamina-video", controller)
+
     def test_controller_requires_sharded_subagents_and_source_rereads(self):
         controller = (SKILLS / "ebook-adaptation" / "SKILL.md").read_text(encoding="utf-8")
         protocol = (
@@ -64,6 +74,23 @@ class OrchestrationContractTests(unittest.TestCase):
             text = (SKILLS / worker / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("chapter-source.md", text, worker)
             self.assertIn("回查", text, worker)
+
+    def test_dreamina_prompt_corpus_requires_planned_and_observed_continuity_separation(self):
+        contract = (
+            SKILLS
+            / "ebook-adaptation-build-video-package"
+            / "references"
+            / "dreamina-prompt-corpus-contract.md"
+        ).read_text(encoding="utf-8")
+        for phrase in (
+            "前镜衔接依据",
+            "下一镜交接锚点",
+            "已完成动作与后续保留",
+            "真实尾态与计划不一致时，以真实尾态为准",
+            "跨场景默认使用 `有动机剪切`",
+            "不登录平台、不调用 CLI",
+        ):
+            self.assertIn(phrase, contract)
 
     def test_anti_compression_contract_has_hard_semantic_gates(self):
         text = (
@@ -91,11 +118,11 @@ class OrchestrationContractTests(unittest.TestCase):
             "03-foundation/chapters/CH-*/chapter-foundation.md",
             "04-screenplay/chapters/CH-*/chapter-screenplay.md",
             "05-entity-bible/entity-bible.md",
-            "06-video-package/nodes/NODE-*/video-node-task.md",
+            "06-video-package/chapters/CH-*/chapter-storyboard.md",
         ):
             self.assertIn(path, public_part)
         self.assertIn("workflow-state.json", internal_part)
-        self.assertIn("compiled-tasks/", internal_part)
+        self.assertNotIn("compiled-tasks/", internal_part)
 
     def test_worker_contracts_name_only_their_v4_primary_markdown(self):
         expected = {
@@ -104,7 +131,7 @@ class OrchestrationContractTests(unittest.TestCase):
             "ebook-adaptation-design-story": "chapter-foundation.md",
             "ebook-adaptation-write-screenplay": "chapter-screenplay.md",
             "ebook-adaptation-build-entity-bible": "entity-bible.md",
-            "ebook-adaptation-build-video-package": "video-node-task.md",
+            "ebook-adaptation-build-video-package": "chapter-storyboard.md",
         }
         for worker, primary in expected.items():
             text = (SKILLS / worker / "SKILL.md").read_text(encoding="utf-8")

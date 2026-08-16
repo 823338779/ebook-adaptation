@@ -56,13 +56,7 @@ def main() -> None:
                 root,
                 chapter["storyboard_path"],
                 "chapter_storyboard",
-                chapter["shot_ids"] + chapter["node_ids"],
-            )
-        for node in video["nodes"]:
-            require_document(root, node["path"], "video_node_task")
-            require(
-                node["id"] in (root / node["path"]).read_text(encoding="utf-8"),
-                f"{node['id']} is absent from its standalone task",
+                chapter["shot_ids"],
             )
 
     print("layout v4 Markdown self-containment: PASS")

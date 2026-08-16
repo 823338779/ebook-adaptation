@@ -19,14 +19,21 @@ def main() -> None:
             resolved = path.resolve()
             if internal == resolved or internal in resolved.parents:
                 continue
-            require(
-                path.suffix.lower() in {".md", ".txt"},
-                f"non-readable public artifact: {path.relative_to(root).as_posix()}",
+            relative = path.relative_to(root).as_posix()
+            suffix = path.suffix.lower()
+            allowed_reference_image = (
+                relative.startswith("05-entity-bible/reference-images/")
+                and suffix == ".png"
             )
-            if path.suffix.lower() == ".md":
+            require(
+                suffix in {".md", ".txt"}
+                or allowed_reference_image,
+                f"unexpected public artifact: {relative}",
+            )
+            if suffix == ".md":
                 require(
                     not MACHINE_REFERENCE_PATTERN.search(path.read_text(encoding="utf-8")),
-                    f"public meaning delegates to a machine file: {path.relative_to(root).as_posix()}",
+                    f"public meaning delegates to a machine file: {relative}",
                 )
 
     print("layout v4 internal convergence: PASS")

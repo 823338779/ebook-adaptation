@@ -78,11 +78,6 @@ def _record(path: object, digest: object) -> dict[str, str] | None:
 
 def _chapter_outputs(step: int, index: dict) -> dict[str, list[dict[str, str]]]:
     outputs: dict[str, list[dict[str, str]]] = {}
-    nodes = {
-        row.get("id"): row
-        for row in index.get("nodes", [])
-        if isinstance(row, dict) and isinstance(row.get("id"), str)
-    }
     for chapter in index.get("chapters", []):
         if not isinstance(chapter, dict) or not isinstance(chapter.get("chapter_id"), str):
             continue
@@ -96,12 +91,6 @@ def _chapter_outputs(step: int, index: dict) -> dict[str, list[dict[str, str]]]:
             item = _record(chapter.get("storyboard_path"), chapter.get("storyboard_sha256"))
             if item:
                 records.append(item)
-            for node_id in chapter.get("node_ids", []):
-                node = nodes.get(node_id)
-                if isinstance(node, dict):
-                    item = _record(node.get("path"), node.get("sha256"))
-                    if item:
-                        records.append(item)
         outputs[chapter_id] = records
     return outputs
 

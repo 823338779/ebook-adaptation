@@ -217,7 +217,7 @@ class IntegrityAuditV4Tests(unittest.TestCase):
             index = {
                 "chapter_ids": ["CH-0001", "CH-0002"],
                 "chapters": [
-                    {"chapter_id": chapter_id, "storyboard_path": f"06-video-package/chapters/{chapter_id}/chapter-storyboard.md", "storyboard_sha256": "3" * 64, "nodes": []}
+                    {"chapter_id": chapter_id, "storyboard_path": f"06-video-package/chapters/{chapter_id}/chapter-storyboard.md", "storyboard_sha256": "3" * 64, "shot_ids": []}
                     for chapter_id in ("CH-0001", "CH-0002")
                 ],
             }

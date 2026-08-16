@@ -107,7 +107,6 @@ def _audit_scope_outputs(step: int, index: dict) -> dict[str, list[dict[str, str
             records.append({"path": image["path"], "sha256": image["sha256"]})
         return scopes
 
-    nodes = {row["id"]: row for row in index.get("nodes", [])}
     scopes = {}
     for chapter in index["chapters"]:
         if step == 6:
@@ -117,10 +116,6 @@ def _audit_scope_outputs(step: int, index: dict) -> dict[str, list[dict[str, str
                     "sha256": chapter["storyboard_sha256"],
                 }
             ]
-            records.extend(
-                {"path": nodes[node_id]["path"], "sha256": nodes[node_id]["sha256"]}
-                for node_id in chapter["node_ids"]
-            )
         else:
             records = [{"path": chapter["path"], "sha256": chapter["sha256"]}]
         scopes[chapter["chapter_id"]] = records
@@ -1096,8 +1091,6 @@ def build_v4_step_six_fixture(
     root: Path,
     screenplay_decision_id: str = "DEC-SCREENPLAY",
 ) -> None:
-    from compile_video_node import compile_video_node, render_video_node_task
-
     build_v4_step_five_fixture(
         root,
         approved=True,
@@ -1133,31 +1126,11 @@ def build_v4_step_six_fixture(
         "entity_ids": entity_ids,
         "negative_constraints": ["不新增人物或道具"],
     }
-    node_for_compile = {
-        "node_id": "NODE-000001",
-        "dialogue_block_ids": ["DIALOGUE-0001"],
-        "narration": None,
-        "music": "低沉悬疑氛围",
-        "sfx": ["雨声", "纸张摩擦声"],
-        "start_state": entry_state,
-        "end_state": exit_state,
-        "negative_constraints": ["不改变实体外观"],
-        "fallback": "保持主动作、实体与首尾状态，降低雨滴细节",
-    }
-    compiler_entities = {
-        entity_id: {"description": description, "negative_constraints": []}
-        for entity_id, (_name, description) in descriptions.items()
-    }
-    project = {
-        "platform": "抖音",
-        "aspect_ratio": "9:16",
-        "resolution": "1080x1920",
-        "generation_method": "Seedance 2.0",
-        "negative_constraints": ["不得新增动作、对白或道具"],
-    }
-    compiled = compile_video_node(node_for_compile, shot, {"scene_id": "SCENE-0001"}, compiler_entities, project)
-    compiled_path = internal / "compiled-tasks/NODE-000001.json"
-    write_json(compiled_path, compiled)
+    shot_sound = (
+        "DIALOGUE-0001；SPEAKER-001 / VOICE-SPEAKER-001 / "
+        "fixture-voice-speaker-001 / 温和清晰的成年声音 / 0.96；"
+        "CUE-0001 0.8–3.8 秒：主角在雨夜抵达车站；雨声、纸张摩擦声"
+    )
 
     storyboard = write_markdown(
         root / "06-video-package/chapters/CH-0001/chapter-storyboard.md",
@@ -1171,44 +1144,35 @@ def build_v4_step_six_fixture(
         "## 镜头顺序\n\n"
         "### SHOT-000001\n\n"
         "- 场景：SCENE-0001\n"
+        "- 故事位置：CH-0001 / SCENE-0001 / BEAT-0001\n"
+        "- 镜头目标：主角取得推动调查的关键线索\n"
+        "- 实体：CHAR-001、LOC-001、PROP-001\n"
         "- 主动作：主角拾起无署名信\n"
+        "- 动作时间线：0–2 秒观察信封；2–6 秒俯身拾起；6–8 秒确认无署名并收束\n"
         "- 静态构图：主角站在雨夜月台，信封位于脚边\n"
         "- 摄影机：固定中景，保持单人构图\n"
-        "- 实体：CHAR-001、LOC-001、PROP-001\n\n"
-        "## 节点分组\n\n"
-        "### NODE-000001\n\n"
-        "- 镜头：SHOT-000001\n"
-        "- 场景：SCENE-0001\n"
-        "- 目标：主角取得推动调查的关键线索\n\n"
+        "- 镜头时长：8 秒\n"
+        f"- 声音与对白：{shot_sound}\n"
+        f"- 进入状态：{entry_state}\n"
+        f"- 离开状态：{exit_state}\n"
+        f"- 相邻镜头交接：{exit_state}\n"
+        "- 负面约束：不新增人物或道具；不改变实体外观\n"
+        "- 风险与降级方案：保持主动作、实体与首尾状态，降低雨滴细节\n"
+        "- 即梦参考素材职责：CHAR-001/character_sheet.png 锁定角色身份；LOC-001/master_ultrawide.png 锁定地点；PROP-001/turnaround.png 锁定持久道具\n"
+        "- 即梦生成模式建议：R2V；角色、地点和道具参考分别锁定各自身份，不迁移构图或动作\n"
+        f"- 片段衔接类型：首镜建立\n"
+        f"- 前镜衔接依据：首镜；planned；从权威实体参考和进入状态“{entry_state}”建立画面，无前镜实际尾态\n"
+        f"- 即梦提交提示词：R2V。角色参考只控制主角身份，地点参考只控制旧车站，道具参考只控制无署名信。开始于{entry_state}雨夜月台固定中景，主角发现脚边信封，0–2 秒停步观察，2–6 秒俯身，主角拾起无署名信，6–8 秒确认信封没有署名并警觉收束；暖黄顶灯方向稳定，雨声和纸张摩擦声连续。保持人物、风衣、车站布局和信封外观，不新增人物或道具；停止于{exit_state}\n"
+        f"- 下一镜交接锚点：{exit_state}；主角位于画面中央并持信，身体停止下探，固定机位结束，暖黄顶灯与雨声保持\n"
+        "- 已完成动作与后续保留：已完成=主角拾起无署名信；后续保留=信件内容和写信人身份，不在本镜提前揭示\n\n"
+        "## 声音与对白\n\n"
+        f"- SHOT-000001：{shot_sound}\n\n"
         "## 连续性\n\n"
         f"进入：{entry_state}\n\n离开：{exit_state}\n",
     )
-    entity_snapshots = [
-        {"entity_id": entity_id, "name": name, "description": description}
-        for entity_id, (name, description) in descriptions.items()
-    ]
-    render_node = {
-        **node_for_compile,
-        "goal": "主角取得推动调查的关键线索",
-        "story_position": "CH-0001 / SCENE-0001 / BEAT-0001",
-        "static_first_frame": compiled["static_first_frame"],
-        "camera": shot["camera"],
-        "handoff": "无署名信由主角持有，下一节点从调查信件来源开始",
-        "negative_prompt": compiled["negative_prompt"],
-    }
-    node_path = write_markdown(
-        root / "06-video-package/nodes/NODE-000001/video-node-task.md",
-        render_video_node_task(
-            render_node,
-            [shot],
-            {"DIALOGUE-0001": {"text": "主角在雨夜抵达车站"}},
-            entity_snapshots,
-            {"visual_style": config["visual_brief"]["visual_style"]},
-        ),
-    )
     review = write_markdown(
         root / "reviews/video-package-review.md",
-        "# 视频任务包审核\n\n请审核 CH-0001 分镜与 NODE-000001 独立任务。\n",
+        "# 镜头分镜包审核\n\n请审核 CH-0001 章节分镜及其 SHOT 镜头。\n",
     )
     index = {
         "chapter_ids": ["CH-0001"],
@@ -1218,7 +1182,6 @@ def build_v4_step_six_fixture(
                 "storyboard_path": storyboard.relative_to(root).as_posix(),
                 "storyboard_sha256": sha256_file(storyboard),
                 "shot_ids": ["SHOT-000001"],
-                "node_ids": ["NODE-000001"],
             }
         ],
         "shots": [
@@ -1227,16 +1190,6 @@ def build_v4_step_six_fixture(
                 "markdown_anchor": "SHOT-000001",
                 "scene_id": "SCENE-0001",
                 "claim_id": "CLAIM-0001",
-            }
-        ],
-        "nodes": [
-            {
-                "id": "NODE-000001",
-                "path": node_path.relative_to(root).as_posix(),
-                "sha256": sha256_file(node_path),
-                "shot_ids": ["SHOT-000001"],
-                "compiled_path": compiled_path.relative_to(root).as_posix(),
-                "compiled_sha256": sha256_file(compiled_path),
             }
         ],
         "review": {"path": review.relative_to(root).as_posix(), "sha256": sha256_file(review)},
@@ -1259,7 +1212,6 @@ def build_v4_step_six_fixture(
     manifest = read_json(manifest_path)
     manifest["step_outputs"]["step_06"] = [
         {"step": 6, "path": storyboard.relative_to(root).as_posix(), "sha256": sha256_file(storyboard)},
-        {"step": 6, "path": node_path.relative_to(root).as_posix(), "sha256": sha256_file(node_path)},
         {"step": 6, "path": review.relative_to(root).as_posix(), "sha256": sha256_file(review)},
     ]
     write_json(manifest_path, manifest)

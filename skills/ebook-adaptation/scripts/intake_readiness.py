@@ -43,7 +43,7 @@ REQUIREMENTS: dict[str, list[tuple[str, str]]] = {
         ("visual_brief.aspect_ratio", "视频画幅是什么？"),
         ("visual_brief.resolution", "目标分辨率是什么？"),
         ("production_brief.generation_method", "使用哪个 AI 视频平台或生成方式？"),
-        ("episode_brief.duration_preference", "每个视频节点希望多长？"),
+        ("episode_brief.duration_preference", "每个镜头希望多长？"),
     ],
 }
 

@@ -133,7 +133,7 @@ class MigrateV3ToV4Tests(unittest.TestCase):
                 validate_step(v4, 5).errors,
             )
 
-    def test_migrates_storyboards_and_standalone_video_nodes(self):
+    def test_migrates_video_package_to_shot_only_storyboards(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             v3 = base / "v3"
@@ -143,9 +143,8 @@ class MigrateV3ToV4Tests(unittest.TestCase):
             apply_migration(v3, v4)
 
             self.assertTrue((v4 / "06-video-package/chapters/CH-0001/chapter-storyboard.md").is_file())
-            self.assertTrue((v4 / "06-video-package/nodes/NODE-000001/video-node-task.md").is_file())
-            self.assertTrue((v4 / "00-control/internal/compiled-tasks/NODE-000001.json").is_file())
-            self.assertFalse((v4 / "06-video-package/nodes/NODE-000001/compiled-task.json").exists())
+            self.assertFalse((v4 / "06-video-package/nodes").exists())
+            self.assertFalse((v4 / "00-control/internal/compiled-tasks").exists())
 
 
 if __name__ == "__main__":

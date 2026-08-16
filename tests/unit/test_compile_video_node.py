@@ -12,6 +12,7 @@ from compile_video_node import (
     compile_video_node,
     group_shots_into_nodes,
     render_video_node_task,
+    validate_audio_plan,
 )
 
 
@@ -63,6 +64,50 @@ class CompileVideoNodeTests(unittest.TestCase):
             set(result),
             {"node_id", "static_first_frame", "dynamic_motion", "camera", "audio", "negative_prompt", "continuity", "platform", "fallback"},
         )
+
+    def test_explicit_audio_plan_locks_voice_and_timing(self):
+        node = {
+            **NODE,
+            "estimated_seconds": 8,
+            "voice_profiles": {
+                "MIRA": {
+                    "profile_id": "VOICE-MIRA",
+                    "voice_source_id": "voice-mira-v1",
+                    "timbre": "warm restrained alto",
+                    "speed_ratio": 0.96,
+                }
+            },
+            "speech_cues": [{
+                "cue_id": "CUE-001",
+                "kind": "dialogue",
+                "speaker_id": "MIRA",
+                "voice_profile_id": "VOICE-MIRA",
+                "dialogue_block_id": "DIALOGUE-0001",
+                "start_seconds": 1.0,
+                "end_seconds": 4.0,
+                "text": "Read this.",
+                "delivery": "quiet and measured",
+            }],
+        }
+        audio = validate_audio_plan(node)
+        self.assertEqual(audio["voice_profiles"]["MIRA"]["speed_ratio"], 0.96)
+        self.assertEqual(audio["speech_cues"][0]["end_seconds"], 4.0)
+
+    def test_audio_plan_rejects_rushed_voice(self):
+        node = {
+            **NODE,
+            "voice_profiles": {
+                "MIRA": {
+                    "profile_id": "VOICE-MIRA",
+                    "voice_source_id": "voice-mira-v1",
+                    "timbre": "warm restrained alto",
+                    "speed_ratio": 1.2,
+                }
+            },
+            "speech_cues": [],
+        }
+        with self.assertRaisesRegex(ValueError, "speed_ratio"):
+            validate_audio_plan(node)
 
     def test_soft_duration_changes_only_contiguous_grouping_not_actions(self):
         shots = [

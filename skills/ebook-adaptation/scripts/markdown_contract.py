@@ -79,7 +79,7 @@ REQUIRED_SECTIONS: dict[str, tuple[str, ...]] = {
         "剧本上下文",
         "适用实体与全局风格",
         "镜头顺序",
-        "节点分组",
+        "声音与对白",
         "连续性",
     ),
     "video_node_task": (
